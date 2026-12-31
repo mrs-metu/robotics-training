@@ -1,5 +1,7 @@
 name: Publish training
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,11 +20,6 @@ jobs:
           persist-credentials: false
       - name: Install Pandoc
         run: sudo apt-get update && sudo apt-get install -y pandoc
-      - name: Read bundled course sources in the temporary build directory
-        run: |
-          echo 'd15a6bb01719022b86d61976a0f3fcf2ca937ad577363281e9affdd688bb5832  course.zip' | sha256sum --check -
-          unzip -n course.zip
-          git add --intent-to-add -- .devcontainer .gitattributes .github/pull_request_template.md .gitignore CONTRIBUTING.md README.md docs-assets examples modules requirements.txt site templates tools
       - name: Build and verify lessons
         run: python3 tools/build_site.py
       - uses: actions/upload-pages-artifact@v4
