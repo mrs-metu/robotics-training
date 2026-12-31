@@ -1,0 +1,19 @@
+# Source examples
+
+Choose a starting point below. Open the linked lesson first for the environment, commands and expected results. Keep generated recordings and plots in the repository's `runs/` directory.
+
+| Example | Source | Lesson |
+|---|---|---|
+| C++ encoder and tests | [CMake targets](programming/cpp/CMakeLists.txt) · [encoder](programming/cpp/encoder.cpp) | [2.2 · Compile and link](../modules/02-programming/02-cpp-build.md) |
+| Python encoder and tests | [Package](programming/py/src/lab_encoder/__init__.py) · [tests](programming/check_encoder.py) | [2.3 · Package and import](../modules/02-programming/03-python-package.md) |
+| Concurrent measurements | [C++](programming/cpp/log_angles.cpp) · [Python](programming/log_angles.py) · [verifier](programming/check_logs.py) | [2.4 · Threads](../modules/02-programming/04-objects-and-threads.md) |
+| First-order response | [Numerical and analytical models](programming/response.py) | [2.5 · Plot a response](../modules/02-programming/05-step-response.md) |
+| ROS 2 workspace | [C++ source](ros2_ws/src/mrs_source/src/angle_source.cpp) · [Python reader](ros2_ws/src/mrs_reader/mrs_reader/reader.py) | [3.1 · Prepare the workspace](../modules/03-ros2/01-workspace.md) |
+| ROS configuration | [Launch](ros2_ws/src/mrs_reader/launch/angles.launch.py) · [YAML](ros2_ws/src/mrs_reader/config/reader.yaml) | [3.5 · Apply an offset](../modules/03-ros2/05-parameters-and-launch.md) |
+| Operator panel | Turtlesim, rqt Service Caller and Plot | [3.7a · Save a working panel](../modules/03-ros2/07a-rqt-panel.md) |
+| Camera and marker measurement | [Source](vision/camera.py) · [Tracker](vision/tracker.py) · [Measurement](vision/marker.py) | [3.7b · Track a marker](../modules/03-ros2/07b-camera.md) |
+| One-joint visual model | [URDF](robotics/arm.urdf) | [4.1 · Inspect frames](../modules/04-robotics/01-urdf-tf2-rviz.md) |
+| Two-joint MuJoCo demo | [Tracker](robotics/track.py) · [launch](robotics/bench.launch.py) | [4.3 · Follow a target](../modules/04-robotics/03-feedback-tracker.md) |
+| Magnetic rotor | [Simulation](robotics/magnet.py) | [4.6 · Check the physics](../modules/04-robotics/06-single-joint-physics.md) |
+
+[Course overview](../README.md)
