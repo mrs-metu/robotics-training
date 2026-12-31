@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Build a portable multi-page course using Pandoc and Python 3.10+."""
+import html
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from html.parser import HTMLParser
+from pathlib import Path
+from string import Template
+from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "dist"
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
+if REPO and not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", REPO):
+    raise ValueError("Expected a repository name in owner/project form")
+URL = f"https://github.com/{REPO}" if REPO else ""
+escape = html.escape
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def page(path):
+    if path == Path("README.md"):
+        return Path("guide.html")
+    if path == Path("modules"):
+        return Path("index.html")
+    if (ROOT / path).is_dir():
+        return page(path / "README.md") if (path / "README.md") in files else path / "index.html"
+    if path.name == "README.md":
+        return path.with_name("index.html")
+    if path.suffix == ".md":
+        return path.with_suffix(".html")
+    if path.parts[0] == "docs-assets":
+        return path
+    return Path(str(path).replace(".devcontainer/", "container/").replace(".gitignore", "gitignore").replace(".github/", "github/") + ".html")
+
+
+def relative(source, target):
+    return Path(os.path.relpath(page(target), page(source).parent)).as_posix()
+
+
+def label(path):
+    return escape(titles.get(path, path.name))
+
+
+def menu(source):
+    def item(dest, text=None):
+        current = ' aria-current="page"' if dest == source else ""
+        return f'<a href="{relative(source, dest)}"{current}>{text or label(dest)}</a>'
+    parts = ['<aside class="side"><button type="button" aria-expanded="true" class="mobile-nav">Course contents ▾</button>',
+             '<nav aria-label="Lessons" class="contents"><div class="side-heading">Course contents</div>',
+             item(Path("README.md"), "How to work")]
+    for module, lessons in sequence.items():
+        opened = " open" if source == module or source in lessons else ""
+        parts += [f"<details{opened}><summary>{label(module)}</summary>", item(module, "Module overview")]
+        parts += [item(lesson) for lesson in lessons]
+        parts.append("</details>")
+    parts += [item(Path("examples/README.md")), "</nav></aside>"]
+    return "".join(parts)
+
+
+def pager(source):
+    parts = []
+    if source in order:
+        i = order.index(source)
+        for j, text, style in ((i-1, "← Previous", "prev"), (i+1, "Next →", "next")):
+            if 0 <= j < len(order):
+                dest = order[j]
+                parts.append(f'<a class="{style}" href="{relative(source,dest)}"><small>{text}</small>{label(dest)}</a>')
+    return '<nav aria-label="Reading order" class="turn">' + "".join(parts) + "</nav>" if parts else ""
+
+
+def markdown(source):
+    body = read(source)
+    if source in order and source.parent.parent == Path("modules"):
+        body = re.sub(r'\n---\n+\[Module contents\].*$', '', body.rstrip())
+    rendered = subprocess.run(
+        ["pandoc", "--from=gfm+tex_math_dollars", "--to=html5", "--mathml",
+         "--no-highlight", "--wrap=none"], input=body, encoding="utf-8",
+        stdout=subprocess.PIPE, check=True).stdout
+
+    def local_link(match):
+        url = html.unescape(match[1])
+        parsed = urlsplit(url)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return match[0]
+        dest = (ROOT / source.parent / unquote(parsed.path)).resolve().relative_to(ROOT)
+        link = relative(source, dest)
+        if parsed.fragment:
+            link += "#" + parsed.fragment
+        return 'href="' + escape(link) + '"'
+
+    rendered = re.sub(r'href="([^"]+)"', local_link, rendered)
+    rendered = re.sub(r'<table(.*?)>', r'<div class="scroll"><table\1>', rendered)
+    return rendered.replace('</table>', '</table></div>')
+
+
+def write(dest, title, main):
+    up = "../" * (len(dest.parts) - 1)
+    github = f'<a href="{URL}">GitHub ↗</a>' if URL else ""
+    path = build / dest
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(frame.substitute(title=title, main=main, root=up, github=github), encoding="utf-8")
+
+
+def document(source, body):
+    edit = ""
+    if URL:
+        link = URL + "/blob/main/" + source.as_posix()
+        edit = f'<a class="source" href="{link}">View source on GitHub ↗</a>'
+    heading = "Robotics programming"
+    for m, lessons in sequence.items():
+        if source in lessons:
+            heading = f'<a href="{relative(source,m)}">{label(m)}</a>'
+    main = f'''<main class="wrap reading" id="main">{menu(source)}
+    <article><div class="kicker">{heading}</div>{body}{pager(source)}{edit}</article></main>'''
+    write(page(source), label(source), main)
+
+
+def landing():
+    cards = []
+    for i, (m, lessons) in enumerate(sequence.items(), 1):
+        week = re.search(r'\*\*(Weeks [^*]+)\*\*', read(m))[1]
+        title = escape(titles[m].split(" · ", 1)[-1])
+        summary = descriptions[m]
+        cards.append(f'''<a href="{page(m)}"><div class="unit-meta"><b>{i:02}</b>{week}</div>
+        <h3>{title}</h3><p>{summary}</p><span class="go">{len(lessons)} lessons →</span></a>''')
+    previews = [
+        ("ros2/connected-reader.png", "3.4", "Trace a ROS 2 message"),
+        ("simulation/two-joint.png", "4.2", "Command the two-joint arm"),
+        ("simulation/rotor-response.png", "4.6", "Compare rotor damping")]
+    gallery = []
+    for image, number, caption in previews:
+        target = next(p for p in order if titles[p].startswith(number + " ·"))
+        gallery.append(f'<a href="{page(target)}"><img src="docs-assets/{image}" alt=""><h3>{number} · {caption} →</h3></a>')
+    body = Template(read("site/home.html")).substitute(
+        first=page(order[1]), last=page(order[-1]), count=sum(map(len, sequence.values())),
+        modules="".join(cards), gallery="".join(gallery))
+    write(Path("index.html"), "Robotics programming", body)
+
+
+class Verify(HTMLParser):
+    def __init__(self, file):
+        super().__init__()
+        self.file = file
+
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key not in ("href", "src"):
+                continue
+            url = urlsplit(value)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            target = (self.file.parent / unquote(url.path)).resolve()
+            if not target.is_relative_to(build) or not target.is_file():
+                raise ValueError(f"{self.file.relative_to(build)} links to missing file {value}")
+
+
+def generate():
+    with ZipFile(build / "course.zip", "w", compression=ZIP_DEFLATED) as package:
+        for src in sorted(files):
+            package.write(ROOT / src, "robotics-training/" + src.as_posix())
+    landing()
+    for src in sorted(files):
+        if src.parts[0] == "docs-assets" or src.as_posix() in ("site/course.css", "site/course.js"):
+            (build / src).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / src, build / src)
+        if src in titles:
+            document(src, markdown(src))
+        elif src.parts[0] in ("examples", ".devcontainer", "site", ".github") or src.name in (".gitignore", "requirements.txt"):
+            content = escape(read(src))
+            document(src, f"<h1>{escape(src.name)}</h1><p>{escape(src.as_posix())}</p><pre><code>{content}</code></pre>")
+    for directory in {d for p in files if p.parts[0] == "examples" for d in p.parents if d.parts}:
+        if (directory / "README.md") in files:
+            continue
+        children = sorted({directory / p.parts[len(directory.parts)] for p in files if directory in p.parents})
+        entries = "".join(f'<li><a href="{relative(directory, child)}">{label(child)}</a></li>' for child in children)
+        document(directory, f"<h1>{escape(directory.as_posix())}</h1><ul>{entries}</ul>")
+    pages = list(build.rglob("*.html"))
+    for file in pages:
+        Verify(file).feed(file.read_text(encoding="utf-8"))
+    print(f"Verified {len(pages)} HTML pages including local navigation, downloads and assets.")
+
+
+if __name__ == "__main__":
+    os.chdir(ROOT)
+    if not (ROOT / ".git").exists():
+        raise SystemExit("Build from a Git checkout. For an extracted ZIP, see CONTRIBUTING.md.")
+    subprocess.run(["python3", "tools/check_course.py"], check=True)
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], encoding="utf-8")
+    files = {Path(p) for p in tracked.split("\0") if p}
+    if any((ROOT / p).is_symlink() or not (ROOT / p).is_file() for p in files):
+        raise SystemExit("Use a clean checkout with regular tracked files.")
+    titles = {p: read(p).splitlines()[0].lstrip("# ") for p in files
+              if p.suffix == ".md" and p.parts[0] != ".github"}
+    frame = Template(read("site/frame.html"))
+    sequence, descriptions, order = {}, {}, []
+    for path, desc in re.findall(r'\]\((modules/[^)]+/README.md)\)\s*\|\s*(.*?)\s*\|', read("README.md")):
+        m = Path(path)
+        descriptions[m] = escape(desc)
+        lessons = [m.parent / name for name in re.findall(r'^\| \[.*?\]\(([^)]+\.md)\)', read(m), re.M)]
+        sequence[m] = lessons
+        order.extend([m, *lessons])
+    if set(order) != {p for p in titles if p.parts[0] == "modules"} or len(order) != len(set(order)):
+        raise SystemExit("List each module and lesson once in the appropriate README table.")
+    with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+        build = Path(tmp)
+        generate()
+        # Preserve anything else a maintainer may have locally in dist/.
+        shutil.copytree(build, OUT, dirs_exist_ok=True)
