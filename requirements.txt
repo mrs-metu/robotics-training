@@ -1,0 +1,9 @@
+# Standalone Python exercises, using Python 3.12 in a virtual environment.
+# ROS 2 nodes use Ubuntu's /usr/bin/python3 and packages installed via apt.
+numpy
+scipy
+matplotlib
+build
+wheel
+setuptools>=68
+mujoco==3.3.7
