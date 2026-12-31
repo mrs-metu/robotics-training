@@ -1,0 +1,20 @@
+{
+  "name": "MRS Robotics · Ubuntu 24.04",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  "remoteUser": "vscode",
+  "containerEnv": { "LIBGL_ALWAYS_SOFTWARE": "1" },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-python.python",
+        "ms-python.debugpy"
+      ]
+    }
+  }
+}
