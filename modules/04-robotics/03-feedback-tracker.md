@@ -1,11 +1,15 @@
 # 4.3 · Trace a command through the external controller
 
+![Franka Research 3 in MuJoCo at the start of the tracking experiment](../../docs-assets/simulation/fr3.png)
+
+*Watch the wrist as the base rotates. Your task is to follow one angle through three distinct signals, the target, the motor reference and the measured angle.*
+
 Follow the [run-terminal setup](02-reference-simulation.md) in **A** and **B**. If a robot from the previous lesson is still running, stop it with **Ctrl+C** in its launch terminal.
 
-**Terminal A.** Start the FR3 with a separate controller. Look for three process names. The numbers in brackets are assigned at startup. Keep A running.
+**Terminal A.** Start the FR3 with a separate controller. Look for three process names. The numbers in brackets are assigned at startup. Keep A running. Omit `viewer:=true` on a headless computer.
 
 ```console
-$ ros2 launch mrs_sim robot.launch.py robot:=fr3 controller:=true
+$ ros2 launch mrs_sim robot.launch.py robot:=fr3 controller:=true viewer:=true
 …
 [INFO] [simulator-1]: process started with pid [319]
 [INFO] [controller-2]: process started with pid [321]
@@ -119,12 +123,7 @@ The reference generator is a small example of the lab's external control structu
 
 ## Test the control law in isolation
 
-In **B**, move to the repository root. This test compiles the control law directly and can run independently of the ROS nodes in A.
-
-```console
-$ cd "$LAB"
-(no output)
-```
+In **B**, work from the course root. This test compiles the control law directly and can run independently of the ROS nodes in A.
 
 Create the folder for the test executable. If it exists, `-p` leaves it in place.
 
@@ -156,7 +155,7 @@ Read [the four numerical cases](../../robots/mrs_control/check_policy.cpp). Find
 **Terminal A.** Stop the FR3 launch with **Ctrl+C**. Wait for the prompt, then start the UR5e. Keep this launch running.
 
 ```console
-$ ros2 launch mrs_sim robot.launch.py robot:=ur5e controller:=true
+$ ros2 launch mrs_sim robot.launch.py robot:=ur5e controller:=true viewer:=true
 …
 [INFO] [simulator-1]: process started with pid [567]
 [INFO] [controller-2]: process started with pid [569]

@@ -23,6 +23,8 @@ This is the **prompt**. Here, `ada` is a username, `laptop` is the computer and 
 
 **How to read every example.** Read the command and expected result first. Type only the command after the prompt. Press Enter once. Wait for the next prompt and compare your result with the example. Never type the output. The symbol `…` means we have left out some lines. A result marked `(no output)` means the prompt returns without a message. A result marked `(running silently)` means the program is still using the terminal. When reading the Markdown on GitHub, the first `$` and space stand for the prompt.
 
+On the training page, select the command and use your usual copy shortcut. On Ubuntu, **Ctrl+Shift+V** pastes into the terminal. Read the line before pressing Enter. For longer selections, **Plain text** at the top of the lesson preserves the line breaks in the explanations and results. Keep those out of the terminal.
+
 **Mac or a different Linux shell only.** Type the four letters `bash` and press Return. You may see a different prompt or a message about your default shell. Starting Bash this way affects only this window. Repeat when you open a fresh host terminal.
 
 ```console

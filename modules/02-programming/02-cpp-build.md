@@ -4,21 +4,14 @@ In [Lesson 2.1a](01a-first-cpp.md) one file contained every instruction. The lab
 
 ## Read one call across three files
 
-Open a fresh Ubuntu terminal. Save the course location in a short variable for this terminal.
+Work in the supplied library directory. Its `encoder.cpp` contains the implementation used by several programs. The stand-alone class from Lesson 2.1b lives in `oop`.
 
 ```console
-$ export LAB="$HOME/git/robotics-training"
+$ cd ~/git/robotics_tutorials/examples/programming/cpp
 (no output)
 ```
 
-Go to the supplied C++ example.
-
-```console
-$ cd "$LAB/examples/programming/cpp"
-(no output)
-```
-
-List one filename per line. The option is a digit one. Your system may sort capital letters differently.
+Find the header, the source file and the CMake instructions. A repeat visit may also show `build` and `install`.
 
 ```console
 $ ls -1
@@ -53,31 +46,24 @@ Open [encoder.cpp](../../examples/programming/cpp/encoder.cpp). Locate `Encoder:
 
 ## Make the first executable directly
 
-Keep the generated files separate from the supplied code. Save the output path in a variable called `out`.
+Keep the generated files together in `build`.
 
 ```console
-$ out="$LAB/runs/programming"
-(no output)
-```
-
-Create the directory and its parents if necessary.
-
-```console
-$ mkdir -p "$out"
+$ mkdir -p build
 (no output)
 ```
 
 Pass both source files to `g++`. The compiler translates each source file. A **linker** then joins the translated pieces, matching the call to `radians` with its definition. The `-Wall` and `-Wextra` options request useful warnings.
 
 ```console
-$ g++ -std=c++17 -Wall -Wextra main.cpp encoder.cpp -o "$out/direct"
+$ g++ -std=c++17 -Wall -Wextra main.cpp encoder.cpp -o build/direct
 (no output)
 ```
 
 Run the result. Predict the angle first.
 
 ```console
-$ "$out/direct"
+$ ./build/direct
 1.5708 rad
 ```
 
@@ -94,17 +80,17 @@ Open [CMakeLists.txt](../../examples/programming/cpp/CMakeLists.txt). A **target
 **Configure.** CMake reads the instructions and prepares a build directory. `-S .` tells it to read sources from the current folder. `-B` gives the destination for its build files. The selected lines below are from the end of a typical run. Timings and paths can vary.
 
 ```console
-$ cmake -S . -B "$out/build"
+$ cmake -S . -B build
 …
 -- Configuring done (0.6s)
 -- Generating done (0.0s)
--- Build files have been written to: /home/ada/git/robotics-training/runs/programming/build
+-- Build files have been written to: /home/ada/git/robotics_tutorials/examples/programming/cpp/build
 ```
 
 **Build.** Ask CMake to run the build tools it prepared. Look for these lines among the progress messages. The extra targets provide a test and a two-wheel logger.
 
 ```console
-$ cmake --build "$out/build"
+$ cmake --build build
 …
 [ 25%] Built target encoder
 …
@@ -118,7 +104,7 @@ $ cmake --build "$out/build"
 **Run.** Compare the new program with the one you built directly.
 
 ```console
-$ "$out/build/read_encoder"
+$ ./build/read_encoder
 1.5708 rad
 ```
 
@@ -127,14 +113,14 @@ $ "$out/build/read_encoder"
 A **test** compares an observed result with a value you expect. Read [check_encoder.cpp](../../examples/programming/cpp/check_encoder.cpp). Find the negative tick count, then the line that changes only the left encoder.
 
 ```console
-$ "$out/build/check_encoder"
+$ ./build/check_encoder
 Angle, calibration and input checks passed.
 ```
 
 `ctest` runs the tests listed by CMake. Its summary counts test programs. The single program here checks several cases. Look for the summary line.
 
 ```console
-$ ctest --test-dir "$out/build" --output-on-failure
+$ ctest --test-dir build --output-on-failure
 …
 100% tests passed, 0 tests failed out of 1
 ```

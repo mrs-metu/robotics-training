@@ -8,8 +8,8 @@ Imagine changing a line of C++ in your course folder and seeing the old behaviou
 
 | Location | Role |
 |---|---|
-| `~/git/robotics-training` | The project you edit and record with Git |
-| `~/git/robotics-training/examples/ros2_ws/src/mrs_source` | The real package folder for the encoder program |
+| `~/git/robotics_tutorials` | The project you edit and record with Git |
+| `~/git/robotics_tutorials/examples/ros2_ws/src/mrs_source` | The real package folder for the encoder program |
 | `~/ros_ws/src/mrs_source` | A link that points to that same folder |
 | `~/ros_ws/build`, `install` and `log` | Folders created later by the build tools |
 
@@ -17,15 +17,10 @@ A **symbolic link** is a small entry that points to a file or folder somewhere e
 
 ## Find one real package
 
-Start in an Ubuntu Bash terminal. Give the course path its short name if it is not already set.
+Start at the course root.
 
 ```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-```console
-$ cd "$LAB"
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
@@ -65,14 +60,14 @@ Where does the arrow point? `readlink` prints the stored path. Read it starting 
 
 ```console
 $ readlink ~/ros_ws/src/mrs_source
-../../git/robotics-training/examples/ros2_ws/src/mrs_source
+../../git/robotics_tutorials/examples/ros2_ws/src/mrs_source
 ```
 
 On Docker the route may go through `/workspaces`. `-f` follows the link to its final address.
 
 ```console
 $ readlink -f ~/ros_ws/src/mrs_source
-/home/ada/git/robotics-training/examples/ros2_ws/src/mrs_source
+/home/ada/git/robotics_tutorials/examples/ros2_ws/src/mrs_source
 ```
 
 ```console
@@ -88,11 +83,11 @@ Open the [workspace script](../../tools/git/link_workspace.sh). Find the five pa
 
 ```console
 $ bash tools/git/link_workspace.sh
-/home/ada/ros_ws/src/mrs_source -> ../../git/robotics-training/examples/ros2_ws/src/mrs_source
-/home/ada/ros_ws/src/mrs_reader -> ../../git/robotics-training/examples/ros2_ws/src/mrs_reader
-/home/ada/ros_ws/src/mrs_models -> ../../git/robotics-training/robots/mrs_models
-/home/ada/ros_ws/src/mrs_sim -> ../../git/robotics-training/robots/mrs_sim
-/home/ada/ros_ws/src/mrs_control -> ../../git/robotics-training/robots/mrs_control
+/home/ada/ros_ws/src/mrs_source -> ../../git/robotics_tutorials/examples/ros2_ws/src/mrs_source
+/home/ada/ros_ws/src/mrs_reader -> ../../git/robotics_tutorials/examples/ros2_ws/src/mrs_reader
+/home/ada/ros_ws/src/mrs_models -> ../../git/robotics_tutorials/robots/mrs_models
+/home/ada/ros_ws/src/mrs_sim -> ../../git/robotics_tutorials/robots/mrs_sim
+/home/ada/ros_ws/src/mrs_control -> ../../git/robotics_tutorials/robots/mrs_control
 ```
 
 ```console

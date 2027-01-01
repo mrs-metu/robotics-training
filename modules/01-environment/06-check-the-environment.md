@@ -2,67 +2,13 @@
 
 Can a C++ program send a message that a Python program receives? You will run both programs, see their replies and stop one while the other is still running. Then you will check the tools used for plotting, images and simulation. You do not need a physical robot or a camera.
 
-## 1 · Prepare each ROS terminal
+## 1 · Open three terminals
 
-Use this section whenever a later lesson asks for a **prepared ROS terminal**. Open three Ubuntu Bash terminals. In VS Code choose **Terminal → New Terminal**, then use the split terminal button to create additional panes. Call them **A**, **B** and **C**. For Docker, keep them all in the same development container.
+Open three Ubuntu Bash terminals. In VS Code use **Terminal → New Terminal** and the split terminal button. Call them **A**, **B** and **C**. In Docker use the same container for all three.
 
-Work through this section in A. Then repeat it in B and C. Each shell remembers its own settings.
+The setup in [Lesson 1.5](05-install-ros.md) loads Jazzy automatically. You can run these first ROS programs from any folder. If VS Code activated `.venv`, leave it with `deactivate` before using ROS.
 
-Start by locating Python.
-
-```console
-$ command -v python3
-/usr/bin/python3
-```
-
-**Only if the active path contains `.venv/bin/`**, leave the virtual environment, then check the path again. If you are already using Ubuntu's interpreter, skip this step.
-
-```console
-$ deactivate
-(no output)
-```
-
-Set the course folder name for this window.
-
-```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-Enter that folder.
-
-```console
-$ cd "$LAB"
-(no output)
-```
-
-Load the ROS software paths into this shell. If ROS already works because you have added this setup to `.bashrc`, check the release below.
-
-```console
-$ source /opt/ros/jazzy/setup.bash
-(no output)
-```
-
-Keep automatic discovery local to this computer. **Discovery** is the way separate ROS programs find one another.
-
-```console
-$ export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-(no output)
-```
-
-Give the practice programs the same **domain ID**, a number that groups the programs that should communicate. Keep other experiments and hardware drivers off this practice domain.
-
-```console
-$ export ROS_DOMAIN_ID=46
-(no output)
-```
-
-Before opening any programs, check the three settings together. Every pane should show the same line. If a word is missing, go back to the corresponding setup step in that pane.
-
-```console
-$ echo "$ROS_DISTRO $ROS_AUTOMATIC_DISCOVERY_RANGE $ROS_DOMAIN_ID"
-jazzy LOCALHOST 46
-```
+Use the simulation computer with hardware drivers stopped. If you see another person's nodes on a shared network, move to a private practice network before sending commands.
 
 ## 2 · Send one message at a time
 
@@ -99,7 +45,7 @@ Publisher count: 1
 Subscription count: 1
 ```
 
-A **publisher** sends messages. A **subscription** receives them. Here the messages contain text. If a count is zero, wait a few seconds and try the same command again. Check that all three windows have the same settings.
+A **publisher** sends messages. A **subscription** receives them. Here the messages contain text. If a count is zero, wait a few seconds and try the same command again. Check that A and B are both still running on the same computer or in the same container.
 
 **Try a prediction.** In B press **Ctrl+C** once. Notice that A continues printing. In C repeat the inspection after a few seconds.
 
@@ -149,10 +95,17 @@ $ /usr/lib/qt5/bin/designer
 (running silently)
 ```
 
+**C** — Go to the course root for the remaining checks.
+
+```console
+$ cd ~/git/robotics_tutorials
+(no output)
+```
+
 Open the short [image test](../../tools/check_image.py). Find the comment that names the red pixel. The test creates an image three pixels wide and two pixels high. It changes the image into a ROS message, converts it back and compares every pixel. It also loads the libraries needed for graphical panels.
 
 ```console
-$ /usr/bin/python3 tools/check_image.py
+$ python3 tools/check_image.py
 ROS, rqt and Qt imports passed
 OpenCV 4.6.0
 ROS image: 3 x 2 pixels, bgr8
@@ -194,7 +147,7 @@ Use `readlink -f` to follow a workspace link all the way to the folder it points
 
 ```console
 $ readlink -f ~/ros_ws/src/mrs_sim
-/home/ada/git/robotics-training/robots/mrs_sim
+/home/ada/git/robotics_tutorials/robots/mrs_sim
 ```
 
 Inspect a ROS message that describes how coordinate frames relate to one another. You will use these frames in Module 4. For now, check that ROS recognises the message and prints its fields.
@@ -231,9 +184,9 @@ $ command -v python3
 
 If the car test reports missing files, check that C is in the course folder and revisit [the project environment](03-build-tools-and-python.md). In [Lesson 4.2](../04-robotics/02-reference-simulation.md), the C++ simulator will run continuously and a separate controller will send its commands.
 
-**Try without the page.** Reopen two terminals. Start the talker and listener, show a matching number, then stop both cleanly. Explain why another terminal might fail to find `ros2` even while those programs run.
+**Try without the page.** Reopen two terminals. Start the talker and listener, show a matching number, then stop both cleanly. Show the line that made `ros2` available as soon as the windows opened.
 
-**References** · [Jazzy talker and listener](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html#try-some-examples) · [Local discovery](https://docs.ros.org/en/jazzy/Tutorials/Advanced/Improved-Dynamic-Discovery.html) · [USB camera](https://index.ros.org/p/usb_cam/#jazzy)
+**References** · [Jazzy talker and listener](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html#try-some-examples) · [USB camera](https://index.ros.org/p/usb_cam/#jazzy)
 
 ---
 

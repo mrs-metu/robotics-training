@@ -4,10 +4,10 @@ Why can a working program stop working when you move it? In this experiment you 
 
 ## Find the working copy
 
-Open a fresh terminal and go to the output directory from [Lesson 2.2](02-cpp-build.md).
+Open a fresh terminal and go to the C++ project directory from [Lesson 2.2](02-cpp-build.md).
 
 ```console
-$ cd ~/git/robotics-training/runs/programming
+$ cd ~/git/robotics_tutorials/examples/programming/cpp
 (no output)
 ```
 
@@ -16,29 +16,24 @@ The `ldd` tool lists the shared libraries an executable needs and the paths Linu
 ```console
 $ ldd build/read_encoder
 …
-libencoder.so => /home/ada/git/robotics-training/runs/programming/build/libencoder.so (0x00007f9853b1e000)
+libencoder.so => /home/ada/git/robotics_tutorials/examples/programming/cpp/build/libencoder.so (0x00007f9853b1e000)
 ```
 
 Here the executable can find its library in `build`. The letters `so` stand for **shared object**. Several programs can load the same file when they start.
 
 ## Install into a folder you own
 
-The instructions beginning with `install` in [CMakeLists.txt](../../examples/programming/cpp/CMakeLists.txt) say which finished files to copy and where to place them. `--prefix` sets the top of the installation folder. `$PWD` is the path Bash remembers for the current directory. Check this path before you install.
-
-```console
-$ pwd
-/home/ada/git/robotics-training/runs/programming
-```
+The instructions beginning with `install` in [CMakeLists.txt](../../examples/programming/cpp/CMakeLists.txt) say which finished files to copy and where to place them. `--prefix install` puts the result inside an `install` folder in this C++ project.
 
 Use your own installation folder. You do not need administrator privileges. Look for these three lines among the installation messages. A later run may say `Up-to-date`.
 
 ```console
-$ cmake --install build --prefix "$PWD/install"
+$ cmake --install build --prefix install
 …
--- Installing: /home/ada/git/robotics-training/runs/programming/install/lib/libencoder.so
--- Installing: /home/ada/git/robotics-training/runs/programming/install/bin/read_encoder
+-- Installing: /home/ada/git/robotics_tutorials/examples/programming/cpp/install/lib/libencoder.so
+-- Installing: /home/ada/git/robotics_tutorials/examples/programming/cpp/install/bin/read_encoder
 …
--- Installing: /home/ada/git/robotics-training/runs/programming/install/include/encoder.hpp
+-- Installing: /home/ada/git/robotics_tutorials/examples/programming/cpp/install/include/encoder.hpp
 ```
 
 Look at the three folders. Which holds the program?
@@ -78,10 +73,10 @@ $ ls install/lib
 libencoder.so
 ```
 
-Tell Linux to look in this folder when running the program. A variable assignment immediately before a command applies just to that invocation. This keeps the experiment local to the program you are testing.
+Here is a way to test your diagnosis. For **one run**, supply the library search directory directly before the program name. `LD_LIBRARY_PATH` tells the Linux loader where else it can look for shared libraries. This setting ends with the program. Leave it out of `.bashrc`.
 
 ```console
-$ LD_LIBRARY_PATH="$PWD/install/lib" ./install/bin/read_encoder
+$ LD_LIBRARY_PATH=install/lib ./install/bin/read_encoder
 1.5708 rad
 ```
 

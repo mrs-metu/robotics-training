@@ -146,7 +146,7 @@ $ ros2 launch mrs_sim robot.launch.py robot:=go1 controller:=true
 **Terminal B.** Run the movement check. The reported distance or angle will vary with timing. When the prompt returns, stop A before switching robots.
 
 ```console
-$ python3 "$LAB/tools/check_robot.py" go1
+$ python3 tools/check_robot.py go1
 /go1 moved 0.0220 rad at FR_hip_joint
 PASS · original reference restored
 ```
@@ -156,7 +156,7 @@ Read [check_robot.py](../../tools/check_robot.py). It sends a small request, che
 **Make a launch of your own.** Read the [short FR3 launch](../../examples/robotics/bench.launch.py). After stopping all other robots, start this launch in A. It starts the FR3 and its controller without typing the two options yourself.
 
 ```console
-$ ros2 launch "$LAB/examples/robotics/bench.launch.py"
+$ ros2 launch examples/robotics/bench.launch.py
 …
 [INFO] [simulator-1]: process started with pid [275]
 [INFO] [controller-2]: process started with pid [277]

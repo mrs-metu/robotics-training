@@ -11,7 +11,7 @@ Consider how long each operation takes, who starts it and whether the caller nee
 
 ## Inspect a measurement
 
-Prepare **A** and **B** using [section 1 of Lesson 1.6](../01-environment/06-check-the-environment.md). Both terminals need the base ROS installation. In B, ask for the definition of the encoder message.
+Open two Ubuntu Bash terminals, **A** and **B**. In B, ask for the definition of the encoder message.
 
 ```console
 $ ros2 interface show std_msgs/msg/Float64
@@ -91,7 +91,12 @@ Add a sample counter to the Python reader and reset it through a `std_srvs/srv/T
 Then reverse the language roles. Write a Python source and a C++ reader that can each work with the corresponding original node. Test one publisher at a time. Locate the exact files changed through the workspace links. This example shows the first lines of a change to the original reader. Your diff will depend on your implementation.
 
 ```console
-$ git -C "$LAB" --no-pager diff
+$ cd ~/git/robotics_tutorials
+(no output)
+```
+
+```console
+$ git diff
 diff --git a/examples/ros2_ws/src/mrs_reader/mrs_reader/reader.py b/examples/ros2_ws/src/mrs_reader/mrs_reader/reader.py
 …
 ```

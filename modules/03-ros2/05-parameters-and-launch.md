@@ -13,7 +13,7 @@ Recreate the launch and YAML files in your scratch package. Add their installati
 
 ## Run the supplied example
 
-Stop any standalone source and reader with **Ctrl+C**. Repeat the two-package build in the build terminal from [Lesson 3.4](04-build-and-debug.md). Follow its **Run in three terminals** setup for A and B only. Check that each can find the installed reader. Leave both at a prompt.
+Stop any standalone source and reader with **Ctrl+C**. Repeat the two-package build in the build terminal from [Lesson 3.4](04-build-and-debug.md). If you opened new terminals for A or B, load the workspace as in **Run in three terminals** there.
 
 **A** — Start the system. The launch file starts both programs, so leave this terminal running. The process IDs, timestamps and first angle may differ.
 

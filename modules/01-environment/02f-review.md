@@ -7,13 +7,13 @@ You can come back to this page after your first programming exercise. The first 
 Use a fresh Ubuntu Bash window. In [Lesson 1.2b](02b-github-and-copilot.md) you installed the lab's short commands. `gstat` works from anywhere. Some Git commands on this page need to run inside the project, so start there.
 
 ```console
-$ cd ~/git/robotics-training
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
 ```console
 $ gstat
-robotics-training: exercise/ada  clean  no upstream
+robotics_tutorials: exercise/ada  clean  no upstream
 ```
 
 If you see `dirty`, inspect your changes and finish the work you want to keep before switching. Stop running any programs that use the project. With a clean project, return to the local lab branch. Use your own branch name when you switch back.
@@ -27,22 +27,22 @@ Your branch is up to date with 'origin/main'.
 Fetch the newest information. Here is an **example when the lab has added two commits**. `+0` means no extra local commits and `-2` means two commits behind. A freshly updated copy normally shows `+0 -0`.
 
 ```console
-$ gfetch robotics-training
-robotics-training: main  clean  origin/main +0 -2
+$ gfetch robotics_tutorials
+robotics_tutorials: main  clean  origin/main +0 -2
 ```
 
 Now bring the lab copy forward. If there were no changes, the reply will instead say `up to date`. A skip means the helper chose to leave the files untouched.
 
 ```console
-$ gpull robotics-training
-robotics-training: advanced 2 commit(s) to a5b107d9fc
+$ gpull robotics_tutorials
+robotics_tutorials: advanced 2 commit(s) to a5b107d9fc
 ```
 
 **When you have more than one repository**, check the list with `gstat` first. If you want to update all listed projects and trust their sources, the following optional command applies the same checks to each. It skips linked folders, including the Docker shortcut. Give their names explicitly as above.
 
 ```console
 $ gpull --all
-robotics-training: up to date
+robotics_tutorials: up to date
 wheel-driver: skip: on exercise/ada, expected main
 ```
 
@@ -72,8 +72,8 @@ $ git merge --abort
 First finish an exercise and explain your result. `origin/solution` is Git's local record of the lab's published answer branch. Refresh the record from GitHub.
 
 ```console
-$ gfetch robotics-training
-robotics-training: exercise/ada  clean  no upstream
+$ gfetch robotics_tutorials
+robotics_tutorials: exercise/ada  clean  no upstream
 ```
 
 You can inspect one file from that branch without switching. The colon in the command separates the branch from the file path.
@@ -111,13 +111,13 @@ A **fork** is your own GitHub copy of the lab project. A **push** sends commits 
 If you do want a public review, [fork the course](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project). Review your changes and commit identity for private information. In your local course clone, give your fork a second remote name, `mine`. Replace `YOUR-USERNAME` with your own GitHub username. Leave `origin` pointing to the lab.
 
 ```console
-$ git remote add mine https://github.com/YOUR-USERNAME/robotics-training.git
+$ git remote add mine https://github.com/YOUR-USERNAME/robotics_tutorials.git
 (no output)
 ```
 
 ```console
 $ git remote get-url mine
-https://github.com/YOUR-USERNAME/robotics-training.git
+https://github.com/YOUR-USERNAME/robotics_tutorials.git
 ```
 
 Check what your exercise adds to the project since it split from `main`. The three dots select the changes on your side.

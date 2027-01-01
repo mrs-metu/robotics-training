@@ -152,7 +152,37 @@ $ pwd
 
 Each shell has its own current folder. They share the files on disk. Later one window will run a simulator while another sends a command.
 
-**Your turn.** In the first view, use `cd ..` to move up one level. Before typing `ls`, name the two folders it should show. Return home and reach `readings` using Tab completion. Leave the practice folder in place.
+## Switch between two working folders
+
+In the first terminal you are in `plots`. Move up one level.
+
+```console
+$ cd ..
+(no output)
+```
+
+Before listing the files, name the two folders you expect to see.
+
+```console
+$ ls
+plots  readings
+```
+
+Type `cd rea`, press **Tab** to finish the folder name, then press **Enter**. If the terminal adds a trailing slash, leave it there.
+
+```console
+$ cd readings
+(no output)
+```
+
+Use a single dash to return to the folder you just left. This time Bash prints the destination.
+
+```console
+$ cd -
+/home/ada/mrs-practice
+```
+
+**Your turn.** Use your second terminal. Find `plots`, move to `readings` without going home, and switch back with `cd -`. Use `pwd` only when you need to check where you landed. Later lessons give a starting folder and assume you can reach it. Leave the folders in place.
 
 ---
 

@@ -27,16 +27,16 @@ The `ln -sr` links in `src/` tell colcon where the sources live. The `--symlink-
 
 ## Run in three terminals
 
-Keep the build terminal separate. Prepare **A**, **B** and **C** using [section 1 of Lesson 1.6](../01-environment/06-check-the-environment.md). These will be your **runtime terminals**. Each needs the following two steps.
+Leave the build terminal in `~/ros_ws`. Open three more Ubuntu Bash terminals, **A**, **B** and **C**, for running the nodes.
 
-First load the workspace on top of the base ROS installation. This extra layer of packages is called an **overlay**. Sourcing the file changes the current shell only.
+Jazzy is already available in each terminal. Your newly built packages form an extra layer called an **overlay**. Run this command once in **A**, **B** and **C** to load those packages. Leave the build terminal as it is.
 
 ```console
 $ source ~/ros_ws/install/local_setup.bash
 (no output)
 ```
 
-Check the reader's installation path in each terminal. Compare this with `Package not found` in Lesson 3.1. A path outside `~/ros_ws/install` could mean this shell is running another copy.
+**B** — Check the reader's installation path. Compare this with `Package not found` in Lesson 3.1. A path outside `~/ros_ws/install` could mean this shell is running another copy.
 
 ```console
 $ ros2 pkg prefix mrs_reader
@@ -61,7 +61,7 @@ $ ros2 run mrs_reader reader
 …
 ```
 
-**C** — Inspect the running node. Look for the topic and message type under `Subscribers`. If the node is missing, allow a few seconds for discovery and check that all three domain IDs match.
+**C** — Inspect the running node. Look for the topic and message type under `Subscribers`. If the node is missing, check B for an error and make sure all three terminals are on the same computer or in the same container.
 
 ```console
 $ ros2 node info /angle_reader
@@ -104,7 +104,7 @@ The raw sequence still contains zero, π/2, π and 3π/2. Which program applies 
 
 ![A live ROS 2 terminal with one publisher and one subscriber on /angle_rad, followed by a raw reading.](../../docs-assets/ros2/connected-reader.png)
 
-*Terminal capture with the source and reader connected. Your first sample can differ. The capture uses direct discovery (`--no-daemon`), allows two seconds for discovery (`--spin-time 2`) and sends diagnostics to a file (`2>>dds.log`). You can use the simpler commands above.*
+*Find the publisher and subscriber counts in this capture. The first sample you receive may differ.*
 
 ## Fault 1 · A name mismatch
 

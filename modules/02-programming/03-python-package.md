@@ -4,17 +4,17 @@ You have edited a Python file. Your program still prints the old answer. Before 
 
 ## Choose the Python environment
 
-In a fresh Ubuntu terminal, give the repository path a short name.
+Start in your project folder.
 
 ```console
-$ export LAB="$HOME/git/robotics-training"
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
 Activate the private Python environment from [Lesson 1.3](../01-environment/03-build-tools-and-python.md). If the file is missing, complete that lesson first. Your prompt may gain the prefix `(.venv)`.
 
 ```console
-$ source "$LAB/.venv/bin/activate"
+$ source .venv/bin/activate
 (no output)
 ```
 
@@ -22,13 +22,13 @@ Check which program will run when you type `python`. Look for `.venv/bin/python`
 
 ```console
 $ command -v python
-/home/ada/git/robotics-training/.venv/bin/python
+/home/ada/git/robotics_tutorials/.venv/bin/python
 ```
 
 Go to the Python project. In VS Code, open [pyproject.toml](../../examples/programming/py/pyproject.toml) in this same directory.
 
 ```console
-$ cd "$LAB/examples/programming/py"
+$ cd examples/programming/py
 (no output)
 ```
 
@@ -43,26 +43,14 @@ A repeat build may also leave an `.egg-info` folder. Open [lab_encoder/__init__.
 
 ## Build a wheel
 
-A **wheel** is a file containing a Python project ready to install. The ending is `.whl`. First create a folder to keep the wheel with your other results.
+A **wheel** is a file containing a Python project ready to install. The ending is `.whl`. The build tool creates a folder called `dist` for it.
+
+`python -m` runs a tool using the Python interpreter you just checked. The tool `build` reads the project description. `--wheel` asks for the wheel. `--no-isolation` uses the build tools already installed by Module 1. Look for the final line.
 
 ```console
-$ mkdir -p "$LAB/runs/programming/dist"
-(no output)
-```
-
-`python -m` runs a tool using the Python interpreter you just checked. The tool `build` reads the project description. `--wheel` asks for the wheel. `--no-isolation` uses the build tools already installed by Module 1. `--outdir` names the destination. Look for the final line.
-
-```console
-$ python -m build --wheel --no-isolation --outdir "$LAB/runs/programming/dist"
+$ python -m build --wheel --no-isolation
 …
 Successfully built lab_encoder-0.1.0-py3-none-any.whl
-```
-
-Leave the source directory. Run the remaining checks from the output folder so that a nearby source file cannot accidentally supply the answer.
-
-```console
-$ cd "$LAB/runs/programming"
-(no output)
 ```
 
 Check the wheel name.
@@ -82,6 +70,23 @@ $ python -m pip install --force-reinstall dist/lab_encoder-0.1.0-py3-none-any.wh
 Successfully installed lab-encoder-0.1.0
 ```
 
+Leave the library source folder. Use a directory for generated files and small experiments. You will use it again for the loggers and response plots.
+
+```console
+$ cd ..
+(no output)
+```
+
+```console
+$ mkdir -p runs
+(no output)
+```
+
+```console
+$ cd runs
+(no output)
+```
+
 Ask the installer about the distribution. Find these lines in the report.
 
 ```console
@@ -89,10 +94,10 @@ $ python -m pip show lab-encoder
 Name: lab-encoder
 Version: 0.1.0
 …
-Location: /home/ada/git/robotics-training/.venv/lib/python3.12/site-packages
+Location: /home/ada/git/robotics_tutorials/.venv/lib/python3.12/site-packages
 ```
 
-Now ask Python itself. Create `probe.py` inside **runs/programming** in VS Code. The `import` line loads the package. The special attribute `__file__` records the path Python used. The final two lines make an encoder and read it.
+Now ask Python itself. Create `probe.py` inside **examples/programming/runs** in VS Code. The `import` line loads the package. The special attribute `__file__` records the path Python used. The final two lines make an encoder and read it.
 
 ```python
 import lab_encoder
@@ -106,14 +111,14 @@ Save and run it. Look for `site-packages`, the part of your environment containi
 
 ```console
 $ python probe.py
-/home/ada/git/robotics-training/.venv/lib/python3.12/site-packages/lab_encoder/__init__.py
+/home/ada/git/robotics_tutorials/.venv/lib/python3.12/site-packages/lab_encoder/__init__.py
 1.5708 rad
 ```
 
 Run the supplied [Python tests](../../examples/programming/check_encoder.py). The dots report individual tests and your elapsed time will vary. Find the test that tries to set the resolution to zero.
 
 ```console
-$ python "$LAB/examples/programming/check_encoder.py"
+$ python ../check_encoder.py
 ...
 ----------------------------------------------------------------------
 Ran 3 tests in 0.001s
@@ -127,7 +132,7 @@ If you see `ModuleNotFoundError`, first check the path to `python` and the spell
 When you work on a library, it helps to load the source you are editing. The `-e` option requests an editable installation. Use the project folder as input this time. A typical final line follows.
 
 ```console
-$ python -m pip install --no-build-isolation -e "$LAB/examples/programming/py"
+$ python -m pip install --no-build-isolation -e ../py
 …
 Successfully installed lab-encoder-0.1.0
 ```
@@ -136,7 +141,7 @@ Run the **same** probe. Which line should change?
 
 ```console
 $ python probe.py
-/home/ada/git/robotics-training/examples/programming/py/src/lab_encoder/__init__.py
+/home/ada/git/robotics_tutorials/examples/programming/py/src/lab_encoder/__init__.py
 1.5708 rad
 ```
 

@@ -40,7 +40,7 @@ class Tools(unittest.TestCase):
         return self.run_cmd("git", "-C", repo, *args)
 
     def test_completion_and_environment(self):
-        self.run_cmd("git", "init", "-q", "-b", "main", self.root / "robotics-training")
+        self.run_cmd("git", "init", "-q", "-b", "main", self.root / "robotics_tutorials")
         self.run_cmd("git", "init", "-q", "-b", "main", self.root / "lab demo")
         (self.root / "robotics-notes").mkdir()
         (self.root / "mounted").symlink_to(self.root / "lab demo", target_is_directory=True)
@@ -61,7 +61,7 @@ class Tools(unittest.TestCase):
                 COMP_CWORD=1
                 COMP_WORDS=("$cmd" rob)
                 _mrs_git_complete
-                [[ ${#COMPREPLY[@]} == 1 && ${COMPREPLY[0]} == robotics-training ]]
+                [[ ${#COMPREPLY[@]} == 1 && ${COMPREPLY[0]} == robotics_tutorials ]]
                 COMP_WORDS=("$cmd" lab)
                 _mrs_git_complete
                 [[ ${COMPREPLY[0]} == 'lab\ demo' ]]
@@ -70,7 +70,7 @@ class Tools(unittest.TestCase):
                 [[ ${COMPREPLY[0]} == mounted ]]
             done
         ''')
-        self.assertIn("robotics-training: main  clean  no upstream", result)
+        self.assertIn("robotics_tutorials: main  clean  no upstream", result)
         self.assertNotIn("robotics-notes", result)
 
     def test_conflicts_and_arguments(self):

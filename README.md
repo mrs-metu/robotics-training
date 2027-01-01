@@ -13,9 +13,9 @@ The suggested schedule spans 12 weeks. Work remotely at your own pace. You will 
 | Weeks | Module | What you will demonstrate |
 |---|---|---|
 | 1–2 | [01 · Setting up the environment](modules/01-environment/README.md) | Navigate folders, write a script, use Git and verify ROS 2 Jazzy Desktop Full on Ubuntu or in Docker. |
-| 3–5 | [02 · Building and packaging software](modules/02-programming/README.md) | Turn a wheel reading into an angle. Build, package and test your first Python and C++ programs. |
+| 3–5 | [02 · Building and packaging software](modules/02-programming/README.md) | Compare Python and C++ side by side. Give two encoders independent calibrations, override a sensor method and protect a shared measurement. |
 | 6–8 | [03 · ROS 2 fundamentals](modules/03-ros2/README.md) | Connect C++ and Python nodes, diagnose a silent topic, build an rqt panel and track a red marker. |
-| 9–12 | [04 · Robotics and simulation](modules/04-robotics/README.md) | Command an FR3, UR5e and Go1 through ROS 2. Build a two-wheel robot and test its external C++ controller. |
+| 9–12 | [04 · Robotics and simulation](modules/04-robotics/README.md) | Move an FR3 in RViz and command the FR3, UR5e and Go1 in MuJoCo through ROS 2. Build a two-wheel robot and test its external C++ controller. |
 
 ## How to work
 
@@ -32,10 +32,17 @@ Read the first pages online. You will learn to [open a terminal](modules/01-envi
 
 Once you understand your first commit, [clone the course and create a branch](modules/01-environment/02a-clone-the-course.md). The ZIP is useful for reading offline. A Git clone also gives you the history and access to the public `solution` branch.
 
+## Read and practise
+
+Select any command as ordinary text. The prompt is a visual cue. To keep the line breaks when selecting several paragraphs and their results, open **Plain text** at the top of a lesson on the training site. Run one command at a time in the indicated terminal.
+
+Compare [two encoder classes](modules/02-programming/01b-objects.md), [copies and references](modules/02-programming/04-objects-and-threads.md), [sensor subclasses](modules/02-programming/04a-sensors.md) and [two worker threads](modules/02-programming/04b-threads.md) in Python and C++. Each pair uses the same inputs. Predict the output in one language and use the other to check it.
+
 ## Returning to your work
 
 - [Use the Bash shortcuts](modules/01-environment/02b-github-and-copilot.md) to inspect your projects from any folder.
 - [Check the links to the ROS workspace](modules/01-environment/02e-workspace-links.md) or [compare your work and try Copilot](modules/01-environment/02f-review.md).
+- [Set up ROS 2 in Bash once](modules/01-environment/05-install-ros.md) so each new terminal knows where to find Jazzy.
 - [Check your terminals](modules/01-environment/06-check-the-environment.md) before you run ROS 2 examples.
 - [Run the two-wheel car, FR3, UR5e or Go1](modules/04-robotics/02-reference-simulation.md). The [device interface](robots/README.md) describes the simulator and the separate controller. Keep hardware disconnected for these local simulations.
 

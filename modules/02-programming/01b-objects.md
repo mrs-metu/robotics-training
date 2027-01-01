@@ -1,100 +1,145 @@
-# 2.1b · Give each encoder its own calibration
+# 2.1b · Build the same encoder class in Python and C++
 
-A two-wheel robot has two encoders. Suppose the left one reports 2,048 ticks per turn and the right one reports 4,096. Each reports 1,024 ticks. Are both wheels pointing the same way?
+Two wheels both report 1,024 ticks. The left encoder gives 2,048 ticks per turn, the right 4,096. How far did **each** wheel turn? Sketch your prediction before running either program.
 
-## Turn the calculation into a function
+## From a calculation to a function
 
-Open a fresh Ubuntu terminal.
+Look at the two functions below. They compute the same angle. A **function** names a calculation, takes inputs and sends back a result with `return`. Read these as excerpts. You will run complete programs below.
+
+```python
+def radians(ticks, counts):
+    return 6.283185307179586 * ticks / counts
+```
+
+```cpp
+double radians(int ticks, int counts) {
+    return 6.283185307179586 * ticks / counts;
+}
+```
+
+Python uses indentation to show which lines belong to the function. C++ uses braces and declares the types of the inputs (`int`) and the returned value (`double`).
+
+In both languages, a call to `radians(1024, 2048)` uses 1,024 as the measurement and 2,048 as the calibration. The right wheel needs `radians(1024, 4096)`. How could you avoid supplying the calibration every time a wheel reports a measurement?
+
+## Give each wheel its own object
+
+A **class** defines what an encoder can remember and do. An **object** is one particular encoder created from that definition. The objects `left` and `right` share a calculation, but each keeps its own resolution.
+
+Open the two files from your clone. The programs are ready to run. Read the last few lines first and find the two objects.
+
+[Python · encoder.py](../../examples/programming/oop/encoder.py) · [C++ · encoder.cpp](../../examples/programming/oop/encoder.cpp)
+
+<!-- compare: examples/programming/oop/encoder.py | examples/programming/oop/encoder.cpp -->
+
+Trace **one measurement** through both files.
+
+1. **Create.** `left = Encoder(2048)` in Python and `Encoder left(2048);` in C++ create the left object. Python runs the initializer `__init__`. C++ runs the constructor `Encoder(int counts)`. Both call `set_resolution`.
+2. **Store.** A function belonging to an object is a **method**. The setter method checks that the supplied number is positive, then saves it inside the object. Python's `self` is the object receiving the call. C++ knows which object to use when it reads `counts_` inside a method.
+3. **Read.** The getter `left.resolution()` returns the stored value. The `const` after a C++ method promises that calling it leaves the object's ordinary fields unchanged.
+4. **Calculate.** `left.radians(1024)` uses the resolution stored on the left encoder. `right.radians(1024)` uses the other one. The symbol `tau` means 2π, the number of radians in one turn.
+
+In Python, the final `if __name__ == "__main__"` block runs when you start this file as a program. C++ starts in `main`. The C++ formatting instructions print angles to four decimal places.
+
+## Match the two results
+
+Use your own exercise branch. These files are in the supplied examples, separate from the wheel programs you wrote earlier.
 
 ```console
-$ cd ~/git/robotics-training/exercises/encoder
+$ cd ~/git/robotics_tutorials/examples/programming/oop
 (no output)
 ```
 
-In VS Code, create `pair.py` in this folder. Enter the following and save it. Use **four spaces** before the line starting with `return`. Leave the two calls to `print` at the left margin.
+The first line reports the left resolution in ticks per turn. The next two lines report the left and right angles in radians.
+
+```console
+$ python3 encoder.py
+2048
+3.1416
+1.5708
+```
+
+Use one build directory for the C++ exercises in this folder.
+
+```console
+$ mkdir -p build
+(no output)
+```
+
+```console
+$ g++ -std=c++17 encoder.cpp -o build/encoder
+(no output)
+```
+
+```console
+$ ./build/encoder
+2048
+3.1416
+1.5708
+```
+
+The left wheel made half a turn. The right made a quarter turn. Explain why the program printed two angles even though each object received the same number of ticks.
+
+## Exercise 1 · Change only the left calibration
+
+In both files insert one line immediately after creating `right`. Match the indentation of the surrounding lines.
 
 ```python
-def radians(ticks, counts_per_turn):
-    return 6.283185307179586 * ticks / counts_per_turn
-
-print("left", round(radians(1024, 2048), 4))
-print("right", round(radians(1024, 4096), 4))
+left.set_resolution(4096)
 ```
 
-A **function** is a named set of instructions. The `def` line gives this function its name and lists the inputs it needs. The indented line belongs to that function. When Python reaches `radians(1024, 2048)`, it assigns those two inputs in order, calculates the angle and sends the answer back with `return`. The caller decides whether to print it.
+```cpp
+left.set_resolution(4096);
+```
+
+Write down the three numbers you now expect. Run the Python file again.
 
 ```console
-$ python3 pair.py
-left 3.1416
-right 1.5708
+$ python3 encoder.py
+4096
+1.5708
+1.5708
 ```
 
-The left wheel has turned twice as far. Look at the two calls again. What could go wrong if you had to remember the correct second number for every reading?
-
-## Keep the calibration with the sensor
-
-A **class** defines what one kind of thing can remember and do. Each individual thing created from that definition is an **object**. Here each encoder remembers a resolution and can convert a tick reading. In a new file named `objects.py`, enter the following.
-
-```python
-class Encoder:
-    def __init__(self, counts):
-        self.counts = counts
-
-    def radians(self, ticks):
-        return 6.283185307179586 * ticks / self.counts
-
-left = Encoder(2048)
-right = Encoder(4096)
-print("left", round(left.radians(1024), 4))
-print("right", round(right.radians(1024), 4))
-```
-
-Both `def` lines belong to `Encoder`. They are indented four spaces. Each function body is indented another four. Functions attached to an object are called **methods**.
-
-1. `left = Encoder(2048)` creates an encoder. Python calls `__init__` to set it up. The name has two underscores on each side.
-2. `self` refers to the particular encoder receiving the call. `self.counts` stores 2,048 on the left encoder and 4,096 on the right.
-3. `left.radians(1024)` calls the method on the left object. Python supplies `self` for you. Only the new measurement goes inside the parentheses.
+Rebuild after editing the C++ file.
 
 ```console
-$ python3 objects.py
-left 3.1416
-right 1.5708
+$ g++ -std=c++17 encoder.cpp -o build/encoder
+(no output)
 ```
-
-Insert `left.counts = 4096` just before the first print line. Predict both answers and save.
 
 ```console
-$ python3 objects.py
-left 1.5708
-right 1.5708
+$ ./build/encoder
+4096
+1.5708
+1.5708
 ```
 
-## Read the lab's version
+Change only the left reading from `1024` to `-512`. Can you predict the sign and magnitude before running the two versions? The right angle should stay at 1.5708 rad. Undo the changes when you finish.
 
-Open [the Python class](../../examples/programming/py/src/lab_encoder/__init__.py) and [the C++ class](../../examples/programming/cpp/encoder.hpp). Look for `4096`. It is the default value when someone creates an encoder without specifying a resolution.
+## Exercise 2 · Find the boundary of the class
 
-Our first version accepts even zero counts per turn. The next conversion would divide by zero. The supplied classes check a new resolution **before saving it**. A **setter** is the operation that checks and changes a value. A **getter** reads it.
+Callers use the **public** methods. The class stores its calibration internally. Compare how the languages handle a caller that tries to change this storage directly.
 
-| Operation | Python | C++ |
-|---|---|---|
-| Create one encoder | `left = Encoder(2048)` | `Encoder left(2048);` |
-| Read the calibration | `left.resolution` | `left.resolution()` |
-| Change it | `left.resolution = 4096` | `left.set_resolution(4096);` |
-| Convert a measurement | `left.radians(1024)` | `left.radians(1024);` |
-
-In Python, `@property` connects a read to the getter. `@resolution.setter` connects an assignment to the setter. The leading underscore on `_counts` tells callers that this variable is meant for internal use. In C++, the compiler enforces the `private` section. Callers use the methods in `public`. Follow the setter into [encoder.cpp](../../examples/programming/cpp/encoder.cpp). Find the line that refuses a nonpositive resolution.
-
-## Why package this code?
-
-A logger, a controller and a plotter might all need the same angle calculation. Keeping it in one **library** lets several programs use the same tested code. Each kind of package answers a different question.
-
-| What do I want to do? | Where to look |
+| Try this in place of the setter call | What to investigate |
 |---|---|
-| Build and link a C++ library | [CMakeLists.txt](../../examples/programming/cpp/CMakeLists.txt) names the files and the programs that use them. |
-| Install code that Python can import | [pyproject.toml](../../examples/programming/py/pyproject.toml) identifies the project and the directory containing its package. |
-| Let ROS 2 discover a program or its configuration | [package.xml](../../examples/ros2_ws/src/mrs_source/package.xml) identifies a ROS package and the other software it needs. |
+| Python · `left._counts = 1024` | Python permits the assignment. A leading underscore signals internal use. Which validation did you bypass? |
+| C++ · `left.counts_ = 1024;` | The compiler rejects access to the `private` field. Find the method under `public` that allows a checked change. |
 
-**Checkpoint.** Which numbers describe the sensor, and which number is a new reading? Show where to change the calibration for just one wheel. In the next lesson you will build the C++ version of this same calculation.
+Restore the setter. Point to the lines that reject zero before division can occur. Explain what would happen if validation happened only in the constructor and a later recalibration used zero.
+
+**Make it your own.** Add a third encoder with 1,024 ticks per turn. Give it a reading of −256 ticks. Verify that both programs report about −1.5708 rad for the new object. Keep the original two results unchanged. Save the working change on your branch.
+
+## From a class to a library
+
+An application might have a logger, a controller and a plotter all using this same calculation. A **library** lets each one use a shared implementation. In the next lessons the Python library uses a property for its getter and setter. The C++ library separates the class declaration and implementation.
+
+| Task | File to inspect |
+|---|---|
+| Build a C++ library and link a program to it | [CMakeLists.txt](../../examples/programming/cpp/CMakeLists.txt) |
+| Install a package Python can import | [pyproject.toml](../../examples/programming/py/pyproject.toml) |
+| Let ROS 2 discover a program and its dependencies | [package.xml](../../examples/ros2_ws/src/mrs_source/package.xml) |
+
+**Checkpoint.** Show a constructor or initializer, a field, a setter, a getter and a call that uses the stored value in each language. Change the calibration of one wheel while leaving the others alone.
 
 ---
 
