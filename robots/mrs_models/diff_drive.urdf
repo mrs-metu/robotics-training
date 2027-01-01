@@ -1,26 +1,180 @@
 <?xml version="1.0"?>
 <robot name="diff_drive">
-  <material name="teal"><color rgba=".06 .63 .61 1"/></material>
-  <material name="rubber"><color rgba=".09 .12 .16 1"/></material>
+  <material name="teal">
+    <color rgba=".06 .63 .61 1" />
+  </material>
+  <material name="rubber">
+    <color rgba=".09 .12 .16 1" />
+  </material>
+  <material name="front">
+    <color rgba="1 .39 .09 1" />
+  </material>
+  <material name="skid">
+    <color rgba=".8 .84 .85 1" />
+  </material>
+  <material name="stripe">
+    <color rgba=".9 .9 .9 1" />
+  </material>
   <link name="base_link">
-    <visual><geometry><box size=".28 .18 .05"/></geometry><material name="teal"/></visual>
-    <visual><origin xyz=".11 0 .029"/><geometry><box size=".056 .168 .008"/></geometry>
-      <material name="front"><color rgba="1 .39 .09 1"/></material></visual>
-    <visual><origin xyz=".115 0 -.038"/><geometry><sphere radius=".012"/></geometry></visual>
-    <visual><origin xyz="-.115 0 -.038"/><geometry><sphere radius=".012"/></geometry></visual>
+    <visual>
+      <geometry>
+        <box size=".28 .18 .05" />
+      </geometry>
+      <material name="teal" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size=".28 .18 .05" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz=".11 0 .029" />
+      <geometry>
+        <box size=".056 .168 .008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz=".115 0 -.038" />
+      <geometry>
+        <sphere radius=".012" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-.115 0 -.038" />
+      <geometry>
+        <sphere radius=".012" />
+      </geometry>
+    </collision>
   </link>
+  <!-- KDL ignores inertia on a root link. This coincident child carries
+       the chassis, front marker and skids together, as in diff_drive.xml. -->
+  <link name="base_link_inertia">
+    <inertial>
+      <origin xyz=".00104761905 0 -.00117142857" />
+      <mass value="1.05" />
+      <inertia ixx=".00299893981" ixy="0" ixz="-.0000331885714" iyy=".00746021410" iyz="0" izz=".00991061829" />
+    </inertial>
+  </link>
+  <joint name="base_link_inertia_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="base_link_inertia" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
   <link name="left_wheel">
-    <visual><origin rpy="1.570796 0 0"/><geometry><cylinder radius=".05" length=".03"/></geometry><material name="rubber"/></visual>
-    <visual><origin xyz="0 .016 0"/><geometry><box size=".086 .002 .012"/></geometry></visual>
-  </link>
-  <link name="right_wheel">
-    <visual><origin rpy="1.570796 0 0"/><geometry><cylinder radius=".05" length=".03"/></geometry><material name="rubber"/></visual>
-    <visual><origin xyz="0 -.016 0"/><geometry><box size=".086 .002 .012"/></geometry></visual>
+    <inertial>
+      <mass value=".11" />
+      <inertia ixx=".000077" ixy="0" ixz="0" iyy=".0001375" iyz="0" izz=".000077" />
+    </inertial>
+    <visual>
+      <origin rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius=".05" length=".03" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision>
+      <origin rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius=".05" length=".03" />
+      </geometry>
+    </collision>
   </link>
   <joint name="left_wheel_joint" type="continuous">
-    <parent link="base_link"/><child link="left_wheel"/><origin xyz="0 .12 0"/><axis xyz="0 1 0"/>
+    <parent link="base_link" />
+    <child link="left_wheel" />
+    <origin xyz="0 .12 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="1.2" velocity="12" />
+    <dynamics damping=".003" />
   </joint>
+  <link name="right_wheel">
+    <inertial>
+      <mass value=".11" />
+      <inertia ixx=".000077" ixy="0" ixz="0" iyy=".0001375" iyz="0" izz=".000077" />
+    </inertial>
+    <visual>
+      <origin rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius=".05" length=".03" />
+      </geometry>
+      <material name="rubber" />
+    </visual>
+    <collision>
+      <origin rpy="1.570796 0 0" />
+      <geometry>
+        <cylinder radius=".05" length=".03" />
+      </geometry>
+    </collision>
+  </link>
   <joint name="right_wheel_joint" type="continuous">
-    <parent link="base_link"/><child link="right_wheel"/><origin xyz="0 -.12 0"/><axis xyz="0 1 0"/>
+    <parent link="base_link" />
+    <child link="right_wheel" />
+    <origin xyz="0 -.12 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="1.2" velocity="12" />
+    <dynamics damping=".003" />
+  </joint>
+  <link name="base_link_front">
+    <visual>
+      <origin xyz=".11 0 .029" />
+      <geometry>
+        <box size=".056 .168 .008" />
+      </geometry>
+      <material name="front" />
+    </visual>
+  </link>
+  <joint name="base_link_front_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="base_link_front" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="chassis_skids">
+    <visual>
+      <origin xyz=".115 0 -.038" />
+      <geometry>
+        <sphere radius=".012" />
+      </geometry>
+      <material name="skid" />
+    </visual>
+    <visual>
+      <origin xyz="-.115 0 -.038" />
+      <geometry>
+        <sphere radius=".012" />
+      </geometry>
+      <material name="skid" />
+    </visual>
+  </link>
+  <joint name="chassis_skids_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="chassis_skids" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="left_wheel_stripe">
+    <visual>
+      <origin xyz="0 .016 0" />
+      <geometry>
+        <box size=".086 .002 .012" />
+      </geometry>
+      <material name="stripe" />
+    </visual>
+  </link>
+  <joint name="left_wheel_stripe_fixed" type="fixed">
+    <parent link="left_wheel" />
+    <child link="left_wheel_stripe" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="right_wheel_stripe">
+    <visual>
+      <origin xyz="0 -.016 0" />
+      <geometry>
+        <box size=".086 .002 .012" />
+      </geometry>
+      <material name="stripe" />
+    </visual>
+  </link>
+  <joint name="right_wheel_stripe_fixed" type="fixed">
+    <parent link="right_wheel" />
+    <child link="right_wheel_stripe" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
   </joint>
 </robot>

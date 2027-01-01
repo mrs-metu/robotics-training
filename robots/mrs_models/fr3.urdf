@@ -1,39 +1,55 @@
 <?xml version="1.0"?>
 <robot name="fr3">
-  <!-- Kinematic adaptation of MuJoCo Menagerie for RViz. Source and notices in MODEL_LICENSES.txt. -->
-  <!-- Primitive visuals only. The 0.30 rad/s reference limit is specific to this exercise. -->
-  <material name="joint">
-    <color rgba="0.08 0.41 0.47 1" />
+  <!-- Adapted from MuJoCo Menagerie. See MODEL_LICENSES.txt for sources and changes. -->
+  <!-- Motion limits follow the course commands. The reference speed is in rad/s. -->
+  <material name="black">
+    <color rgba="0.2 0.2 0.2 1" />
   </material>
-  <material name="beam">
-    <color rgba="0.74 0.80 0.87 1" />
+  <material name="white">
+    <color rgba="1 1 1 1" />
+  </material>
+  <material name="red">
+    <color rgba="1 0.072272 0.039546 1" />
+  </material>
+  <material name="gray">
+    <color rgba="0.863156 0.863156 0.863157 1" />
+  </material>
+  <material name="button_green">
+    <color rgba="0.102241 0.571125 0.102242 1" />
+  </material>
+  <material name="button_red">
+    <color rgba="0.520996 0.008023 0.013702 1" />
+  </material>
+  <material name="button_blue">
+    <color rgba="0.024157 0.445201 0.737911 1" />
   </material>
   <material name="marker">
-    <color rgba="0.93 0.47 0.12 1" />
+    <color rgba="1 0.36 0.02 1" />
   </material>
   <link name="base_link" />
-  <link name="base">
-    <visual>
-      <origin xyz="0 0 0.03" rpy="0 0 0" />
-      <geometry>
-        <cylinder radius="0.09" length="0.06" />
-      </geometry>
-      <material name="joint" />
-    </visual>
-  </link>
+  <link name="base" />
   <joint name="base_fixed" type="fixed">
     <parent link="base_link" />
     <child link="base" />
     <origin xyz="0 0 0" rpy="0 0 0" />
   </joint>
   <link name="fr3_link0">
+    <inertial>
+      <origin xyz="-0.0298548185422188 -0.000248354719570894 0.0575792869752763" rpy="1.04523796622196 0.0318930393711805 1.56027472494216" />
+      <mass value="2.82067205435573" />
+      <inertia ixx="0.0114678940782456" ixy="0" ixz="0" iyy="0.0112573664898914" iyz="0" izz="0.00768510691689978" />
+    </inertial>
     <visual>
-      <origin xyz="0 0 0.1665" rpy="0 0 0" />
       <geometry>
-        <cylinder radius="0.032" length="0.333" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link0_white.stl" />
       </geometry>
-      <material name="beam" />
+      <material name="white" />
     </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/link0_coll.stl" />
+      </geometry>
+    </collision>
   </link>
   <joint name="fr3_link0_fixed" type="fixed">
     <parent link="base" />
@@ -41,11 +57,21 @@
     <origin xyz="0 0 0" rpy="0 0 0" />
   </joint>
   <link name="fr3_link1">
+    <inertial>
+      <origin xyz="4.128e-07 -0.0181251 -0.0386036" rpy="-0.121059017439037 0.00892874502664998 0.0215217531346333" />
+      <mass value="2.92747" />
+      <inertia ixx="0.0239286" ixy="0" ixz="0" iyy="0.0227246" iyz="0" izz="0.00610634" />
+    </inertial>
+    <collision>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/link1_coll.stl" />
+      </geometry>
+    </collision>
     <visual>
       <geometry>
-        <sphere radius="0.051" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link1_white.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="white" />
     </visual>
   </link>
   <joint name="fr3_joint1" type="revolute">
@@ -53,137 +79,169 @@
     <child link="fr3_link1" />
     <origin xyz="0 0 0.333" rpy="0 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.30" />
+    <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.3" />
+    <dynamics damping="0.21" friction="1.137" />
   </joint>
   <link name="fr3_link2">
+    <inertial>
+      <origin xyz="0.00318289 -0.0743222 0.00881461" rpy="2.14223025451183 -1.35190626428466 -0.520920368298113" />
+      <mass value="2.93554" />
+      <inertia ixx="0.0629567" ixy="0" ixz="0" iyy="0.0411924" iyz="0" izz="0.0246371" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.051" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link2_white.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="white" />
     </visual>
-    <visual>
-      <origin xyz="0 -0.158 0" rpy="0 1.5707963267949 -1.5707963267949" />
+    <collision>
       <geometry>
-        <cylinder radius="0.032" length="0.316" />
+        <mesh filename="package://mrs_models/meshes/fr3/link2_coll.stl" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
   </link>
   <joint name="fr3_joint2" type="revolute">
     <parent link="fr3_link1" />
     <child link="fr3_link2" />
     <origin xyz="0 0 0" rpy="-1.5707963267949 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="-1.8361" upper="1.8361" effort="87" velocity="0.30" />
+    <limit lower="-1.8361" upper="1.8361" effort="87" velocity="0.3" />
+    <dynamics damping="0.21" friction="1.137" />
   </joint>
   <link name="fr3_link3">
+    <inertial>
+      <origin xyz="0.0407016 -0.00482006 -0.0289731" rpy="-0.41698122363149 0.426126410451704 0.460288681593362" />
+      <mass value="2.2449" />
+      <inertia ixx="0.0267409" ixy="0" ixz="0" iyy="0.0189869" iyz="0" izz="0.0171587" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.051" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link3_white.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="white" />
     </visual>
-    <visual>
-      <origin xyz="0.04125 0 0" rpy="0 1.5707963267949 0" />
+    <collision>
       <geometry>
-        <cylinder radius="0.032" length="0.0825" />
+        <mesh filename="package://mrs_models/meshes/fr3/link3_coll.stl" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
   </link>
   <joint name="fr3_joint3" type="revolute">
     <parent link="fr3_link2" />
     <child link="fr3_link3" />
     <origin xyz="0 -0.316 0" rpy="1.5707963267949 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.30" />
+    <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.3" />
+    <dynamics damping="0.21" friction="1.137" />
   </joint>
   <link name="fr3_link4">
+    <inertial>
+      <origin xyz="-0.0459101 0.0630493 -0.00851879" rpy="1.95888524614232 -0.694392579602725 0.500091374942972" />
+      <mass value="2.6156" />
+      <inertia ixx="0.05139" ixy="0" ixz="0" iyy="0.0372717" iyz="0" izz="0.0160047" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.051" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link4_white.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="white" />
     </visual>
-    <visual>
-      <origin xyz="-0.04125 0.192 0" rpy="0 1.5707963267949 1.78242313556053" />
+    <collision>
       <geometry>
-        <cylinder radius="0.032" length="0.392762332715346" />
+        <mesh filename="package://mrs_models/meshes/fr3/link4_coll.stl" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
   </link>
   <joint name="fr3_joint4" type="revolute">
     <parent link="fr3_link3" />
     <child link="fr3_link4" />
     <origin xyz="0.0825 0 0" rpy="1.5707963267949 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="-3.077" upper="-0.1169" effort="87" velocity="0.30" />
+    <limit lower="-3.077" upper="-0.1169" effort="87" velocity="0.3" />
+    <dynamics damping="0.21" friction="1.137" />
   </joint>
   <link name="fr3_link5">
+    <inertial>
+      <origin xyz="-0.00160396 0.0292536 -0.0972966" rpy="0.181701408108854 0.23215867227501 -0.736746924286951" />
+      <mass value="2.32712" />
+      <inertia ixx="0.0579335" ixy="0" ixz="0" iyy="0.0449144" iyz="0" izz="0.0130634" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.051" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link5_white.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="white" />
     </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/link5_coll.stl" />
+      </geometry>
+    </collision>
   </link>
   <joint name="fr3_joint5" type="revolute">
     <parent link="fr3_link4" />
     <child link="fr3_link5" />
     <origin xyz="-0.0825 0.384 0" rpy="-1.5707963267949 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="-2.8763" upper="2.8763" effort="12" velocity="0.30" />
+    <limit lower="-2.8763" upper="2.8763" effort="12" velocity="0.3" />
+    <dynamics damping="0.21" friction="0.763" />
   </joint>
   <link name="fr3_link6">
+    <inertial>
+      <origin xyz="0.0597131 -0.0410295 -0.0101693" rpy="1.71368645238599 0.401151189856294 1.14183549254749" />
+      <mass value="1.81704" />
+      <inertia ixx="0.0175039" ixy="0" ixz="0" iyy="0.0161123" iyz="0" izz="0.00193529" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.051" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link6_white.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="white" />
     </visual>
-    <visual>
-      <origin xyz="0.044 0 0" rpy="0 1.5707963267949 0" />
+    <collision>
       <geometry>
-        <cylinder radius="0.032" length="0.088" />
+        <mesh filename="package://mrs_models/meshes/fr3/link6_coll.stl" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
   </link>
   <joint name="fr3_joint6" type="revolute">
     <parent link="fr3_link5" />
     <child link="fr3_link6" />
     <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="0.4398" upper="4.6216" effort="12" velocity="0.30" />
+    <limit lower="0.4398" upper="4.6216" effort="12" velocity="0.3" />
+    <dynamics damping="0.21" friction="0.44" />
   </joint>
   <link name="fr3_link7">
+    <inertial>
+      <origin xyz="0.00452258 0.00862619 -0.0161633" rpy="-0.198384695331344 -0.507581597845388 1.48154067951" />
+      <mass value="0.627143" />
+      <inertia ixx="0.000223836" ixy="0" ixz="0" iyy="0.000223642" iyz="0" izz="5.64132e-07" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.051" />
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link7_white.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="white" />
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0535" rpy="0 0 0" />
+    <collision>
       <geometry>
-        <cylinder radius="0.032" length="0.107" />
+        <mesh filename="package://mrs_models/meshes/fr3/link7_coll.stl" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
   </link>
   <joint name="fr3_joint7" type="revolute">
     <parent link="fr3_link6" />
     <child link="fr3_link7" />
     <origin xyz="0.088 0 0" rpy="1.5707963267949 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="-3.0508" upper="3.0508" effort="12" velocity="0.30" />
+    <limit lower="-3.0508" upper="3.0508" effort="12" velocity="0.3" />
+    <dynamics damping="0.21" friction="0.248" />
   </joint>
   <link name="attachment_site">
     <visual>
       <geometry>
-        <sphere radius="0.03" />
+        <sphere radius="0.016" />
       </geometry>
       <material name="marker" />
     </visual>
@@ -192,5 +250,149 @@
     <parent link="fr3_link7" />
     <child link="attachment_site" />
     <origin xyz="0 0 0.107" rpy="0 0 0" />
+  </joint>
+  <!-- Fixed cosmetic parts below keep separate STL colors visible in RViz. -->
+  <link name="fr3_link0_black">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link0_black.stl" />
+      </geometry>
+      <material name="black" />
+    </visual>
+  </link>
+  <joint name="fr3_link0_black_fixed" type="fixed">
+    <parent link="fr3_link0" />
+    <child link="fr3_link0_black" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link0_red">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link0_red.stl" />
+      </geometry>
+      <material name="red" />
+    </visual>
+  </link>
+  <joint name="fr3_link0_red_fixed" type="fixed">
+    <parent link="fr3_link0" />
+    <child link="fr3_link0_red" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link3_black">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link3_black.stl" />
+      </geometry>
+      <material name="black" />
+    </visual>
+  </link>
+  <joint name="fr3_link3_black_fixed" type="fixed">
+    <parent link="fr3_link3" />
+    <child link="fr3_link3_black" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link4_black">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link4_black.stl" />
+      </geometry>
+      <material name="black" />
+    </visual>
+  </link>
+  <joint name="fr3_link4_black_fixed" type="fixed">
+    <parent link="fr3_link4" />
+    <child link="fr3_link4_black" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link5_black">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link5_black.stl" />
+      </geometry>
+      <material name="black" />
+    </visual>
+  </link>
+  <joint name="fr3_link5_black_fixed" type="fixed">
+    <parent link="fr3_link5" />
+    <child link="fr3_link5_black" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link6_button_green">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link6_button_green.stl" />
+      </geometry>
+      <material name="button_green" />
+    </visual>
+  </link>
+  <joint name="fr3_link6_button_green_fixed" type="fixed">
+    <parent link="fr3_link6" />
+    <child link="fr3_link6_button_green" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link6_gray">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link6_gray.stl" />
+      </geometry>
+      <material name="gray" />
+    </visual>
+  </link>
+  <joint name="fr3_link6_gray_fixed" type="fixed">
+    <parent link="fr3_link6" />
+    <child link="fr3_link6_gray" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link6_button_red">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link6_button_red.stl" />
+      </geometry>
+      <material name="button_red" />
+    </visual>
+  </link>
+  <joint name="fr3_link6_button_red_fixed" type="fixed">
+    <parent link="fr3_link6" />
+    <child link="fr3_link6_button_red" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link6_black">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link6_black.stl" />
+      </geometry>
+      <material name="black" />
+    </visual>
+  </link>
+  <joint name="fr3_link6_black_fixed" type="fixed">
+    <parent link="fr3_link6" />
+    <child link="fr3_link6_black" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link6_button_blue">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link6_button_blue.stl" />
+      </geometry>
+      <material name="button_blue" />
+    </visual>
+  </link>
+  <joint name="fr3_link6_button_blue_fixed" type="fixed">
+    <parent link="fr3_link6" />
+    <child link="fr3_link6_button_blue" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link7_black">
+    <visual>
+      <geometry>
+        <mesh filename="package://mrs_models/meshes/fr3/fr3_link7_black.stl" />
+      </geometry>
+      <material name="black" />
+    </visual>
+  </link>
+  <joint name="fr3_link7_black_fixed" type="fixed">
+    <parent link="fr3_link7" />
+    <child link="fr3_link7_black" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
   </joint>
 </robot>
