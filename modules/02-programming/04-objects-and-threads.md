@@ -6,7 +6,7 @@ These exercises use the libraries from [2.2](02-cpp-build.md) and [2.3](03-pytho
 
 ## Read the library interface
 
-In [2.1b](01b-objects.md) both programs used explicit getter and setter methods. The Python library now exposes the same operations as a **property**. Open its [class definition](../../examples/programming/py/src/lab_encoder/__init__.py). Find `@property` above the getter and `@resolution.setter` above the setter. Compare them with the C++ [header](../../examples/programming/cpp/encoder.hpp) and [method definitions](../../examples/programming/cpp/encoder.cpp).
+In [2.1.2](01b-objects.md) both programs used explicit getter and setter methods. The Python library now exposes the same operations as a **property**. Open its [class definition](../../examples/programming/py/src/lab_encoder/__init__.py). Find `@property` above the getter and `@resolution.setter` above the setter. Compare them with the C++ [header](../../examples/programming/cpp/encoder.hpp) and [method definitions](../../examples/programming/cpp/encoder.cpp).
 
 | Task | Python | C++ |
 |---|---|---|
@@ -74,7 +74,7 @@ $ python calibrate.py
 no encoder
 ```
 
-In C++, `-I ../cpp` tells the compiler where to look for `encoder.hpp`. The adjacent `cpp` folder contains the library implementation from Lesson 2.2. The file called `encoder.cpp` in the current folder is the separate, stand-alone example from 2.1b.
+In C++, `-I ../cpp` tells the compiler where to look for `encoder.hpp`. The adjacent `cpp` folder contains the library implementation from Lesson 2.2. The file called `encoder.cpp` in the current folder is the separate, stand-alone example from 2.1.2.
 
 ```console
 $ mkdir -p build

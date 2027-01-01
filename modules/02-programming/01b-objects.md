@@ -1,4 +1,4 @@
-# 2.1b · Build the same encoder class in Python and C++
+# 2.1.2 · Write the same encoder class in Python and C++
 
 Two wheels both report 1,024 ticks. The left encoder gives 2,048 ticks per turn, the right 4,096. How far did **each** wheel turn? Sketch your prediction before running either program.
 

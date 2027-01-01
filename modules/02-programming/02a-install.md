@@ -1,4 +1,4 @@
-# 2.2a · Find an installed library
+# 2.2.1 · Find an installed library
 
 Why can a working program stop working when you move it? In this experiment you will install your encoder **inside your course folder**, then help Linux find the file it needs. You will deliberately encounter one error.
 
