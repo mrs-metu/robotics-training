@@ -1,87 +1,209 @@
 # 1.5 · Install ROS 2 Jazzy Desktop Full and the lab tools
 
-Start a fresh Ubuntu Bash terminal at the course root. Keep `.venv` inactive. Complete [repository setup](04-ros-package-source.md) first, including the candidate check.
+At the end of [Lesson 1.4](04-ros-package-source.md), Ubuntu could find ROS 2. Here you will install it, make it visible to a terminal and check the five packages you linked to your ROS workspace.
 
-## What you will install
+Start a fresh Ubuntu Bash terminal. For Docker, use the course container. Keep the project virtual environment inactive. Run each command only after the previous step has succeeded.
 
-[Desktop Full](https://index.ros.org/p/desktop_full/#jazzy) includes Desktop, perception, simulation and Gazebo examples. Many optional ROS packages ship separately. The list below adds the camera driver, plugin development tools and transform messages. The compiled MuJoCo interface comes from your `mrs_sim` checkout. You will build it in [Lesson 4.2](../04-robotics/02-reference-simulation.md).
+## 1 · Check the available space
 
-| Work | Official references |
+Go to the repository you cloned.
+
+```console
+$ cd ~/git/robotics-training
+(no output)
+```
+
+`df` reports disk space. `-h` requests readable units. The final `/` asks about the filesystem that holds the Ubuntu installation.
+
+```console
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3  110G   28G   77G  27% /
+```
+
+Find the **Avail** column. The numbers above are examples. Docker may show `overlay` as the filesystem. Remember the available space so you can compare it with APT's estimate before installing.
+
+Refresh the package lists.
+
+```console
+$ sudo apt update
+…
+Reading package lists... Done
+…
+```
+
+Ubuntu recommends bringing existing packages up to date before adding ROS. This step can update software across the Ubuntu system. Read the proposed changes. If you are on a managed computer, follow its update policy.
+
+```console
+$ sudo apt upgrade
+…
+Do you want to continue? [Y/n]
+```
+
+Enter `y` to accept or `n` to cancel. If APT reports nothing to upgrade, continue. If Ubuntu requests a restart, do that first, reopen Ubuntu Bash and repeat the first `cd` step above.
+
+## 2 · Read the package list before installing
+
+[Desktop Full](https://index.ros.org/p/desktop_full/#jazzy) is a **metapackage**. Requesting this one name tells APT to install a collection, including ROS desktop tools, perception, simulation and Gazebo demos. Some tools used later in the course have separate packages. For example, the USB camera driver is called `ros-jazzy-usb-cam`.
+
+Open [ros-packages.sh](../../tools/ros-packages.sh) in VS Code. The list has one name per line. Comments group the names by purpose. Find one from each row.
+
+| Find this name | What you will use it for |
 |---|---|
-| Build a workspace and resolve dependencies | [Jazzy installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) · [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) · [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html) |
-| Inspect nodes and create a Python panel | [rqt Python plugins](https://index.ros.org/p/rqt_gui_py/#jazzy) · [Qt Designer tools](https://packages.ubuntu.com/noble/qttools5-dev-tools) |
-| Capture, transport and process images | [usb_cam](https://index.ros.org/p/usb_cam/#jazzy) · [image_transport](https://index.ros.org/p/image_transport/#jazzy) · [cv_bridge](https://index.ros.org/p/cv_bridge/#jazzy) · [Ubuntu OpenCV](https://packages.ubuntu.com/noble/python3-opencv) |
-| Display a robot and publish transforms | [URDF tutorials](https://index.ros.org/p/urdf_tutorial/#jazzy) · [robot_state_publisher](https://index.ros.org/p/robot_state_publisher/#jazzy) · [tf2_msgs](https://index.ros.org/p/tf2_msgs/#jazzy) |
+| `ros-dev-tools` | Prepare and build ROS projects. |
+| `ros-jazzy-demo-nodes-cpp` | Run a program that sends example messages. |
+| `ros-jazzy-rqt-plot` | Plot numbers as they arrive. |
+| `ros-jazzy-cv-bridge` | Convert a ROS camera message into an image that OpenCV can process. |
+| `ros-jazzy-robot-state-publisher` | Calculate where robot parts are from a model and joint measurements. |
 
-## Install the course packages
+The script passes all 53 names to APT. At the bottom, find the two actions. **preview** uses `apt-get --simulate install` to check the plan without installing anything. **install** uses `sudo apt install` and lets APT ask for confirmation. You can run these from the course folder as your ordinary user.
 
-Use the same Bash terminal for the next three blocks. Review the proposed updates and available disk space before confirming. The full installation includes large graphics and simulation libraries.
+## 3 · Preview, then install
 
-```bash
-export LAB="$HOME/git/robotics-training"
-cd "$LAB"
-sudo apt update
-sudo apt upgrade
-df -h /
+Try the preview. It can print hundreds of lines because packages depend on other packages. Your count will be different if some are already installed.
+
+```console
+$ bash tools/ros-packages.sh preview
+Checking 53 package names. No changes will be made.
+Reading package lists... Done
+…
+The following NEW packages will be installed:
+…
 ```
 
-Define the package list. The blank lines separate development, communication, graphical tools, imaging and simulation. APT handles dependencies and packages already installed.
+**Stop if the preview fails.** If you see `Unable to locate package`, check the exact name. For example, inspect the APT entry for the robot state publisher.
 
-```bash
-course_packages=(
-  ros-jazzy-desktop-full ros-dev-tools python3-colcon-common-extensions python3-rosdep
-  ros-jazzy-ament-cmake ros-jazzy-rclcpp ros-jazzy-rclpy
-  ros-jazzy-launch-ros ros-jazzy-ros2launch ros-jazzy-ament-index-python
-
-  ros-jazzy-demo-nodes-cpp ros-jazzy-demo-nodes-py ros-jazzy-turtlesim
-  ros-jazzy-std-msgs ros-jazzy-std-srvs ros-jazzy-sensor-msgs ros-jazzy-geometry-msgs
-  ros-jazzy-rosbag2 ros-jazzy-rosbag2-storage-mcap ros-jazzy-rosbag2-storage-sqlite3
-
-  ros-jazzy-rqt ros-jazzy-rqt-common-plugins ros-jazzy-rqt-graph ros-jazzy-rqt-plot
-  ros-jazzy-rqt-image-view ros-jazzy-rqt-gui-py ros-jazzy-qt-gui ros-jazzy-python-qt-binding
-  python3-pyqt5 python3-pyqt5.qtsvg python3-pyqtgraph qttools5-dev-tools pyqt5-dev-tools
-
-  ros-jazzy-usb-cam ros-jazzy-image-tools ros-jazzy-image-view ros-jazzy-cv-bridge
-  ros-jazzy-image-transport ros-jazzy-image-transport-plugins
-  ros-jazzy-compressed-image-transport python3-opencv libopencv-dev v4l-utils
-
-  ros-jazzy-rviz2 ros-jazzy-joint-state-publisher-gui ros-jazzy-robot-state-publisher
-  ros-jazzy-urdf-tutorial ros-jazzy-xacro ros-jazzy-tf2-tools ros-jazzy-tf2-ros
-  ros-jazzy-tf2-msgs libglfw3-dev python3-yaml
-)
+```console
+$ apt-cache policy ros-jazzy-robot-state-publisher
+ros-jazzy-robot-state-publisher:
+  Installed: (none)
+  Candidate: 3.3.…
+…
 ```
 
-Preview the entire installation first. The second command runs only if APT can resolve the list. Review the summary before accepting. If you opened a new terminal, define the array again.
+A missing candidate means you should revisit the software sources in [Lesson 1.4](04-ros-package-source.md). For unmet dependencies, check the Ubuntu update groups there too. Keep the package list intact. Mixing ROS releases or installing a similarly named Python package can leave a broken system.
 
-```bash
-apt-get --simulate install "${course_packages[@]}" &&
-  sudo apt install "${course_packages[@]}"
+When the preview succeeds, ask APT to install the list.
+
+```console
+$ bash tools/ros-packages.sh install
+Requesting 53 packages from APT.
+…
+After this operation, … of additional disk space will be used.
+Do you want to continue? [Y/n]
 ```
 
-If APT reports a missing package, leave it in the list. For example, inspect `apt-cache policy ros-jazzy-robot-state-publisher` and compare your architecture with the status pages in [Lesson 1.4](04-ros-package-source.md). Check for outdated package lists, disabled Ubuntu suites or an incorrect release. If the binary is genuinely unavailable, record the exact package, architecture and error for the lab. Keep the affected exercise pending. Avoid mixing ROS distributions or substituting a pip package for a missing ROS integration.
+Read the disk space estimate and check for unexpected removals. If the plan looks right, enter `y` and press Enter. Leave this window open until downloads and configuration finish. If all packages are already installed, APT can return directly to the prompt.
 
-## Resolve the workspace dependencies
+## 4 · Connect this shell to ROS 2
 
-[rosdep](https://github.com/ros-infrastructure/rosdep) reads the dependencies declared in each package's `package.xml`. Initialize the system source list once per Ubuntu installation or container. Run the update as your own user. Run the commands below after APT finishes successfully.
+Find the file installed by ROS. A setup file is a script that adjusts the shell's search paths.
 
-```bash
-source /opt/ros/jazzy/setup.bash
-command -v ros2 colcon rosdep
-if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then
-  sudo rosdep init
-fi
-rosdep update --rosdistro jazzy
-bash "$LAB/tools/git/link_workspace.sh"
-cd "$HOME/ros_ws"
-colcon list
-rosdep install --from-paths src --ignore-src --rosdistro jazzy
-rosdep check --from-paths src --ignore-src --rosdistro jazzy
-cd "$LAB"
+```console
+$ ls /opt/ros/jazzy/setup.bash
+/opt/ros/jazzy/setup.bash
 ```
 
-Expect `mrs_source`, `mrs_reader`, `mrs_models`, `mrs_sim` and `mrs_control` in `colcon list` and a successful dependency check. If the link script reports a conflict, inspect it before proceeding. `--ignore-src` tells rosdep that packages in this workspace will be built locally. Repeat the dependency check whenever you add a package. Standalone examples outside `src/` still need the system packages above.
+Use `source` to apply those changes to the **current shell**. A newly opened shell has its own settings, so you will repeat this step in new ROS terminals.
 
-**Check yourself.** Find the ROS package corresponding to the APT name `ros-jazzy-robot-state-publisher` with `ros2 pkg prefix --share robot_state_publisher`. Inspect its `package.xml`, then try the [fresh-terminal checks](06-check-the-environment.md).
+```console
+$ source /opt/ros/jazzy/setup.bash
+(no output)
+```
+
+Check that the shell now knows which release you selected.
+
+```console
+$ echo "$ROS_DISTRO"
+jazzy
+```
+
+Locate the command you will use to run ROS programs.
+
+```console
+$ command -v ros2
+/opt/ros/jazzy/bin/ros2
+```
+
+APT used a name with hyphens. Inside ROS the same package has a shorter name with underscores. Ask ROS for the folder where `robot_state_publisher` was installed.
+
+```console
+$ ros2 pkg prefix --share robot_state_publisher
+/opt/ros/jazzy/share/robot_state_publisher
+```
+
+## 5 · Check the workspace
+
+A **dependency** is something a program needs in order to build or run. Each ROS package describes these requirements in `package.xml`. The `rosdep` tool reads those files and finds the corresponding Ubuntu packages.
+
+First check if this Ubuntu installation already has a rosdep configuration. A missing file is expected the first time.
+
+```console
+$ ls /etc/ros/rosdep/sources.list.d/20-default.list
+ls: cannot access '/etc/ros/rosdep/sources.list.d/20-default.list': No such file or directory
+```
+
+**Only if the file is missing**, create the default configuration once. If the first command printed a path instead, skip this initialization. An existing file can be reused.
+
+```console
+$ sudo rosdep init
+Wrote /etc/ros/rosdep/sources.list.d/20-default.list
+…
+```
+
+Download the dependency information for Jazzy as your ordinary user. This writes a cache under your own home folder.
+
+```console
+$ rosdep update --rosdistro jazzy
+…
+updated cache in /home/ada/.ros/rosdep/sources.cache
+```
+
+Move to your ROS workspace. The links in its `src` folder point back to files in the Git clone.
+
+```console
+$ cd ~/ros_ws
+(no output)
+```
+
+Ask the build tool `colcon` to report which source packages it can see. It can read the files before anything has been compiled.
+
+```console
+$ colcon list --names-only
+mrs_control
+mrs_models
+mrs_reader
+mrs_sim
+mrs_source
+```
+
+**If any are missing**, check the links from the earlier workspace lesson. You can restore missing links from any folder with the following helper. It stops if an existing path points somewhere else. Diagnose that path before making changes.
+
+```console
+$ bash ~/git/robotics-training/tools/git/link_workspace.sh
+…
+/home/ada/ros_ws/src/mrs_sim -> ../../git/robotics-training/robots/mrs_sim
+…
+```
+
+Once all five names appear, let `rosdep` install any remaining dependencies. `--from-paths src` tells it where to read the package descriptions. `--ignore-src` skips dependencies that are already present as source in the workspace. If APT asks to install anything, review its proposal as before.
+
+```console
+$ rosdep install --from-paths src --ignore-src --rosdistro jazzy
+…
+#All required rosdeps installed successfully
+```
+
+The line starting with `#` is output from rosdep. Now check the result independently.
+
+```console
+$ rosdep check --from-paths src --ignore-src --rosdistro jazzy
+All system dependencies have been satisfied
+```
+
+**Check your understanding.** Point to one file in the Git checkout and its link under `~/ros_ws/src`. Explain how `colcon` found that package even though you have yet to build it. In [Lesson 1.6](06-check-the-environment.md) you will run two programs that Ubuntu installed for you.
+
+**References** · [Jazzy installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) · [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) · [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html)
 
 ---
 

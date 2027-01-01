@@ -1,33 +1,139 @@
-# 2.4 · Object design, ownership and concurrent measurements
+# 2.4 · Copies, references and pointers
 
-Use the CMake build from Lesson 2.2 and the installed Python package from Lesson 2.3. Before running the examples, predict what should remain identical across runs if the operating system changes the order of the threads.
+Two functions use the left encoder. One changes the calibration from 4,096 to 2,048. Should the other function see the change? The answer depends on whether both functions use the **same object** or separate copies.
 
-## Design exercises
+We will test this inside one running program. You will use the C++ and Python encoders from Lessons 2.2 and 2.3. The [two-thread logging experiment](04b-threads.md) builds on the same idea.
 
-| Exercise | C++ | Python | Evidence |
-|---|---|---|---|
-| Calibrate an encoder | Private state, a `const` reader and a setter | The `_counts` convention and `@property` | A zero resolution is rejected and the prior value survives. |
-| Swap two sensors | Abstract `Sensor`, virtual destructor, `read() const` and `override` | Two classes with the same interface, optionally using `abc.ABC` | Switch from a constant sensor to a noisy one without editing the logger. |
-| Share state | A copy, `const&`, borrowed pointer and `unique_ptr` | References, mutation and copying | Identify the object that changed after each call and who controls its lifetime. |
-| Log measurements | `std::thread`, `std::mutex`, `std::lock_guard` and `join` | `threading.Thread`, `Lock`, `with` and `join` | Each producer supplies 100 valid records. |
+## Give one Python object two names
 
-## Run two producers
+Open a fresh terminal and go to the course directory.
 
-Read the [C++ logger](../../examples/programming/cpp/log_angles.cpp) and [Python logger](../../examples/programming/log_angles.py). Each sensor emits a name, a sequence number from 0 through 99 and an angle. The right encoder turns in the opposite direction. Both loggers protect the list update and counter increment with one lock. File writing starts after both threads have joined, outside the lock.
-
-```bash
-source "$LAB/.venv/bin/activate"
-src="$LAB/examples/programming"
-cd "$LAB/runs/programming"
-./build/log_angles
-python "$src/log_angles.py"
-head cpp_angles.csv python_angles.csv
-python "$src/check_logs.py"
+```console
+$ cd ~/git/robotics-training
+(no output)
 ```
 
-The [verifier](../../examples/programming/check_logs.py) checks all 200 distinct sensor–sequence pairs and the angle for each pair, independent of row order. In [CMakeLists.txt](../../examples/programming/cpp/CMakeLists.txt), find `find_package(Threads REQUIRED)` and the `Threads::Threads` target. Standard CPython 3.12 has a global interpreter lock, so CPU-bound Python code does not automatically speed up across cores when you add threads.
+Activate the environment containing your installed Python encoder.
 
-**Try independently.** Save a copy of one CSV. Replace one data row with another row from the same file. The row count stays at 200. Predict which check will fail, run the verifier and regenerate the original file. Then implement the two sensor classes in the design table.
+```console
+$ source .venv/bin/activate
+(no output)
+```
+
+Move to your own source folder.
+
+```console
+$ cd exercises/encoder
+(no output)
+```
+
+Create `calibrate.py` in this directory. A **reference** lets you reach an existing object. The assignment `other = left` gives a second name to the same encoder. For the second experiment, `copy(left)` makes another encoder starting with the same calibration.
+
+```python
+from copy import copy
+from lab_encoder import Encoder
+
+left = Encoder()
+other = left
+other.resolution = 2048
+print("two names", left.resolution, other.resolution)
+
+spare = copy(left)
+spare.resolution = 1024
+print("a copy", left.resolution, spare.resolution)
+```
+
+Before you run it, point to the two lines that change a resolution. Which one also changes the reading you get through `left`?
+
+```console
+$ python calibrate.py
+two names 2048 2048
+a copy 2048 1024
+```
+
+Here a simple copy works because the encoder only holds an integer. An object containing a list can still share that list with its copy. Leave the Python environment before the C++ experiment.
+
+```console
+$ deactivate
+(no output)
+```
+
+## Compare three ways to pass a C++ object
+
+Create `calibrate.cpp` in the same folder. Read the three function headings first. The punctuation immediately after `Encoder` changes what each function receives.
+
+```cpp
+#include "encoder.hpp"
+#include <iostream>
+
+void by_value(Encoder item) {
+    item.set_resolution(2048);
+}
+
+void by_reference(Encoder& item) {
+    item.set_resolution(2048);
+}
+
+void by_pointer(Encoder* item) {
+    if (item == nullptr) {
+        std::cout << "no encoder\n";
+        return;
+    }
+    item->set_resolution(1024);
+}
+
+int main() {
+    Encoder left;
+    by_value(left);
+    std::cout << "value " << left.resolution() << "\n";
+    by_reference(left);
+    std::cout << "reference " << left.resolution() << "\n";
+    by_pointer(&left);
+    std::cout << "pointer " << left.resolution() << "\n";
+    by_pointer(nullptr);
+}
+```
+
+- `void` means the function returns no result. It can still change the object it receives.
+- `Encoder item` makes a local **copy**. That copy disappears when the function returns.
+- `Encoder& item` gives the function a **reference** to the original object. A change through `item` changes `left`.
+- `Encoder* item` receives a **pointer**, a value that can store an object's address. In a call, `&left` asks for that address. The arrow in `item->set_resolution` uses the pointer to reach the object.
+- `nullptr` means no object was supplied. The early `return` prevents use of an empty pointer.
+
+## Test your predictions
+
+Write down three numbers and one message. Now identify the supplied files you need. The path starts with `../..` because you are inside `exercises/encoder`, two directories below the course root.
+
+```console
+$ cpp=../../examples/programming/cpp
+(no output)
+```
+
+Check the header location.
+
+```console
+$ ls "$cpp/encoder.hpp"
+../../examples/programming/cpp/encoder.hpp
+```
+
+Use the existing `build` directory from Lesson 2.1a. `-I` adds a folder where the compiler can find the header. You must also supply the file containing the method definitions.
+
+```console
+$ g++ -std=c++17 -I "$cpp" calibrate.cpp "$cpp/encoder.cpp" -o build/calibrate
+(no output)
+```
+
+```console
+$ ./build/calibrate
+value 4096
+reference 2048
+pointer 1024
+no encoder
+```
+
+**Who keeps the object alive?** Here `main` creates `left`. Each function can use it only while it exists. The pointer borrows access. Keeping that address after `left` goes out of scope would leave a pointer to an object that no longer exists.
+
+**Checkpoint.** Reopen [main.cpp](../../examples/programming/cpp/main.cpp). Its reader uses `const Encoder&`. Which character avoids copying? Which word would prevent the reader from calling a setter? Try changing the argument of `by_reference` to `const Encoder&` in your own file. Predict the compiler error and restore the working version afterwards.
 
 ---
 

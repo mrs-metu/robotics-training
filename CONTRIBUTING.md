@@ -31,6 +31,12 @@ git diff --cached
 git commit -m "Update the reader calibration example"
 ```
 
+## Write terminal examples
+
+Give a reason to run each command before showing it. Use [the lesson template](templates/lesson.md). Each `console` block begins with `$ ` for Bash or `PS> ` for PowerShell, one command and a newline. Follow it with the example output, `(no output)` or `(running silently)`. Separate consecutive commands, even when the first one prints nothing. Show the prompt only once in each block. Label source snippets with their filename and language. Leave comments in the file they explain.
+
+On the training page the result is visible by default. Readers can hide it to test themselves. Check the page and the Markdown preview. A learner should be able to tell what to type, what to save and when to switch terminals.
+
 ## Add a lesson
 
 1. Copy the [lesson template](templates/lesson.md) into the appropriate module. Use a descriptive name such as `05b-sensor-calibration.md` for an insertion after Lesson 3.5. You can keep all existing filenames.

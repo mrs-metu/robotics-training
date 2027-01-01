@@ -160,3 +160,38 @@ tr,img { break-inside: avoid }
  }
 
 @media(max-width: 365px) { header nav { flex-wrap: wrap } header nav a { font-size: .75rem } .hero h1 { font-size: 10.5vw } .instrument .small {font-size:.64rem} }
+
+/* Keep terminal inputs, responses and source files visually distinct. */
+.terminal { border: 1px solid #c4d5d4; border-radius: 10px; overflow: hidden; background: #fff; margin: 1.1rem 0 1.42rem; break-inside: avoid }
+.terminal .entry { background: #103343; padding: .7rem 1rem .8rem; color: #f5fbff }
+.terminal .action,.terminal summary,.folder-map span { font-size: .72rem; font-weight: 690; text-transform: uppercase; letter-spacing: .075em }
+.terminal .action { display: block; color: #a3e3d3; user-select: none }
+.terminal pre,.terminal kbd,.terminal samp,.path-lab output { font: .9rem/1.6 ui-monospace,"Liberation Mono",Consolas,monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+.terminal pre { padding: 0; margin: .25rem 0 0 }
+.terminal .prompt { color: #ffac7e; user-select: none; font-weight: bold }
+.terminal details { padding: .68rem 1rem .74rem }
+.terminal summary { color: #075d55; cursor: pointer; user-select: none }
+.terminal summary:hover,.practice-toggle:hover { text-decoration: underline }
+.terminal .quiet { color: #4b626d; font-size: .91rem; margin: .17rem 0 0 }
+.practice-toggle,.path-actions button { font: inherit; font-weight: 610; color: #075d55; background: #fff; border: 1px solid #93b9b2; padding: .42rem .8rem; border-radius: 7px; cursor: pointer; font-size: .85rem }
+.path-lab { padding: 1.25rem; background: #e9f4f1; border: 1px solid #badbd2; border-radius: 12px; margin: 1.75rem 0 }
+.path-lab h3 { margin-top: 0 }
+.folder-map { display: grid; gap: .8rem; grid-template-columns: 1fr 1fr; padding: .6rem 0 }
+.folder-map>div { position: relative; padding: .52rem; color: var(--ink); background: #fff; border: 1px solid #bdd5d0; border-radius: 8px; text-align: center }
+.folder-map>div:nth-child(-n+2) { grid-column: span 2; width: 65%; justify-self: center }
+.folder-map>div:not(:first-child)::before { content: ""; position: absolute; background: #729e99; height: .85rem; width: 2px; left: 50%; top: -.86rem }
+.folder-map>div.here { color: #fff; background: #08675f; border-color: #08675f }
+.folder-map span { display: block; font-size: .66rem }
+.folder-map code { background: none; color: inherit; padding: 0 }
+.path-actions { display: flex; gap: .4rem; flex-wrap: wrap; margin: .65rem 0 }
+.path-actions button { font-family: ui-monospace,monospace; padding: .35rem .56rem }
+.path-actions button:hover,.practice-toggle:hover { background: #d7eee8 }
+.path-lab output { display: block; color: #fff; padding: .86rem 1rem; border-radius: 7px; background: #103343 }
+@media(max-width: 500px) {
+  .terminal pre,.terminal kbd,.terminal samp,.path-lab output { font-size: .8rem }
+  .path-lab { padding: .75rem }
+}
+@media print {
+  .practice-toggle,.path-lab { display: none }
+  .terminal .entry,.terminal .action,.terminal .prompt { color: #111; background: #eee }
+}

@@ -76,6 +76,28 @@ def pager(source):
     return '<nav aria-label="Reading order" class="turn">' + "".join(parts) + "</nav>" if parts else ""
 
 
+def terminal_figure(match):
+    """Render a GitHub-readable console transcript without a copy-all control."""
+    raw = html.unescape(match[1])
+    line, separator, response = raw.partition("\n")
+    prompt, _, command = line.partition(" ")
+    if (prompt not in ("$", "PS>") or not command or not separator or
+            not response.strip() or re.search(r"^(?:\$|PS>) ", response, re.M)):
+        raise ValueError(f"Expected one command and an example result after {line!r}")
+    shell = "Bash" if prompt == "$" else "PowerShell"
+    if response == "(no output)":
+        result = '<p class="quiet">No output. The prompt returns.</p>'
+    elif response == "(running silently)":
+        result = '<p class="quiet">No text appears. The program is still running. Leave this terminal open.</p>'
+    else:
+        result = f'<pre><samp>{escape(response)}</samp></pre>'
+    return (f'<figure class="terminal" aria-label="{shell} example">'
+            f'<div class="entry"><span class="action">Type in {shell}</span>'
+            f'<pre><span class="prompt" aria-hidden="true">{escape(prompt)} </span>'
+            f'<kbd>{escape(command)}</kbd></pre></div>'
+            f'<details open><summary>Example result</summary>{result}</details></figure>')
+
+
 def markdown(source):
     body = read(source)
     if source in order and source.parent.parent == Path("modules"):
@@ -97,6 +119,10 @@ def markdown(source):
         return 'href="' + escape(link) + '"'
 
     rendered = re.sub(r'href="([^"]+)"', local_link, rendered)
+    rendered = re.sub(r'<pre class="console"><code>(.*?)</code></pre>',
+                      terminal_figure, rendered, flags=re.S)
+    if '<!-- practice-folders -->' in rendered:
+        rendered = rendered.replace('<!-- practice-folders -->', read("site/folder-practice.html"))
     rendered = re.sub(r'<table(.*?)>', r'<div class="scroll"><table\1>', rendered)
     return rendered.replace('</table>', '</table></div>')
 

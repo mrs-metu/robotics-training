@@ -17,6 +17,7 @@ if (angle) {
   drawArm();
 }
 for (const pre of document.querySelectorAll("pre")) {
+  if (pre.closest(".terminal, .path-lab")) continue;
   const panel = document.createElement("div");
   panel.className = "code";
   const label = document.createElement("div");
@@ -24,8 +25,9 @@ for (const pre of document.querySelectorAll("pre")) {
   copy.type = "button";
   copy.textContent = "Copy";
   copy.setAttribute("aria-label", "Copy code");
-  label.textContent = pre.className || "Code";
-  label.append(copy);
+  const labelMap = { "bash": "Bash file", "python": "Python", "cpp": "C++", "text": "Example", "yaml": "YAML", "xml": "XML" };
+  label.textContent = labelMap[pre.className] || pre.className || "Code";
+  if (!pre.classList.contains("text")) label.append(copy);
   pre.before(panel);
   panel.append(label, pre);
   copy.addEventListener("click", async () => {
@@ -48,4 +50,73 @@ if (topics) {
   menu.addEventListener("click", () => {
     menu.setAttribute("aria-expanded", String(!topics.classList.toggle("collapsed")));
   });
+}
+
+// Examples start open for first-time readers. Learners can hide results to practise.
+const transcripts = [...document.querySelectorAll(".terminal details")];
+if (transcripts.length > 1) {
+  const control = document.createElement("button");
+  control.type = "button";
+  control.className = "practice-toggle";
+  const sync = () => {
+    const anyOpen = transcripts.some(item => item.open);
+    control.textContent = anyOpen ? "Hide all example results" : "Show all example results";
+  };
+  control.addEventListener("click", () => {
+    const reveal = !transcripts.some(item => item.open);
+    for (const item of transcripts) item.open = reveal;
+    sync();
+  });
+  for (const item of transcripts) item.addEventListener("toggle", sync);
+  sync();
+  const intro = document.querySelector("article > p");
+  if (intro) intro.after(control);
+}
+
+// This is a small folder model. No input reaches a real shell.
+const lab = document.querySelector(".path-lab");
+if (lab) {
+  lab.hidden = false;
+  const base = "/home/ada/mrs-practice";
+  let current = base + "/readings";
+  const children = {
+    "/home/ada": ["mrs-practice"],
+    [base]: ["plots", "readings"],
+    [base + "/plots"]: [],
+    [base + "/readings"]: []
+  };
+  function run(command) {
+    let message = "";
+    if (command === "Reset") {
+      current = base + "/readings";
+      command = "pwd";
+    }
+    if (command === "pwd") message = current;
+    if (command === "ls") message = children[current].join("  ") || "(empty folder)";
+    if (command.startsWith("cd ")) {
+      const target = command.slice(3);
+      let path = current;
+      for (const part of target.split("/")) {
+        path = part === ".." ? path.slice(0, path.lastIndexOf("/")) : path + "/" + part;
+      }
+      if (!path.startsWith("/home/ada")) {
+        message = "This is outside the practice area. Press Reset to start again.";
+      } else if (Object.hasOwn(children, path)) {
+        current = path;
+        message = "No output. The prompt returns.";
+      } else message = "bash: cd: " + target + ": No such file or directory";
+    }
+    for (const cell of lab.querySelectorAll(".folder-map > div")) {
+      const path = cell.dataset.dir || "ada";
+      const active = path === current.split("/").at(-1);
+      cell.classList.toggle("here", active);
+      const role = cell.querySelector("span");
+      if (!role.dataset.initial) role.dataset.initial = role.textContent;
+      role.textContent = active ? "You are here" : role.dataset.initial;
+    }
+    lab.querySelector("output").textContent = "$ " + command + "\n" + message + "\nCurrent folder  " + current;
+  }
+  for (const button of lab.querySelectorAll("button"))
+    button.addEventListener("click", () => run(button.textContent));
+  run("pwd");
 }
