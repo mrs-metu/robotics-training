@@ -1,52 +1,107 @@
 # 3.7 · Record, replay and measure
 
-Run the launch file from lesson 3.5 in terminal A. Check that only one source publishes on `/angle_rad`. Prepare terminal B with the same ROS environment, including `source "$HOME/ros_ws/install/local_setup.bash"`. Bags go under the ignored `runs/` folder. Commit your code and observations separately from large binary recordings.
+A **bag** saves ROS messages and timing information so you can run an experiment again without its original source. You will record about five seconds of raw angles, then use the same measurements to test two reader settings.
+
+Set up **A**, **B** and **C** as runtime terminals in [Lesson 3.4](04-build-and-debug.md). Keep the build terminal separate. B will store the bag under the Git-ignored `runs/` folder. Commit your code and observations separately from large recordings.
 
 ## Record the raw data
 
-Use a fresh directory name each time. The recorder creates the final bag directory.
+**A** — Start the [two-node launch file](05-parameters-and-launch.md). Leave it running. Watch for the quarter-radian correction at the zero position.
 
-```bash
-mkdir -p "$LAB/runs"
-ros2 bag record -o "$LAB/runs/angles_01" /angle_rad
+```console
+$ ros2 launch mrs_reader angles.launch.py
+…
+[reader-2] [INFO] […] [angle_reader]: 0.2500 rad
+[reader-2] [INFO] […] [angle_reader]: 1.8208 rad
+…
 ```
 
-Once recording has started, wait about five seconds and press Ctrl+C in B. Inspect the finished bag.
+**B** — Check that exactly one source publishes the data. If there are two, stop the extra source before recording.
 
-```bash
-ros2 bag info "$LAB/runs/angles_01"
+```console
+$ ros2 topic info /angle_rad
+Type: std_msgs/msg/Float64
+Publisher count: 1
+Subscription count: 1
 ```
 
-Find the topic name, message type, duration and message count. A five-second capture at 10 Hz should contain roughly 50 samples. For a stream of evenly spaced samples, estimate its rate by dividing the number of intervals between samples by the elapsed time from the first to last sample.
+Create the parent folder for recordings.
+
+```console
+$ mkdir -p "$LAB/runs"
+(no output)
+```
+
+Choose a fresh name for the recording. The recorder creates `angles_01` itself. If you have already used that name, change it in every command below.
+
+```console
+$ ros2 bag record -o "$LAB/runs/angles_01" /angle_rad
+…
+[INFO] […] [rosbag2_recorder]: Subscribed to topic '/angle_rad'
+…
+```
+
+Wait about five seconds after the subscription appears. Press **Ctrl+C in B** and wait for the prompt so the recorder can finish writing. Then read the summary. Your time, message count and file name can differ.
+
+```console
+$ ros2 bag info "$LAB/runs/angles_01"
+Files:             angles_01_0.mcap
+…
+Storage id:        mcap
+…
+Duration:          4.900s
+…
+Messages:          50
+Topic information: Topic: /angle_rad | Type: std_msgs/msg/Float64 | Count: 50 | Serialization Format: cdr
+…
+```
+
+Find the topic name, message type, duration and message count in your output. The example contains 50 samples with **49 intervals** between them. Dividing 49 by 4.9 seconds gives 10 Hz. Estimate the rate of your own recording.
 
 ## Separate recorded values from live settings
 
-Stop the launch process in A. Start only the Python reader.
+**A** — Stop the launch process with **Ctrl+C**, which stops both nodes. Start only the Python reader. Its default offset is zero. It should wait quietly because you stopped the original publisher.
 
-```bash
-ros2 run mrs_reader reader
+```console
+$ ros2 run mrs_reader reader
+(running silently)
 ```
 
-In a third graphical ROS terminal, open the raw data field in rqt_plot.
+**B** — Play back the recorded topic. The player becomes the publisher and exits when it reaches the end of the recording. Watch for angle readings in A. The example shows one line from the playback log.
 
-```bash
-ros2 run rqt_plot rqt_plot /angle_rad/data
+```console
+$ ros2 bag play "$LAB/runs/angles_01" --topics /angle_rad
+…
+[INFO] […] [rosbag2_player]: Set rate to 1
+…
 ```
 
-In B, play back the recorded topic.
+**C** — Open the plot while playback is active. The final `data` selects the number inside each message. If the recording ends too soon, repeat the playback in B and select `/angle_rad/data` in the plot window. Keep the plot open.
 
-```bash
-ros2 bag play "$LAB/runs/angles_01" --topics /angle_rad
+```console
+$ ros2 run rqt_plot rqt_plot /angle_rad/data
+(running silently)
 ```
 
-Compare the plotted values with the reader output. If the plot missed the start, play the same bag again. The offset from the launch file was a reader setting. You recorded only the raw topic. In B, change the live reader setting and replay the same data.
+Compare the plotted values with the reader output. Replay as often as needed to see a full cycle. The file contains the raw topic. The 0.25 rad offset came from the launch file.
 
-```bash
-ros2 param set /angle_reader offset_rad 0.25
-ros2 bag play "$LAB/runs/angles_01" --topics /angle_rad
+**B** — After playback ends, change the setting on the live reader.
+
+```console
+$ ros2 param set /angle_reader offset_rad 0.25
+Set parameter successful
 ```
 
-Which trace changes? Explain how you could test two calibration settings against identical input data.
+Predict the lowest value in the plot and the lowest reading in A, then play the same file again.
+
+```console
+$ ros2 bag play "$LAB/runs/angles_01" --topics /angle_rad
+…
+[INFO] […] [rosbag2_player]: Set rate to 1
+…
+```
+
+Which trace changes? Explain how you could test two calibration settings against identical input data. Close the plot in C and stop the reader with **Ctrl+C in A**. If playback is still running in B, let it finish or press **Ctrl+C** there too.
 
 ## Independent repeat
 

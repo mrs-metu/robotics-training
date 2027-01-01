@@ -13,31 +13,68 @@ Recreate the launch and YAML files in your scratch package. Add their installati
 
 ## Run the supplied example
 
-Stop any standalone source and reader. Repeat the two-package build from [Lesson 3.4](04-build-and-debug.md). Prepare two fresh runtime terminals with the base ROS environment and `source "$HOME/ros_ws/install/local_setup.bash"`.
+Stop any standalone source and reader with **Ctrl+C**. Repeat the two-package build in the build terminal from [Lesson 3.4](04-build-and-debug.md). Follow its **Run in three terminals** setup for A and B only. Check that each can find the installed reader. Leave both at a prompt.
 
-In A, start the system.
+**A** — Start the system. The launch file starts both programs, so leave this terminal running. The process IDs, timestamps and first angle may differ.
 
-```bash
-ros2 launch mrs_reader angles.launch.py
+```console
+$ ros2 launch mrs_reader angles.launch.py
+…
+[INFO] [angle_source-1]: process started with pid [428]
+[INFO] [reader-2]: process started with pid [430]
+[reader-2] [INFO] […] [angle_reader]: 0.2500 rad
+[reader-2] [INFO] […] [angle_reader]: 1.8208 rad
+…
 ```
 
-In B, check the active parameter and locate the installed configuration.
+**B** — Ask the running node for the active value. If you see `Node not found`, wait a few seconds for discovery and try again.
 
-```bash
-ros2 param get /angle_reader offset_rad
-ros2 pkg prefix --share mrs_reader
-cat "$(ros2 pkg prefix --share mrs_reader)/config/reader.yaml"
+```console
+$ ros2 param get /angle_reader offset_rad
+Double value is: 0.25
 ```
 
-Expect **0.25 rad**. Check that the zero-tick sample prints as `0.2500 rad`. Change the value at runtime, stop the launch process with Ctrl+C and start it again. Which value returns?
+**B** — Locate the installed resources. Find the two occurrences of `mrs_reader`. The first names the installation folder, the second names the package inside `share`.
+
+```console
+$ ros2 pkg prefix --share mrs_reader
+/home/ada/ros_ws/install/mrs_reader/share/mrs_reader
+```
+
+Use the path from your own terminal. In a standard workspace `~` replaces your home folder.
+
+```console
+$ cat ~/ros_ws/install/mrs_reader/share/mrs_reader/config/reader.yaml
+angle_reader:
+  ros__parameters:
+    offset_rad: 0.25
+```
+
+Compare the setting with the active value. Find the zero-tick reading in A. It should print `0.2500 rad`.
 
 ![The reader reports 0.25 rad more at every encoder position when launched with the supplied YAML file.](../../docs-assets/ros2/reader-offset.png)
 
 *One cycle from each of two recorded ROS 2 runs, aligned at the source's zero-tick position. The bars show the values printed by the reader. At 2,048 ticks, for example, the reading changes from 3.1416 to 3.3916 rad. Which value should you see on the raw topic?*
 
+**B** — Change just the running reader. What will the zero-tick reading show now?
+
+```console
+$ ros2 param set /angle_reader offset_rad 0.1
+Set parameter successful
+```
+
+Look for `0.1000 rad` in A. Stop the launch process with **Ctrl+C in A**, wait for both programs to exit and press **↑** then Enter to launch again. In B repeat the parameter query. Which value returns? Did the file on disk change?
+
 ## Introduce a configuration error
 
-Stop A. Temporarily misspell the top-level node name in the supplied YAML file. Rebuild, launch and query the parameter. When the node name does not match, the reader keeps its declared default. Restore the correct name, rebuild and verify 0.25 rad again.
+Stop A. In the course [source YAML file](../../examples/ros2_ws/src/mrs_reader/config/reader.yaml), change only `angle_reader` to `angle_reder`. Keep the colon and indentation. Save, rebuild in the build terminal, then launch in A again. Query the parameter in B.
+
+```console
+$ ros2 param get /angle_reader offset_rad
+Double value is: 0.0
+```
+
+When the node name does not match, the reader keeps its declared default. Stop A, restore the correct name, rebuild and verify 0.25 rad again. Stop A with **Ctrl+C** before continuing.
 
 **Self-check.** Explain why the executable can start successfully even when the correction is wrong.
 

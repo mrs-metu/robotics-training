@@ -1,6 +1,14 @@
 # 3.8 · ROS 2 Jazzy reading guide
 
-Use the question that matches your current task. Check that the documentation URL contains `/en/jazzy/`. If a page is unavailable, search the [Jazzy branch of the ROS 2 documentation](https://github.com/ros2/ros2_documentation/tree/jazzy) for the same tutorial. Check the options on your machine with `ros2 <command> --help`, for example `ros2 topic pub --help`.
+Use the question that matches your current task. Check that the documentation URL contains `/en/jazzy/`. If a page is unavailable, search the [Jazzy branch of the ROS 2 documentation](https://github.com/ros2/ros2_documentation/tree/jazzy) for the same tutorial. In a [prepared ROS terminal](../01-environment/06-check-the-environment.md), add `--help` to a command to check which options your installation supports. This example shows how to publish a single message. Reading the help screen sends nothing.
+
+```console
+$ ros2 topic pub --help
+usage: ros2 topic pub [-h] [--stdin] [-r N] [-p N] [-1 | -t TIMES]
+…
+  -1, --once            Publish one message and exit
+…
+```
 
 | Official ROS 2 Jazzy resource | What to look for |
 |---|---|
