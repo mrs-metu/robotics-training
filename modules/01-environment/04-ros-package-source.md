@@ -8,18 +8,15 @@ You installed a compiler by asking Ubuntu for a package by name. How did Ubuntu 
 
 Open a new Ubuntu Bash terminal. For Docker, check that VS Code is connected to the course container. APT changes the Ubuntu environment where it runs.
 
-Ubuntu describes itself in a text file called `/etc/os-release`. Read its settings into this shell. The command returns quietly.
+Read Ubuntu's release name from `/etc/os-release`. You should see Ubuntu 24.04 and the code name **Noble**. Your last version number may be different.
 
 ```console
-$ source /etc/os-release
-(no output)
-```
-
-Two of those settings give the system name and the release nickname. Print them together.
-
-```console
-$ echo "$ID $VERSION_CODENAME"
-ubuntu noble
+$ head -n 5 /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
 ```
 
 Check which kind of processor the Ubuntu packages should target. `dpkg` is the tool Ubuntu uses to manage individual software packages.
@@ -38,14 +35,7 @@ $ locale charmap
 UTF-8
 ```
 
-**Only if the result differs**, set the text conventions for this shell to Ubuntu's built-in UTF-8 locale. Use a capital C.
-
-```console
-$ export LC_ALL=C.UTF-8
-(no output)
-```
-
-Repeat the check. If new shells keep giving a different answer, follow the [Jazzy locale instructions](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html#set-locale) before continuing.
+**If the result differs**, follow the [Jazzy locale instructions](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html#set-locale) and check again before continuing.
 
 ## 2 · Check the Ubuntu package sources
 
@@ -89,7 +79,7 @@ Look for all four names. If only `noble` appears, you may encounter conflicting 
 Return to the course folder in Ubuntu.
 
 ```console
-$ cd ~/git/robotics-training
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
