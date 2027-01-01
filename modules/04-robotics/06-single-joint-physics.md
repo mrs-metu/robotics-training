@@ -55,10 +55,10 @@ effort:
 Open `~/.cache/mrs_models/fr3/fr3.xml`. Find `fr3_joint2` inside `<actuator>`. The downloaded model assigns the low-level motor a position gain of 4,500 and a velocity gain of 450. For this joint, before clipping at ±87 N·m, the applied torque is
 
 $$
-\tau = 4500(q_{\rm ref}-q)-450\dot q .
+\tau = 4500(q_{\mathrm{ref}}-q)-450\omega .
 $$
 
-Substitute the sample. The position error contributes −26.006 N·m. The velocity term adds about −0.060 N·m. Their sum agrees with the actuator effort. At steady state the servo needs a position error to oppose gravity. Friction can also support part of the load. The reported effort is the actuator contribution, separate from gravity and friction.
+Read $q_{\mathrm{ref}}$ from the command and $q$ and $\omega$ from the position and velocity in the state message. Substitute the sample. The position error contributes −26.006 N·m. The velocity term adds about −0.060 N·m. Their sum agrees with the actuator effort. At steady state the servo needs a position error to oppose gravity. Friction can also support part of the load. The reported effort is the actuator contribution, separate from gravity and friction.
 
 Find the division of work in the code. [Posture::advance](../../robots/mrs_control/policy.hpp) sets a reference in the external controller. The MJCF defines the motor. [Plant::read](../../robots/mrs_sim/plant.hpp) reads `qfrc_actuator` at the joint’s velocity index. [Simulator::publish](../../robots/mrs_sim/sim.cpp) copies the result into `effort`.
 
@@ -91,11 +91,11 @@ A real arm combines many contributions to joint torque. To check a new term befo
 A dipole rotates with a shaft about +z. At rest the dipole points along +x and the field points along +y. Gravity is disabled. The shaft inertia is 0.0001 kg·m², the dipole moment is 0.1 A·m² and the field is 0.01 T. The field angle is measured from +x.
 
 $$
-\tau_z = mB\sin(\phi-q)-c\dot q|\dot q|,
-\qquad \ddot q = \tau_z/I.
+\tau_z = mB\sin(\phi-q)-c\omega|\omega|,
+\qquad \alpha = \tau_z/I.
 $$
 
-At zero angle and speed, the torque is +0.001 N·m. The initial acceleration should be +10 rad/s². Check the sign by applying the right-hand rule to the magnetic moment and field.
+Here **ω** is the shaft speed in rad/s, **c** is the drag coefficient and **α** is the angular acceleration. At zero angle and speed, the torque is +0.001 N·m. The initial acceleration should be +10 rad/s². Check the sign by applying the right-hand rule to the magnetic moment and field.
 
 ## Test the rotor three ways
 
