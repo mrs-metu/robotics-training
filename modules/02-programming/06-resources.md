@@ -20,8 +20,12 @@ Pick one task you struggled with. Write down what you expected, the result you o
 
 ## Objects and threads
 
+Return to one pair in [the OOP examples](../../examples/programming/oop/) and explain both implementations aloud. Follow an object from construction through its last use. Try one of the changes below on your exercise branch.
+
 | Question | Reference | Try it |
 |---|---|---|
+| Who can change a field? | [C++ classes and member access](https://www.learncpp.com/cpp-tutorial/public-and-private-members-and-access-specifiers/) and [Python properties](https://docs.python.org/3.12/library/functions.html#property) | Find the guard against zero resolution in the two setters. Explain why both constructors use the setter. |
+| Who sees a changed calibration? | [Python shallow copies](https://docs.python.org/3.12/library/copy.html) and [C++ pointers](https://en.cppreference.com/w/cpp/language/pointer.html) | Demonstrate the four outcomes in [2.4](04-objects-and-threads.md) from memory. |
 | What belongs to each object? | [Python classes](https://docs.python.org/3.12/tutorial/classes.html#class-and-instance-variables) | Give two encoders separate lists of readings. Append one value to the first list. Check that the other stays empty. |
 | When does a caller select a different method? | [Python inheritance](https://docs.python.org/3.12/tutorial/classes.html#inheritance) and [C++ interface guidance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rh-abstract) | Introduce one deliberately faulty sensor in [2.4a](04a-sensors.md). Can you identify it from its readings? |
 | Why should both workers finish before writing the file? | [Python threading](https://docs.python.org/3.12/library/threading.html) and [C++ thread examples](https://www.stroustrup.com/C++11FAQ.html#threads) | Locate the two calls to `join` and the first line that opens the CSV. Explain the order. |

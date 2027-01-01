@@ -7,7 +7,7 @@ This time the computer takes two steps. A program called a **compiler** translat
 Open a fresh Ubuntu terminal and enter your exercise directory.
 
 ```console
-$ cd ~/git/robotics-training/exercises/encoder
+$ cd ~/git/robotics_tutorials/exercises/encoder
 (no output)
 ```
 
@@ -18,15 +18,24 @@ $ ls wheel.py
 wheel.py
 ```
 
-Create `wheel.cpp` beside `wheel.py` in VS Code. Type the following C++ text into the new file and save it.
+Create `wheel.cpp` beside `wheel.py` in VS Code. Compare your Python calculation with the C++ program. Enter only the C++ version in the new file.
+
+```python
+ticks = 1024
+counts_per_turn = 4096
+turns = ticks / counts_per_turn
+angle = turns * 6.283185307179586
+print(round(angle, 4), "rad")
+```
 
 ```cpp
 #include <iostream>
 
 int main() {
-    int ticks = 1024;               // current measurement
+    int ticks = 1024;  // measurement
     int counts_per_turn = 4096;
-    double angle = 6.283185307179586 * ticks / counts_per_turn;
+    double angle = 6.283185307179586
+                   * ticks / counts_per_turn;
     std::cout << angle << " rad\n";
     return 0;
 }
@@ -63,7 +72,7 @@ $ ls build
 wheel
 ```
 
-The dot in `./` means the current folder. Run the executable inside its `build` folder.
+Run the executable you just built.
 
 ```console
 $ ./build/wheel
@@ -95,7 +104,7 @@ A half turn is π radians. You may see a different number of displayed digits in
 
 ## Find a mistake that compiles
 
-Change the calculation line to `double angle = (ticks / counts_per_turn) * 6.283185307179586;`. Predict, rebuild, then run. Both values in parentheses are integers. C++ evaluates `2048 / 4096` as the integer zero. Multiplying that zero by a decimal still gives zero. Restore the original calculation and confirm the half turn again.
+Replace the two-line angle calculation with `double angle = (ticks / counts_per_turn) * 6.283185307179586;`. Predict, rebuild, then run. Both values in parentheses are integers. C++ evaluates `2048 / 4096` as the integer zero. Multiplying that zero by a decimal still gives zero. Restore the original calculation and confirm the half turn again.
 
 ## Save the two programs with Git
 
