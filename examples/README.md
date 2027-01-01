@@ -13,7 +13,11 @@ Choose a starting point below. Open the linked lesson first for the environment,
 | Operator panel | Turtlesim, rqt Service Caller and Plot | [3.7a · Save a working panel](../modules/03-ros2/07a-rqt-panel.md) |
 | Camera and marker measurement | [Source](vision/camera.py) · [Tracker](vision/tracker.py) · [Measurement](vision/marker.py) | [3.7b · Track a marker](../modules/03-ros2/07b-camera.md) |
 | One-joint visual model | [URDF](robotics/arm.urdf) | [4.1 · Inspect frames](../modules/04-robotics/01-urdf-tf2-rviz.md) |
-| Two-joint MuJoCo demo | [Tracker](robotics/track.py) · [launch](robotics/bench.launch.py) | [4.3 · Follow a target](../modules/04-robotics/03-feedback-tracker.md) |
+| C++ MuJoCo simulator | [Device contract](../robots/README.md) · [models](../robots/mrs_models/README.md) · [launch](../robots/mrs_sim/robot.launch.py) | [4.2 · Build and run](../modules/04-robotics/02-reference-simulation.md) |
+| External C++ controller | [Worker](../robots/mrs_control/controller.cpp) · [policies](../robots/mrs_control/policy.hpp) · [test](../tools/check_robot.py) | [4.3 · Follow a target](../modules/04-robotics/03-feedback-tracker.md) |
+| Two-wheel car | [MJCF](../robots/mrs_models/diff_drive.xml) · [URDF](../robots/mrs_models/diff_drive.urdf) · [YAML](../robots/mrs_models/diff_drive.yaml) | [4.4b · Build a car](../modules/04-robotics/04b-differential-drive.md) |
+| Tracking experiment | [FR3 launch](robotics/bench.launch.py) · [CSV observer](robotics/track.py) | [4.5 · Compare runs](../modules/04-robotics/05-record-and-compare.md) |
 | Magnetic rotor | [Simulation](robotics/magnet.py) | [4.6 · Check the physics](../modules/04-robotics/06-single-joint-physics.md) |
+| Local Git tools | [Status and updates](../tools/git/repos.py) · [workspace links](../tools/git/link_workspace.sh) · [offline tests](../tools/git/test_tools.py) | [1.2 · Work from the clone](../modules/01-environment/02-terminal-and-git.md) |
 
 [Course overview](../README.md)
