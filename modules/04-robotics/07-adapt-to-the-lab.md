@@ -133,7 +133,7 @@ The three Menagerie profiles expose position servos. The car exposes wheel veloc
 Choose an extension and show one quantitative check.
 
 - **Sensor.** Add the rangefinder from [the car lesson](04b-differential-drive.md). Publish the reading with a frame and timestamp. Read it from a separate node. Check its value at reset.
-- **Camera.** Add a fixed camera frame to the URDF and a corresponding MJCF camera. A frame provides geometry. To produce images, implement a rendering and image publishing path, then reuse the subscriber from [Lesson 3.7b](../03-ros2/07b-camera.md). Compare its frame ID and pixel encoding with the original camera source.
+- **Camera.** Add a fixed camera frame to the URDF and a corresponding MJCF camera. A frame provides geometry. To produce images, implement a rendering and image publishing path, then reuse the subscriber from [Lesson 3.7.2](../03-ros2/07b-camera.md). Compare its frame ID and pixel encoding with the original camera source.
 - **Physics.** Apply the drag law from [the rotor exercise](06-single-joint-physics.md) to a named simulated degree of freedom. Write the external force each step before integration. Check that its mechanical power is never positive.
 - **Hardware preparation.** Write down the units, sign, calibration, limits, update rate and loss-of-communication behavior of a proposed encoder or motor driver. Use recorded or synthetic data to test a simulated sign error and missing samples. Keep this exercise offline.
 

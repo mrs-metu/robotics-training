@@ -87,9 +87,9 @@ $ ros2 run tf2_ros tf2_echo trunk FR
 
 In RViz select `world` as the fixed frame. If no model appears, inspect `/go1/robot_description` and the RobotModel description topic. Switch to `trunk`. Which apparent motion disappears? Explain why a floating base contributes seven position coordinates and six velocity coordinates while requiring zero motor commands.
 
-![Go1 in RViz with the world grid and four foot markers](../../docs-assets/simulation/rviz-go1.png)
+![Go1 in RViz with the world grid and four legs](../../docs-assets/simulation/rviz-go1.png)
 
-*RViz screenshot from the same ROS 2 launch. Each orange marker represents a foot site. Compare [all four robots in RViz and MuJoCo](../../robots/mrs_models/README.md).*
+*RViz screenshot from the same ROS 2 launch. Find the front-right leg and trace it from the hip to the foot. Compare [all four robots in RViz and MuJoCo](../../robots/mrs_models/README.md).*
 
 ## Trace one front leg
 
