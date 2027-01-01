@@ -1,0 +1,10 @@
+<section class="instrument" aria-label="Interactive FR3 joint and tool position">
+  <div class="row small"><span>Franka FR3 &nbsp; / &nbsp; MuJoCo</span>$lesson</div>
+  <div class="fr3-view">
+    <img class="fr3-base" src="${root}docs-assets/simulation/fr3-start.webp" alt="Franka Research 3 arm at its home position with the tool path marked in orange">
+    <img class="fr3-poses" src="${root}docs-assets/simulation/fr3-sweep.webp" alt="" aria-hidden="true">
+  </div>
+  <label for="angle" class="row"><span>Move joint 1</span><output for="angle" id="rad">0° · 0.000 rad</output></label>
+  <input type="range" min="0" max="90" value="0" step="5" id="angle" aria-label="FR3 joint 1 angle in degrees">
+  <div class="readings"><span>Tool position</span><output for="angle" id="xyz">x 554.5 · y 0.0 · z 624.5 mm</output></div>
+</section>

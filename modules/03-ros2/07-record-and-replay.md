@@ -25,17 +25,27 @@ Publisher count: 1
 Subscription count: 1
 ```
 
-Create the parent folder for recordings.
+**B** — Enter the course folder and create `runs` if it is missing.
 
 ```console
-$ mkdir -p "$LAB/runs"
+$ cd ~/git/robotics_tutorials
+(no output)
+```
+
+```console
+$ mkdir -p runs
+(no output)
+```
+
+```console
+$ cd runs
 (no output)
 ```
 
 Choose a fresh name for the recording. The recorder creates `angles_01` itself. If you have already used that name, change it in every command below.
 
 ```console
-$ ros2 bag record -o "$LAB/runs/angles_01" /angle_rad
+$ ros2 bag record -o angles_01 /angle_rad
 …
 [INFO] […] [rosbag2_recorder]: Subscribed to topic '/angle_rad'
 …
@@ -44,7 +54,7 @@ $ ros2 bag record -o "$LAB/runs/angles_01" /angle_rad
 Wait about five seconds after the subscription appears. Press **Ctrl+C in B** and wait for the prompt so the recorder can finish writing. Then read the summary. Your time, message count and file name can differ.
 
 ```console
-$ ros2 bag info "$LAB/runs/angles_01"
+$ ros2 bag info angles_01
 Files:             angles_01_0.mcap
 …
 Storage id:        mcap
@@ -70,7 +80,7 @@ $ ros2 run mrs_reader reader
 **B** — Play back the recorded topic. The player becomes the publisher and exits when it reaches the end of the recording. Watch for angle readings in A. The example shows one line from the playback log.
 
 ```console
-$ ros2 bag play "$LAB/runs/angles_01" --topics /angle_rad
+$ ros2 bag play angles_01 --topics /angle_rad
 …
 [INFO] […] [rosbag2_player]: Set rate to 1
 …
@@ -95,7 +105,7 @@ Set parameter successful
 Predict the lowest value in the plot and the lowest reading in A, then play the same file again.
 
 ```console
-$ ros2 bag play "$LAB/runs/angles_01" --topics /angle_rad
+$ ros2 bag play angles_01 --topics /angle_rad
 …
 [INFO] […] [rosbag2_player]: Set rate to 1
 …

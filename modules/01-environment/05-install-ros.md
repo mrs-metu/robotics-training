@@ -9,7 +9,7 @@ Start a fresh Ubuntu Bash terminal. For Docker, use the course container. Keep t
 Go to the repository you cloned.
 
 ```console
-$ cd ~/git/robotics-training
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
@@ -95,35 +95,57 @@ Do you want to continue? [Y/n]
 
 Read the disk space estimate and check for unexpected removals. If the plan looks right, enter `y` and press Enter. Leave this window open until downloads and configuration finish. If all packages are already installed, APT can return directly to the prompt.
 
-## 4 · Connect this shell to ROS 2
+## 4 · Load ROS automatically in new terminals
 
-Find the file installed by ROS. A setup file is a script that adjusts the shell's search paths.
+Ubuntu has installed ROS 2 under `/opt/ros/jazzy`. Bash needs a way to find its programs and libraries. First check that the setup file exists.
 
 ```console
 $ ls /opt/ros/jazzy/setup.bash
 /opt/ros/jazzy/setup.bash
 ```
 
-Use `source` to apply those changes to the **current shell**. A newly opened shell has its own settings, so you will repeat this step in new ROS terminals.
+If you see `No such file or directory`, check the installation before editing anything.
+
+### Save one line in your Bash startup file
+
+Open `~/.bashrc` in VS Code as you did for the [Git shortcuts](02b-github-and-copilot.md). In Docker, open the Ubuntu user's file inside the container. Search for `/opt/ros/` first. If the Jazzy line is already there, keep just one copy. If another ROS release loads here, use a separate Ubuntu environment for Jazzy so the two installations stay separate.
+
+**In the file**, keep the existing contents and add this line at the bottom. Save it.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+```
+
+Every new interactive Ubuntu Bash terminal reads `~/.bashrc` at startup. Your new line tells Bash to run the ROS setup script in that terminal. It makes `ros2` available from any folder.
+
+### Apply the change to this open terminal
+
+This window started before you saved the file. Load the changed `.bashrc` once here.
 
 ```console
-$ source /opt/ros/jazzy/setup.bash
+$ source ~/.bashrc
 (no output)
 ```
 
-Check that the shell now knows which release you selected.
+Check which ROS release is active.
 
 ```console
 $ echo "$ROS_DISTRO"
 jazzy
 ```
 
-Locate the command you will use to run ROS programs.
+### Test a new terminal
+
+Open a **new Ubuntu Bash terminal**. Make the following command your first input, from whatever folder Bash opened in.
 
 ```console
 $ command -v ros2
 /opt/ros/jazzy/bin/ros2
 ```
+
+If you see that path, setup is automatic. You can start future lessons by opening a terminal and running the first command. If the reply is blank, check that this is Bash and that you saved the correct user's `.bashrc`.
+
+Your own packages will live in a separate workspace. In [Lesson 3.4](../03-ros2/04-build-and-debug.md) you will load those packages only in the terminals that run them. Keep the workspace setup out of `.bashrc` so a fresh terminal is ready to build.
 
 APT used a name with hyphens. Inside ROS the same package has a shorter name with underscores. Ask ROS for the folder where `robot_state_publisher` was installed.
 
@@ -180,9 +202,9 @@ mrs_source
 **If any are missing**, check the links from the earlier workspace lesson. You can restore missing links from any folder with the following helper. It stops if an existing path points somewhere else. Diagnose that path before making changes.
 
 ```console
-$ bash ~/git/robotics-training/tools/git/link_workspace.sh
+$ bash ~/git/robotics_tutorials/tools/git/link_workspace.sh
 …
-/home/ada/ros_ws/src/mrs_sim -> ../../git/robotics-training/robots/mrs_sim
+/home/ada/ros_ws/src/mrs_sim -> ../../git/robotics_tutorials/robots/mrs_sim
 …
 ```
 
@@ -203,7 +225,7 @@ All system dependencies have been satisfied
 
 **Check your understanding.** Point to one file in the Git checkout and its link under `~/ros_ws/src`. Explain how `colcon` found that package even though you have yet to build it. In [Lesson 1.6](06-check-the-environment.md) you will run two programs that Ubuntu installed for you.
 
-**References** · [Jazzy installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) · [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) · [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html)
+**References** · [Jazzy installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) · [Jazzy shell setup](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html) · [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) · [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html)
 
 ---
 

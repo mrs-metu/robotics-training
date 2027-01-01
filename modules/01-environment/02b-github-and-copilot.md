@@ -7,7 +7,7 @@ Use **Ubuntu Bash**. Docker users should now be in the VS Code container. Comple
 ## Check one project the ordinary way
 
 ```console
-$ cd ~/git/robotics-training
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
@@ -37,7 +37,7 @@ A **Bash function** gives a group of commands a short name. The lab keeps these 
 `cp` copies a file. The first path is the source, the second is the destination. Here we keep a reviewed copy in the Ubuntu home folder so switching Git branches cannot change what your terminal loads. The `-i` option asks before overwriting an existing copy. If asked, stop and check what you already have.
 
 ```console
-$ cp -i robotics-training/tools/git/git_directory_tools.bash ~/.mrs-git.bash
+$ cp -i robotics_tutorials/tools/git/git_directory_tools.bash ~/.mrs-git.bash
 (no output)
 ```
 
@@ -63,16 +63,16 @@ If you see `alias` or `file`, a command with that name already exists. The helpe
 
 ```console
 $ gstat
-robotics-training: exercise/ada  clean  no upstream
+robotics_tutorials: exercise/ada  clean  no upstream
 ```
 
-Read the line from left to right. `robotics-training` is the folder. `exercise/ada` is your active branch. `clean` means there are no pending changes visible to Git. `no upstream` means this personal branch has no designated partner on a server. That is expected.
+Read the line from left to right. `robotics_tutorials` is the folder. `exercise/ada` is your active branch. `clean` means there are no pending changes visible to Git. `no upstream` means this personal branch has no designated partner on a server. That is expected.
 
 **Fetch.** Type `gfe`, press Tab, then type a space if Bash did not add one. Type `rob` and press Tab. The helper completes the name from `~/git` even if you are in another folder. Check the whole line before you press Enter.
 
 ```console
-$ gfetch robotics-training
-robotics-training: exercise/ada  clean  no upstream
+$ gfetch robotics_tutorials
+robotics_tutorials: exercise/ada  clean  no upstream
 ```
 
 A fetch asks GitHub for new history. It updates what Git knows about `origin/main` and `origin/solution`. Your open files stay the same. The output can look identical to the previous line.
@@ -80,8 +80,8 @@ A fetch asks GitHub for new history. It updates what Git knows about `origin/mai
 **Pull.** Try `gpu` and Tab. If Bash lists several commands, type `gpul` and press Tab again. Complete the project name with `rob` and Tab. Check that the command matches the line below, then press Enter.
 
 ```console
-$ gpull robotics-training
-robotics-training: skip: on exercise/ada, expected main
+$ gpull robotics_tutorials
+robotics_tutorials: skip: on exercise/ada, expected main
 ```
 
 The skip is intentional. The helper updates a clean `main` branch only when Git can move it directly forward to the lab version. This is a **fast-forward**. If you have local commits, unfinished changes or a different branch, it leaves your work alone. It never switches branches, creates a commit or pushes your work.
@@ -89,8 +89,8 @@ The skip is intentional. The helper updates a clean `main` branch only when Git 
 | What you press | Command when the prefix is unique | What it does |
 |---|---|---|
 | `gsta` then Tab | `gstat` | Inspect all immediate projects in `~/git` locally |
-| `gfe` then Tab, `rob` then Tab | `gfetch robotics-training` | Refresh the lab history |
-| `gpu` then Tab, `rob` then Tab | `gpull robotics-training` | Update a clean local `main` if possible |
+| `gfe` then Tab, `rob` then Tab | `gfetch robotics_tutorials` | Refresh the lab history |
+| `gpu` then Tab, `rob` then Tab | `gpull robotics_tutorials` | Update a clean local `main` if possible |
 
 ## Keep the commands after you close the terminal
 
@@ -110,24 +110,29 @@ $ ls -a ~
 
 In VS Code choose **File → Open File** and enter the full path to your own `.bashrc`, for example `/home/ada/.bashrc` or `/home/vscode/.bashrc`. If unsure, use the home path you get from `echo "$HOME"`. In Docker edit the file inside the container. If it does not exist, create a text file by that name in your Ubuntu home.
 
-**In the editor**, go to the end. Keep the existing content. Add the following three lines only once and save. The comment names your addition. `export` gives programs you start a variable named `LAB` containing the course path.
+**In the editor**, keep the existing text and add this line at the bottom of `~/.bashrc` once. Save the file.
 
 ```bash
-# MRS training
-export LAB="$HOME/git/robotics-training"
-source "$HOME/.mrs-git.bash"
+source ~/.mrs-git.bash
 ```
 
-Open a **third** terminal. Nothing needs to be pasted at startup. Check the two changes separately.
+Saving the file does not change a shell already open. In the second terminal, ask Bash to read the updated file now.
 
 ```console
-$ echo "$LAB"
-/home/ada/git/robotics-training
+$ source ~/.bashrc
+(no output)
 ```
+
+```console
+$ type -t gstat
+function
+```
+
+Open a **third** terminal. Run `gstat` immediately. Bash has already read `.bashrc` for you.
 
 ```console
 $ gstat
-robotics-training: exercise/ada  clean  no upstream
+robotics_tutorials: exercise/ada  clean  no upstream
 ```
 
 If the new window does not see the changes, check whether you saved the correct file and opened Ubuntu Bash. After a container rebuild, repeat the copy and setup if the home folder was recreated. To remove these settings later, remove only the lines you added and open a fresh terminal.

@@ -31,7 +31,6 @@ header .download { color: var(--teal); border: 1px solid var(--line); padding: .
 .instrument .small { font-size: .74rem; color: #b8d5df }
 .instrument a,.instrument output { color: #92e5ce }
 .instrument output { font: 1.03rem ui-monospace,monospace }
-.instrument svg { width: 100%; display: block; margin: .75rem auto; max-height: 348px }
 .instrument input { width: 100%; margin: .8rem 0 0; accent-color: #92e5ce; cursor: pointer }
 h2 { font-size: 1.9rem; font-size: clamp(1.6rem,2.6vw,2rem); letter-spacing: -.04em; line-height: 1.2 }
 .section-title { margin-bottom: 1.3rem; align-items: baseline; flex-wrap: wrap; gap: .4rem }
@@ -94,8 +93,6 @@ pre { padding: .9rem 1.1rem 1.05rem; overflow: auto; line-height: 1.6 }
 pre code { font-size: 1em; color: inherit; background: none; padding: 0 }
 .code { background: #102e3d; color: #f0f8f7; border-radius: 10px; margin: 1rem 0; overflow: hidden }
 .code>div { display: flex; justify-content: space-between; align-items: center; color: #a3c3ce; text-transform: uppercase; font-size: .72rem; letter-spacing: .08em; border-bottom: 1px solid #335060; padding: .4rem 1rem }
-.code button { border: none; background: none; color: #9de6d5; padding: .2rem; cursor: pointer }
-.code button:hover { text-decoration: underline }
 math { overflow: auto; padding-block: .6rem }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 }
 .turn { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.25rem; display: flex; gap: 1rem; justify-content: space-between; align-items: baseline }
@@ -166,9 +163,8 @@ tr,img { break-inside: avoid }
 .terminal .entry { background: #103343; padding: .7rem 1rem .8rem; color: #f5fbff }
 .terminal .action,.terminal summary,.folder-map span { font-size: .72rem; font-weight: 690; text-transform: uppercase; letter-spacing: .075em }
 .terminal .action { display: block; color: #a3e3d3; user-select: none }
-.terminal pre,.terminal kbd,.terminal samp,.path-lab output { font: .9rem/1.6 ui-monospace,"Liberation Mono",Consolas,monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+.terminal pre,.path-lab output { font: .9rem/1.6 ui-monospace,"Liberation Mono",Consolas,monospace; white-space: pre-wrap; overflow-wrap: anywhere }
 .terminal pre { padding: 0; margin: .25rem 0 0 }
-.terminal .prompt { color: #ffac7e; user-select: none; font-weight: bold }
 .terminal details { padding: .68rem 1rem .74rem }
 .terminal summary { color: #075d55; cursor: pointer; user-select: none }
 .terminal summary:hover,.practice-toggle:hover { text-decoration: underline }
@@ -188,10 +184,44 @@ tr,img { break-inside: avoid }
 .path-actions button:hover,.practice-toggle:hover { background: #d7eee8 }
 .path-lab output { display: block; color: #fff; padding: .86rem 1rem; border-radius: 7px; background: #103343 }
 @media(max-width: 500px) {
-  .terminal pre,.terminal kbd,.terminal samp,.path-lab output { font-size: .8rem }
+  .terminal pre,.path-lab output { font-size: .8rem }
   .path-lab { padding: .75rem }
 }
 @media print {
   .practice-toggle,.path-lab { display: none }
   .terminal .entry,.terminal .action,.terminal .prompt { color: #111; background: #eee }
+}
+
+/* Leave every command and file as ordinary, selectable preformatted text. */
+.terminal .entry pre::before { content: attr(data-prompt) " "; color: #ffac7e; font-weight: bold; user-select: none }
+.terminal pre code { border-radius: 0; white-space: inherit }
+pre,pre code { tab-size: 4; text-transform: none }
+.code-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; margin: 1.2rem 0 }
+.code-pair .code { margin: 0 }
+.code-pair .code:nth-child(2) { background: #173349 }
+.code-pair .code:nth-child(2)>div { color: #b1dbff }
+.code-pair pre { font: .79rem/1.55 "SFMono-Regular",Consolas,"Liberation Mono",monospace; margin: 0; padding: .8rem; white-space: pre-wrap; overflow-wrap: anywhere }
+.code-pair .code>div { font-size: .8rem; text-transform: none; letter-spacing: .025em; font-weight: 660 }
+@media (min-width: 891px) {
+  .reading:has(.code-pair) { max-width: 1480px; gap: 2.1rem }
+  .reading:has(.code-pair) article { max-width: 1120px }
+  .reading:has(.code-pair) article>p { max-width: 80ch }
+}
+@media (max-width: 710px) {
+  .code-pair { grid-template-columns: 1fr }
+}
+article .instrument { margin: 1.3rem 0; max-width: 740px }
+.instrument .fr3-view { position: relative; overflow: hidden; width: 100%; aspect-ratio: 900/560; margin: .8rem 0 .95rem; border-radius: 8px }
+.instrument .fr3-view img { border: none; margin: 0; display: block; max-width: none; border-radius: 0 }
+.instrument .fr3-base { width: 100% }
+.instrument .fr3-poses { position: absolute; top: 0; left: 0; width: 500% }
+.instrument .readings { color: #c3d5dd; display: flex; gap: .5rem; flex-wrap: wrap; justify-content: space-between; font-size: .82rem; margin-top: .34rem }
+.instrument .readings output { color: white; font-size: .86rem }
+.instrument .row { flex-wrap: wrap; gap: .45rem }
+.lesson-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem }
+.lesson-head .plain { font-size: .83rem; white-space: nowrap }
+@media print {
+  .instrument .fr3-poses { display: none }
+  .instrument input,.lesson-head .plain { display: none }
+  .instrument .readings output,.instrument .small,.instrument { color: #111 }
 }

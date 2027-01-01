@@ -1,29 +1,17 @@
-# 4.2 · Build a robot that accepts ROS 2 commands
+# 4.2 · Send a wheel command and watch the car stop
 
-Your first run will have **no external controller**. Start the simulator, observe the joint states, send one packet from a second terminal and watch what happens when it expires. Then use the same executable for the two arms and the quadruped.
+Drive the two-wheel car with **one message**. Predict how far it will travel before its command expires. You will then run the same C++ simulator with the FR3 arm and compare its measured pose with [the slider experiment](01-urdf-tf2-rviz.md).
+
+![The two-wheel vehicle as it appears in the MuJoCo scene. The orange strip marks the front.](../../docs-assets/simulation/diff_drive.png)
+
+*Follow the white stripe on one wheel and the orange strip on the body. A wheel can turn even when the body barely moves.*
 
 ## Build the five linked packages
 
 Complete [Lesson 1.3](../01-environment/03-build-tools-and-python.md) and the [Jazzy installation](../01-environment/05-install-ros.md). Open a fresh Bash terminal for the build. Leave the Python virtual environment inactive.
 
-Give the course folder a short name.
-
 ```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-Move into the checkout.
-
-```console
-$ cd "$LAB"
-(no output)
-```
-
-Load the system ROS 2 installation.
-
-```console
-$ source /opt/ros/jazzy/setup.bash
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
@@ -44,42 +32,14 @@ Confirm that all five packages finished. If a package failed, address the first 
 
 ## Prepare every run terminal
 
-Open two terminals for the experiment. Name them **A** and **B**. Repeat this section in each terminal, including any additional terminals used in later lessons. Use one robot at a time. Keep hardware drivers disconnected.
-
-Set the course path in this shell.
-
-```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-Load the **underlay** first. This makes the Ubuntu installation of ROS 2 available.
-
-```console
-$ source /opt/ros/jazzy/setup.bash
-(no output)
-```
-
-Load the **overlay** next. This adds the packages you just built.
+Use two new Ubuntu terminals, **A** and **B**. Work from `~/git/robotics_tutorials` in both. Jazzy already loads from `.bashrc`. In each terminal load the local packages once after the build.
 
 ```console
 $ source ~/ros_ws/install/local_setup.bash
 (no output)
 ```
 
-Keep discovery on the local machine.
-
-```console
-$ export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-(no output)
-```
-
-Select the course simulation domain. Use the same number in all your terminals.
-
-```console
-$ export ROS_DOMAIN_ID=46
-(no output)
-```
+Use one simulation at a time and keep hardware drivers disconnected. Check for other robots or command publishers on your network before moving anything. If you see unfamiliar nodes on the exercise topics, stop and resolve the overlap.
 
 Ask ROS which executable it can start from the device package.
 
@@ -95,21 +55,21 @@ $ ros2 pkg executables mrs_control
 mrs_control controller
 ```
 
-If a package is missing, check the source links with `colcon list` inside `~/ros_ws`. Then use `ros2 pkg prefix mrs_sim` to locate the installed simulator. Recheck the build summary and the order of the two `source` commands before editing any source files.
+If a package is missing, check the source links with `colcon list` inside `~/ros_ws`. Then use `ros2 pkg prefix mrs_sim` to locate the installed simulator. Check the build summary, then verify that you loaded the workspace in this terminal.
 
 ## Move the car without a controller
 
-**Terminal A.** Start the stationary car. No desktop is required. Append `viewer:=true` for the native MuJoCo window or `rviz:=true` for the URDF view. The process IDs vary. Leave this terminal running.
+**Terminal A.** Start the car with the MuJoCo viewer. Leave A running. For a headless test omit `viewer:=true`. Add `rviz:=true` if you also want the URDF view.
 
 ```console
-$ ros2 launch mrs_sim robot.launch.py robot:=diff_drive
+$ ros2 launch mrs_sim robot.launch.py robot:=diff_drive viewer:=true
 …
 [INFO] [simulator-1]: process started with pid [21]
 [INFO] [robot_state_publisher-2]: process started with pid [23]
 …
 ```
 
-**Terminal B.** Check which nodes are active. Without a viewer you should see the simulator and the state publisher. If the list is empty, wait a few seconds for discovery and repeat the check. There should be no controller on this graph.
+**Terminal B.** Check which nodes are active. The MuJoCo viewer runs inside the simulator. If the list is empty, wait a few seconds for discovery and repeat the check. There should be no controller on this graph.
 
 ```console
 $ ros2 node list
@@ -155,7 +115,9 @@ data: false
 ---
 ```
 
-Still in B, send **one complete device command**. This example reverses the name order. Each velocity belongs to the name at the same index. Keep the quotation marks so Bash passes the entire message as one argument.
+**Predict before sending.** Both wheels have radius 0.05 m. With a target of 4 rad/s, ideal forward speed is 0.20 m/s. The simulator cuts the velocity reference after 0.25 s. How far would the car travel if the wheels responded instantly?
+
+**Terminal B** · Watch the car in A as you send one complete message. The order of the names is reversed. Each velocity belongs to the name at the same index.
 
 ```console
 $ ros2 topic pub --once /diff_drive/command sensor_msgs/msg/JointState "{name: [right_wheel_joint, left_wheel_joint], velocity: [4.0, 4.0]}"
@@ -177,12 +139,12 @@ pose:
 …
 ```
 
-A 0.05 m wheel at 4 rad/s gives 0.20 m/s ideally. At 250 ms the device zeros the velocity request. This first run covered about 4.9 cm. Actual travel depends on acceleration, slip and coasting. A second packet would start from the new position. Why would a position motor behave differently?
+The ideal displacement is **5 cm**. This run covered about 4.9 cm. Actual travel depends on acceleration, slip and coasting. A second packet would start from the new position. Why would a position motor behave differently?
 
 Run [the port checks](../../tools/check_ports.py) in B with the controller still disabled. The script sends invalid test packets, then commands a short turn. Warnings about rejected commands in A are expected during this test.
 
 ```console
-$ python3 "$LAB/tools/check_ports.py"
+$ python3 tools/check_ports.py
 PASS · rejected missing wheel
 PASS · rejected missing value
 PASS · rejected duplicate wheel
@@ -194,14 +156,14 @@ PASS · both measured speeds stayed within ±0.05 rad/s of zero
 
 The timeout is checked inside the device. The test observes the next report over ROS, so the printed time can be a little longer than 250 ms. Stop the launch in **A** with **Ctrl+C**. Never publish directly to `command` while a controller owns that topic.
 
-## Fetch three physical models once
+## Fetch the FR3, UR5e and Go1 scenes once
 
 The [downloader](../../robots/mrs_models/fetch_models.py) fetches about 72 MiB of pinned XML, meshes and notices from MuJoCo Menagerie. It checks every file against a [manifest](../../robots/mrs_models/SHA256SUMS). The default cache is `~/.cache/mrs_models`. The two-wheel car works offline straight from the repository.
 
 In B run the downloader. For a smaller download append one robot ID, such as `fr3`, to both commands in this section. Fetch the other models before the corresponding lessons.
 
 ```console
-$ python3 "$LAB/robots/mrs_models/fetch_models.py"
+$ python3 robots/mrs_models/fetch_models.py
 fr3: checking 39 files...
 Verified /home/ada/.cache/mrs_models/fr3/scene.xml
 ur5e: checking 23 files...
@@ -213,7 +175,7 @@ Verified /home/ada/.cache/mrs_models/go1/scene.xml
 Verify the cache offline. The same confirmations should appear without a new download. The part before `.cache` is your home directory.
 
 ```console
-$ python3 "$LAB/robots/mrs_models/fetch_models.py" --check
+$ python3 robots/mrs_models/fetch_models.py --check
 fr3: checking 39 files...
 Verified /home/ada/.cache/mrs_models/fr3/scene.xml
 ur5e: checking 23 files...
@@ -259,6 +221,17 @@ position:
 - -0.7853001196057406
 …
 ```
+
+Use the same measurement as in Lesson 4.1. Stop the repeating output with **Ctrl+C** once you see the position.
+
+```console
+$ ros2 run tf2_ros tf2_echo base_link attachment_site
+…
+- Translation: [0.556, -0.000, 0.619]
+…
+```
+
+The slider model held the tip at about 0.624 m. The simulation now includes gravity and compliant position servos. Record the difference in millimetres. You will use [Lesson 4.6](06-single-joint-physics.md) to explain the joint error.
 
 Compare the list with [fr3.yaml](../../robots/mrs_models/fr3.yaml). Identify the joint that must stay negative and the one that must stay positive. A seven-zero reset vector violates both limits. Locate these bounds in the downloaded MJCF.
 

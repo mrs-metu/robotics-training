@@ -4,22 +4,34 @@
 
 ## Check the measurement before starting ROS nodes
 
-Open four [prepared ROS terminals](../01-environment/06-check-the-environment.md) with the course virtual environment inactive.
+Open four Ubuntu Bash terminals with the course virtual environment inactive.
 
-**A** — Use the system interpreter for this entire lesson. Repeat the [image check](../../tools/check_image.py) from [Lesson 1.6](../01-environment/06-check-the-environment.md) to verify that OpenCV, NumPy and the ROS image libraries can exchange pixels. Your OpenCV version may differ.
+**A** — Start at the course root. Run the [image check](../../tools/check_image.py) from [Lesson 1.6](../01-environment/06-check-the-environment.md) to verify that OpenCV, NumPy and the ROS image libraries can exchange pixels. Your OpenCV version may differ.
 
 ```console
-$ /usr/bin/python3 "$LAB/tools/check_image.py"
+$ cd ~/git/robotics_tutorials
+(no output)
+```
+
+```console
+$ python3 tools/check_image.py
 ROS, rqt and Qt imports passed
 OpenCV 4.6.0
 ROS image: 3 x 2 pixels, bgr8
 All pixels matched
 ```
 
+Move into the folder containing the three camera programs.
+
+```console
+$ cd examples/vision
+(no output)
+```
+
 Now run the [marker test](../../examples/vision/marker.py). It checks 36 positions, a return to the start and an empty frame. Read the color thresholds in `red_center_x`. Why is the red channel last in a BGR image?
 
 ```console
-$ /usr/bin/python3 "$LAB/examples/vision/marker.py"
+$ python3 marker.py
 36 positions, wraparound and missing target verified.
 ```
 
@@ -28,14 +40,21 @@ $ /usr/bin/python3 "$LAB/examples/vision/marker.py"
 **A** — Start the [publisher](../../examples/vision/camera.py). Check for the word `simulation`. It prints once and keeps sending frames. Leave it running.
 
 ```console
-$ /usr/bin/python3 "$LAB/examples/vision/camera.py"
+$ python3 camera.py
 [INFO] […] [lab_camera]: Publishing simulation on /camera/image_raw
 ```
 
-**B** — Start the [tracker](../../examples/vision/tracker.py). It receives images, finds red pixels and publishes their mean column. It sends the number to a topic without printing it. Keep B running.
+**B** — Enter the same folder.
 
 ```console
-$ /usr/bin/python3 "$LAB/examples/vision/tracker.py"
+$ cd ~/git/robotics_tutorials/examples/vision
+(no output)
+```
+
+Start the [tracker](../../examples/vision/tracker.py). It receives images, finds red pixels and publishes their mean column. It sends the number to a topic without printing it. Keep B running.
+
+```console
+$ python3 tracker.py
 (running silently)
 ```
 
@@ -109,10 +128,10 @@ Integrated Camera (usb-…):
     /dev/video1
 ```
 
-Choose the capture device. For `/dev/video0` use `device:=0`. Replace the number for your computer. Before starting, aim at a plain background and keep people and private material out of view. The node publishes live images to the local ROS domain without saving them.
+Choose the capture device. For `/dev/video0` use `device:=0`. Replace the number for your computer. Before starting, aim at a plain background and keep people and private material out of view. The node sends live frames to ROS subscribers. Use a private practice network for this exercise.
 
 ```console
-$ /usr/bin/python3 "$LAB/examples/vision/camera.py" --ros-args -p device:=0
+$ python3 camera.py --ros-args -p device:=0
 [INFO] […] [lab_camera]: Publishing /dev/video0 on /camera/image_raw
 ```
 

@@ -90,18 +90,57 @@ def terminal_figure(match):
     elif response == "(running silently)":
         result = '<p class="quiet">No text appears. The program is still running. Leave this terminal open.</p>'
     else:
-        result = f'<pre><samp>{escape(response)}</samp></pre>'
+        result = f'<pre><code>{escape(response)}</code></pre>'
     return (f'<figure class="terminal" aria-label="{shell} example">'
             f'<div class="entry"><span class="action">Type in {shell}</span>'
-            f'<pre><span class="prompt" aria-hidden="true">{escape(prompt)} </span>'
-            f'<kbd>{escape(command)}</kbd></pre></div>'
+            f'<pre data-prompt="{escape(prompt)}"><code>{escape(command)}</code></pre></div>'
             f'<details open><summary>Example result</summary>{result}</details></figure>')
+
+
+def robot_preview(home=False):
+    lesson = ('<a href="modules/04-robotics/01-urdf-tf2-rviz.html">Lesson 4.1 ↗</a>'
+              if home else '<span>Tool path</span>')
+    return Template(read("site/fr3-preview.html")).substitute(
+        root="" if home else "../../", lesson=lesson)
+
+
+def paired_sources(match):
+    """Read the same two files that students run in their checkout."""
+    snippets = []
+    for path, language in zip(match.groups(), ("python", "cpp")):
+        path = Path(path)
+        if path not in files or path.parts[0] != "examples":
+            raise ValueError(f"Unknown course example {path}")
+        snippets.append(f"```{language}\n{read(path).rstrip()}\n```")
+    return "\n\n".join(snippets)
+
+
+def lesson_text(source, body):
+    """A plain-text reading view keeps line breaks intact across rich-text apps."""
+    def example(match):
+        line, _, response = match[1].partition("\n")
+        prompt, command = line.split(" ", 1)
+        shell = "Bash" if prompt == "$" else "PowerShell"
+        return (f"```text\n{shell}\n{command}\n\nExample result\n"
+                f"{response.rstrip()}\n```")
+    plain = re.sub(r"^```console\n(.*?)^```", example, body, flags=re.M | re.S)
+    plain = subprocess.run(
+        ["pandoc", "--from=gfm+tex_math_dollars", "--to=plain", "--wrap=none"],
+        input=plain, encoding="utf-8", stdout=subprocess.PIPE, check=True).stdout
+    target = build / page(source).with_suffix(".txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(plain, encoding="utf-8")
 
 
 def markdown(source):
     body = read(source)
     if source in order and source.parent.parent == Path("modules"):
         body = re.sub(r'\n---\n+\[Module contents\].*$', '', body.rstrip())
+        body = re.sub(r"<!-- compare: (examples/[\w./-]+\.py) \| (examples/[\w./-]+\.cpp) -->",
+                      paired_sources, body)
+        if "<!-- compare:" in body:
+            raise ValueError(f"Malformed comparison in {source}")
+        lesson_text(source, body)
     rendered = subprocess.run(
         ["pandoc", "--from=gfm+tex_math_dollars", "--to=html5", "--mathml",
          "--no-highlight", "--wrap=none"], input=body, encoding="utf-8",
@@ -121,6 +160,12 @@ def markdown(source):
     rendered = re.sub(r'href="([^"]+)"', local_link, rendered)
     rendered = re.sub(r'<pre class="console"><code>(.*?)</code></pre>',
                       terminal_figure, rendered, flags=re.S)
+    # Place matching excerpts in one row without duplicating source text.
+    rendered = re.sub(r'(<pre class="python"><code>[^<]*</code></pre>)\s*'
+                      r'(<pre class="cpp"><code>[^<]*</code></pre>)',
+                      r'<div class="code-pair">\1\2</div>', rendered)
+    if '<!-- fr3-preview -->' in rendered:
+        rendered = rendered.replace('<!-- fr3-preview -->', robot_preview())
     if '<!-- practice-folders -->' in rendered:
         rendered = rendered.replace('<!-- practice-folders -->', read("site/folder-practice.html"))
     rendered = re.sub(r'<table(.*?)>', r'<div class="scroll"><table\1>', rendered)
@@ -141,11 +186,15 @@ def document(source, body):
         link = URL + "/blob/main/" + source.as_posix()
         edit = f'<a class="source" href="{link}">View source on GitHub ↗</a>'
     heading = "Robotics programming"
+    plain = ""
+    if source in order:
+        dest = page(source).with_suffix(".txt").name
+        plain = f'<a class="plain" href="{dest}">Plain text</a>'
     for m, lessons in sequence.items():
         if source in lessons:
             heading = f'<a href="{relative(source,m)}">{label(m)}</a>'
     main = f'''<main class="wrap reading" id="main">{menu(source)}
-    <article><div class="kicker">{heading}</div>{body}{pager(source)}{edit}</article></main>'''
+    <article><div class="lesson-head"><div class="kicker">{heading}</div>{plain}</div>{body}{pager(source)}{edit}</article></main>'''
     write(page(source), label(source), main)
 
 
@@ -163,14 +212,14 @@ def landing():
         ("simulation/ur5e.png", "4.3", "Move the UR5e shoulder"),
         ("simulation/go1.png", "4.4", "Trace a Go1 leg joint"),
         ("simulation/diff_drive.png", "4.4b", "Build a two-wheel robot"),
-        ("simulation/rotor-response.png", "4.6", "Compare rotor damping")]
+        ("simulation/rviz-fr3.png", "4.1", "Move the FR3 in RViz")]
     gallery = []
     for image, number, caption in previews:
         target = next(p for p in order if titles[p].startswith(number + " ·"))
         gallery.append(f'<a href="{page(target)}"><img src="docs-assets/{image}" alt=""><h3>{number} · {caption} →</h3></a>')
     body = Template(read("site/home.html")).substitute(
         first=page(order[1]), last=page(order[-1]), count=sum(map(len, sequence.values())),
-        modules="".join(cards), gallery="".join(gallery))
+        modules="".join(cards), gallery="".join(gallery), preview=robot_preview(home=True))
     write(Path("index.html"), "Robotics programming", body)
 
 
@@ -194,7 +243,7 @@ class Verify(HTMLParser):
 def generate():
     with ZipFile(build / "course.zip", "w", compression=ZIP_DEFLATED) as package:
         for src in sorted(files):
-            package.write(ROOT / src, "robotics-training/" + src.as_posix())
+            package.write(ROOT / src, "robotics_tutorials/" + src.as_posix())
     landing()
     for src in sorted(files):
         if src.parts[0] == "docs-assets" or src.as_posix() in ("site/course.css", "site/course.js"):

@@ -6,25 +6,11 @@ Use Ubuntu Bash throughout. If you chose Docker, open a terminal **inside the co
 
 ## 1 · Find the course
 
-Give the course folder a short name in this shell. `export` makes the name available to programs you start here. The example student is Ada. Your username will replace `ada`. Docker normally uses `vscode`.
+Work from the course root.
 
 ```console
-$ export LAB="$HOME/git/robotics-training"
+$ cd ~/git/robotics_tutorials
 (no output)
-```
-
-Move into the folder. The quotation marks keep the path together even if part of it contains a space.
-
-```console
-$ cd "$LAB"
-(no output)
-```
-
-Check the current directory before creating anything.
-
-```console
-$ pwd
-/home/ada/git/robotics-training
 ```
 
 Look for the file that lists the Python packages for this project.
@@ -180,7 +166,7 @@ You may see `(.venv)` at the start of your prompt. Check the actual path even if
 
 ```console
 $ command -v python3
-/home/ada/git/robotics-training/.venv/bin/python3
+/home/ada/git/robotics_tutorials/.venv/bin/python3
 ```
 
 Docker may show the mounted path under `/workspaces/`. Look for the `.venv/bin/` part. If you still see `/usr/bin/python3`, stop before installing packages.
@@ -201,7 +187,7 @@ Find the new copy of NumPy. Compare the location with the one you recorded earli
 $ python -m pip show numpy
 Name: numpy
 …
-Location: /home/ada/git/robotics-training/.venv/lib/python3.12/site-packages
+Location: /home/ada/git/robotics_tutorials/.venv/lib/python3.12/site-packages
 …
 ```
 

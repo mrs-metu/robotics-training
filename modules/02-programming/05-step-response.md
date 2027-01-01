@@ -16,33 +16,33 @@ The graph below comes from the supplied program. Find 0.20 on the horizontal axi
 
 ## Make the first plot
 
-Open a fresh terminal. Define the course path.
+Start at the course root.
 
 ```console
-$ export LAB="$HOME/git/robotics-training"
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
 Activate your Python environment to make NumPy, SciPy and Matplotlib available.
 
 ```console
-$ source "$LAB/.venv/bin/activate"
+$ source .venv/bin/activate
 (no output)
 ```
 
-Go to the output folder from [Lesson 2.2](02-cpp-build.md). The program saves its plot in whichever folder you run it from.
+Go to the output folder from [Lesson 2.3](03-python-package.md). The program saves its plot in whichever folder you run it from.
 
 ```console
-$ cd "$LAB/runs/programming"
+$ cd examples/programming/runs
 (no output)
 ```
 
 Run [response.py](../../examples/programming/response.py). The program prints an angle and the path to the saved image. It does not open a window. Your path can differ.
 
 ```console
-$ python "$LAB/examples/programming/response.py"
+$ python ../response.py
 At 0.20 s the angle is 0.6321 rad.
-/home/ada/git/robotics-training/runs/programming/response.png
+/home/ada/git/robotics_tutorials/examples/programming/runs/response.png
 ```
 
 In VS Code choose **File → Open File** and open the printed path. Compare the axis labels, shape and angle at 0.20 seconds with the example above.
@@ -68,9 +68,9 @@ This time `--tau 0.4` sets the time constant to 0.4 seconds. At 0.20 seconds the
 ![Slower response with a 0.4 second time constant. The curve reaches 0.63 radians at 0.4 seconds.](../../docs-assets/programming/response-slow.png)
 
 ```console
-$ python "$LAB/examples/programming/response.py" --tau 0.4
+$ python ../../response.py --tau 0.4
 At 0.20 s the angle is 0.3935 rad.
-/home/ada/git/robotics-training/runs/programming/slow/response.png
+/home/ada/git/robotics_tutorials/examples/programming/runs/slow/response.png
 ```
 
 Open both files. Read the time at which each curve reaches 0.63 rad. Beware that the vertical scales may differ. Both models approach the same final angle if you let them run long enough.

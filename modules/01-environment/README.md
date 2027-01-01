@@ -36,7 +36,7 @@ Read one example all the way through. Type the command yourself, press Enter onc
 |---|---|
 | [1.3 · Set up the compiler, editor and Python environments](03-build-tools-and-python.md) | Find which compiler and Python interpreter a terminal uses. |
 | [1.4 · Configure the ROS 2 Jazzy package source](04-ros-package-source.md) | Check that Ubuntu can find the correct ROS version. |
-| [1.5 · Install ROS 2 Jazzy Desktop Full and the lab tools](05-install-ros.md) | Locate the ROS executable and find five package descriptions. |
+| [1.5 · Install ROS 2 Jazzy Desktop Full and the lab tools](05-install-ros.md) | Load Jazzy automatically from `.bashrc` and find five package descriptions. |
 | [1.6 · Check the environment from fresh terminals](06-check-the-environment.md) | Connect two programs in separate terminals and inspect their messages. |
 | [1.7 · Environment references](07-resources.md) | Find a relevant installation or troubleshooting guide. |
 

@@ -1,6 +1,6 @@
 # The robot interface
 
-Start in [Lesson 4.2](../modules/04-robotics/02-reference-simulation.md). All examples run on a local simulation domain with hardware disconnected. Launch one robot at a time because the frame names in TF are shared.
+Inspect the [FR3 in RViz](../modules/04-robotics/01-urdf-tf2-rviz.md) and then [run the C++ simulator](../modules/04-robotics/02-reference-simulation.md). Use a computer disconnected from robot hardware and other students’ ROS systems. Launch one robot at a time because the frame names in TF are shared.
 
 | Package | Responsibility | Open first |
 |---|---|---|

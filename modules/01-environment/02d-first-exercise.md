@@ -8,15 +8,10 @@ How much of a turn is 512 counts? Divide 512 by 4,096 to get one eighth. A full 
 
 ## Check your starting point
 
-Open a fresh Ubuntu Bash terminal. The previous setup gave `LAB` a value in new terminals. If you skipped the optional persistent settings, set it in this window first.
+Start in the folder that holds the encoder test.
 
 ```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-```console
-$ cd "$LAB"
+$ cd ~/git/robotics_tutorials/examples/programming
 (no output)
 ```
 
@@ -29,22 +24,10 @@ Stop if you are on `main` or see unrelated changes. Return to [the branch instru
 
 ## Observe a passing test
 
-A **test** compares what the program calculated to what you expected. This test uses a Python library that is in the repository. We will install the library in Module 2. For this short experiment, open a separate terminal at the same course root and give Python a temporary search location.
+A **test** compares a measurement with the result you expect. [test_local.py](../../examples/programming/test_local.py) runs the tests in [check_encoder.py](../../examples/programming/check_encoder.py) against the Python code in `py/src`. This lets you try the code before installing the package in Module 2.
 
 ```console
-$ cd ~/git/robotics-training
-(no output)
-```
-
-```console
-$ export PYTHONPATH="$PWD/examples/programming/py/src"
-(no output)
-```
-
-`PWD` means your current folder. `PYTHONPATH` is a list of places where Python looks for code. This setting lasts only in the new window. Leave it out of `.bashrc`.
-
-```console
-$ python3 examples/programming/check_encoder.py
+$ python3 test_local.py
 ...
 ----------------------------------------------------------------------
 Ran 3 tests in 0.000s
@@ -62,10 +45,10 @@ In the editor search for `(1024, math.pi / 2)`. The first number is the input in
 (512, math.pi / 2),
 ```
 
-This deliberately says that an eighth of a turn equals a quarter of a turn. Save and run the test again in the terminal where you set `PYTHONPATH`.
+This deliberately says that an eighth of a turn equals a quarter of a turn. Save and rerun the test with **↑** and **Enter**.
 
 ```console
-$ python3 examples/programming/check_encoder.py
+$ python3 test_local.py
 …
 FAIL: test_signed_angles … (ticks=512)
 …
@@ -75,7 +58,7 @@ FAILED (failures=1)
 Find the input that failed. Change only the new pair to `(512, math.pi / 4),` and save. Predict the number of tests.
 
 ```console
-$ python3 examples/programming/check_encoder.py
+$ python3 test_local.py
 ...
 ----------------------------------------------------------------------
 Ran 3 tests in 0.000s
@@ -83,19 +66,21 @@ Ran 3 tests in 0.000s
 OK
 ```
 
-The count is still three because you added one example inside an existing test. Close the temporary terminal to drop the Python setting.
+The count is still three because you added one example inside an existing test.
 
 ## Commit just that change
 
-In the first terminal inspect the difference. The plus line should contain your new case. If unrelated lines changed, inspect them before continuing.
+Inspect the difference in the same terminal. The plus line should contain your new case. If unrelated lines changed, inspect them before continuing.
 
 ```console
-$ git --no-pager diff -- examples/programming/check_encoder.py
+$ git diff check_encoder.py
 …
 -        for ticks, expected in [(0, 0), (1024, math.pi / 2),
 +        for ticks, expected in [(0, 0), (512, math.pi / 4), (1024, math.pi / 2),
 …
 ```
+
+If Git opens a scrolling view, press **q** to return to the prompt.
 
 The practice repository had its own author settings. Set yours once in this course repository. Replace the example values. Use a [GitHub privacy email](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) if you intend to publish and wish to keep your address private.
 
@@ -110,12 +95,12 @@ $ git config user.email "ada@example.org"
 ```
 
 ```console
-$ git add examples/programming/check_encoder.py
+$ git add check_encoder.py
 (no output)
 ```
 
 ```console
-$ git --no-pager diff --cached --stat
+$ git diff --cached --stat
  examples/programming/check_encoder.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
@@ -128,7 +113,7 @@ $ git commit -m "Check the encoder at one eighth of a turn"
 
 ```console
 $ gstat
-robotics-training: exercise/ada  clean  no upstream
+robotics_tutorials: exercise/ada  clean  no upstream
 ```
 
 **Checkpoint.** You changed a test, saw it detect a wrong prediction and saved a passing version locally. Find the saved message in Git's history. Explain why nobody else has received your change.

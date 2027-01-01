@@ -11,15 +11,8 @@ Divide 1,024 by 4,096 on paper. You should get 0.25 turns. Now you have a way to
 Open a fresh Ubuntu terminal. Go to the course folder.
 
 ```console
-$ cd ~/git/robotics-training
+$ cd ~/git/robotics_tutorials
 (no output)
-```
-
-Check where you landed. The examples use `ada` as a Linux username. You may see a different name or a path inside a container.
-
-```console
-$ pwd
-/home/ada/git/robotics-training
 ```
 
 Check the branch you selected in Module 1. Your own ID should appear after `exercise/`. If the answer is `main`, return to the [branch exercise](../01-environment/02a-clone-the-course.md) and switch to your own branch before editing any files.
@@ -29,28 +22,23 @@ $ git branch --show-current
 exercise/ada
 ```
 
-Create a folder for your work. The `-p` option also creates the parent folder `exercises` if it is missing. Your files here will remain separate from the supplied examples.
+Keep your own programs in `exercises/encoder` on your exercise branch.
 
 ```console
 $ mkdir -p exercises/encoder
 (no output)
 ```
 
-Move into the new folder and verify its location.
+Work in that folder.
 
 ```console
 $ cd exercises/encoder
 (no output)
 ```
 
-```console
-$ pwd
-/home/ada/git/robotics-training/exercises/encoder
-```
-
 ## Save three lines of Python
 
-In VS Code, open the `robotics-training` folder using **File → Open Folder**. Click **Explorer** on the left, expand `exercises` and select `encoder`. Click the **New File** icon and name the file `wheel.py`. If you reopened VS Code, check your terminal location again. The editor and terminal can be looking at different folders.
+In VS Code, open the `robotics_tutorials` folder using **File → Open Folder**. Click **Explorer** on the left, expand `exercises` and select `encoder`. Click the **New File** icon and name the file `wheel.py`. If you reopened VS Code, check your terminal location again. The editor and terminal can be looking at different folders.
 
 Type these lines **into the file**. Press Ctrl+S to save. If a file with this name already exists, inspect your previous work before changing it.
 

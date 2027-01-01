@@ -17,7 +17,7 @@ Square brackets in a usage line mark optional parts. Look below that line for th
 
 ```console
 $ cd -
-/home/ada/git/robotics-training
+/home/ada/git/robotics_tutorials
 ```
 
 Your previous folder is the one Bash prints. Predict where the same command will take you on a second attempt.

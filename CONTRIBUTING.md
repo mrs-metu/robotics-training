@@ -37,6 +37,18 @@ Give a reason to run each command before showing it. Use [the lesson template](t
 
 On the training page the result is visible by default. Readers can hide it to test themselves. Check the page and the Markdown preview. A learner should be able to tell what to type, what to save and when to switch terminals.
 
+## Display matching programs
+
+Save each runnable program in `examples/programming/oop/`. In the lesson, link both files for GitHub readers. Add the following marker on its own line to put the programs next to each other on the training page.
+
+```text
+<!-- compare: examples/programming/oop/encoder.py | examples/programming/oop/encoder.cpp -->
+```
+
+The site reads both files at build time. For shorter comparisons, use two adjacent fenced code blocks with `python` first and `cpp` second. The layout stacks them on small screens.
+
+Use ordinary text selection for commands, source and output. The **Plain text** link gives each lesson a continuous text view for copying longer passages with their line breaks. Keep copy buttons and clipboard event handlers out of the lesson templates.
+
 ## Add a lesson
 
 1. Copy the [lesson template](templates/lesson.md) into the appropriate module. Use a descriptive name such as `05b-sensor-calibration.md` for an insertion after Lesson 3.5. You can keep all existing filenames.
@@ -71,7 +83,7 @@ Visit [the local preview](http://127.0.0.1:8000/). Check the lesson links, follo
 
 ## Publish this project on GitHub Pages
 
-Use a dedicated **robotics-training** repository. Its project site and deployment are independent of any organization or account homepage. In this project alone, open **Settings → Pages** and choose **GitHub Actions** as the build source. The [Pages workflow](.github/workflows/pages.yml) builds from `main` on every push. Use **Actions → Publish training → Run workflow** for the first build if you enabled Pages after uploading the source. GitHub shows the site address on the deployment. Confirm the site loads, check the download and open a nested lesson.
+Use a dedicated **robotics_tutorials** repository. Its project site and deployment are independent of any organization or account homepage. In this project alone, open **Settings → Pages** and choose **GitHub Actions** as the build source. The [Pages workflow](.github/workflows/pages.yml) builds from `main` on every push. Use **Actions → Publish training → Run workflow** for the first build if you enabled Pages after uploading the source. GitHub shows the site address on the deployment. Confirm the site loads, check the download and open a nested lesson.
 
 The workflow has read access to repository contents. The deploy job alone requests the Pages and identity permissions needed to release the static site. See [GitHub’s setup instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
