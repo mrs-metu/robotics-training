@@ -3,6 +3,7 @@
 import ast
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -52,6 +53,7 @@ def main():
     home = set(links(ROOT / 'README.md'))
     modules = sorted(p for p in (ROOT / 'modules').iterdir() if p.is_dir() and not p.name.startswith('.'))
     lessons = 0
+    commands = 0
     for module in modules:
         index = module / 'README.md'
         if not index.is_file() or index not in home:
@@ -62,12 +64,25 @@ def main():
             if lesson == index:
                 continue
             lessons += 1
+            body = lesson.read_text(encoding="utf-8")
+            for block in re.findall(r"^```console\n(.*?)^```", body, re.M | re.S):
+                commands += 1
+                line, _, answer = block.partition("\n")
+                shell, _, command = line.partition(" ")
+                if (shell not in {"$", "PS>"} or not command.strip() or not answer.strip()
+                        or re.search(r"^(?:\$|PS>) ", answer, re.M)):
+                    failures.append(f"{lesson.name} needs one command and a result near {line}")
+                elif shell == "$":
+                    check = subprocess.run(["bash", "--noprofile", "--norc", "-n"],
+                                           input=command, text=True, capture_output=True)
+                    if check.returncode:
+                        failures.append(f"{lesson.name} {line} — {check.stderr.strip()}")
             if lesson not in listed:
                 failures.append(f'{lesson.name} is missing from {index.relative_to(ROOT)}')
     if failures:
         print(*failures, sep='\n', file=sys.stderr)
         return 1
-    print(f'OK · {len(modules)} modules · {lessons} lessons · {checked} local links')
+    print(f'OK · {len(modules)} modules · {lessons} lessons · {commands} command examples · {checked} local links')
     return 0
 
 
