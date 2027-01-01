@@ -1,12 +1,12 @@
 # Source this file in Bash. It adds three commands and repository-name completion.
 # Adapted from the lab's git_branches.sh, git_update.sh and git_directory_tools.bash.
 # gstat                     show local status for all clones in ~/git
-# gfetch robotics-training   refresh origin references without changing files
-# gpull robotics-training    fast-forward a clean main branch if possible
+# gfetch robotics_tutorials   refresh origin references without changing files
+# gpull robotics_tutorials    fast-forward a clean main branch if possible
 # Use --all instead of a name to update every trusted, non-symlinked clone.
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
-    echo 'To add these commands to your terminal, run source ~/git/robotics-training/tools/git/git_directory_tools.bash' >&2
+    echo 'To add these commands to your terminal, run source ~/git/robotics_tutorials/tools/git/git_directory_tools.bash' >&2
     exit 2
 fi
 
