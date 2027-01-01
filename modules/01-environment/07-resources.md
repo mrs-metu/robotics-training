@@ -1,6 +1,38 @@
 # 1.7 · Environment references
 
-Pick a question, find its answer in the linked manual, then verify it in a new shell.
+You can look up a single option without reading a whole manual. Pick one question below, find the matching word on the page with **Ctrl+F** (Command+F on Mac), then test the answer in a new terminal.
+
+## Read a help page
+
+Suppose you remember that `cd` changes folders, but you forget how to return to the previous one. Ask Bash about this built-in command. The example shows only part of the answer.
+
+```console
+$ help cd
+cd: cd [-L|[-P [-e]] [-@]] [dir]
+    Change the shell working directory.
+…
+```
+
+Square brackets in a usage line mark optional parts. Look below that line for the entry describing a single dash. Visit two different folders, then try switching back.
+
+```console
+$ cd -
+/home/ada/git/robotics-training
+```
+
+Your previous folder is the one Bash prints. Predict where the same command will take you on a second attempt.
+
+For a program installed as a file, try its own help option. Find `--relative` in the reply.
+
+```console
+$ ln --help
+Usage: ln [OPTION]... [-T] TARGET LINK_NAME
+…
+  -r, --relative              with -s, create links relative to link location
+…
+```
+
+Which folder is the reference point for each package link under `~/ros_ws/src`? Compare your answer with the [Ubuntu manual for ln](https://manpages.ubuntu.com/manpages/noble/man1/ln.1.html).
 
 ## Choose a native Ubuntu installation
 
@@ -23,7 +55,9 @@ Pick a question, find its answer in the linked manual, then verify it in a new s
 
 ## Learn the shell and editor
 
-- [Ubuntu command line](https://ubuntu.com/tutorials/command-line-for-beginners) and [VS Code terminal basics](https://code.visualstudio.com/docs/terminal/basics) — Set different working directories in two split terminals.
+- [Ubuntu command line](https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/) and [VS Code terminal basics](https://code.visualstudio.com/docs/terminal/basics) — Set different working directories in two split terminals.
+- [Bash manual for Ubuntu 24.04](https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html) — Search for `.bashrc` and `source filename`. Which instructions can affect a shell that is already open?
+- [Ubuntu file permissions](https://manpages.ubuntu.com/manpages/noble/man1/chmod.1.html) — Find the meanings of `u` and `x`. Explain why you can read a script but still lack permission to start it directly.
 - [Pro Git, chapters 2 and 3](https://git-scm.com/book/en/v2) — Use a single file to demonstrate the difference between a working copy, the index and a commit.
 - [Git branch switching](https://git-scm.com/docs/git-switch), [worktrees](https://git-scm.com/docs/git-worktree) and [Copilot in VS Code](https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet) — Compare an exercise with a solution and explain how to review an agent's edits.
 - [VS Code for Linux](https://code.visualstudio.com/docs/setup/linux), [GCC debugging](https://code.visualstudio.com/docs/cpp/config-linux) and [Python environments](https://code.visualstudio.com/docs/python/environments) — Find the binary or interpreter that your debugger uses.
@@ -32,6 +66,9 @@ Pick a question, find its answer in the linked manual, then verify it in a new s
 ## Verify your ROS installation
 
 - [Jazzy installation with Ubuntu debs](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html), [official source text](https://raw.githubusercontent.com/ros2/ros2_documentation/jazzy/source/Installation/Ubuntu-Install-Debs.rst) and [ROS apt sources](https://github.com/ros-infrastructure/ros-apt-source/releases/latest) — Find the repository, desktop installation and development tools.
+- [Desktop Full](https://index.ros.org/p/desktop_full/#jazzy), [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) and [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html) — Explain which tool finds the packages in your workspace and which checks their dependencies.
+- [rqt Python plugins](https://index.ros.org/p/rqt_gui_py/#jazzy) and [Qt Designer tools](https://packages.ubuntu.com/noble/qttools5-dev-tools) — Find one tool for designing a panel and one for displaying it.
+- [USB camera](https://index.ros.org/p/usb_cam/#jazzy), [image transport](https://index.ros.org/p/image_transport/#jazzy), [cv_bridge](https://index.ros.org/p/cv_bridge/#jazzy) and [Ubuntu OpenCV](https://packages.ubuntu.com/noble/python3-opencv) — Trace the conversion from a ROS image to the pixel values used in Python.
 - [Robot State Publisher](https://index.ros.org/p/robot_state_publisher/#jazzy) and [TF messages](https://index.ros.org/p/tf2_msgs/#jazzy) — What does a joint state describe? What does its corresponding transform describe?
 
 ---
