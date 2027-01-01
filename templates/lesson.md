@@ -12,11 +12,14 @@ Give one input and ask for the expected output, sign, unit or failure mode.
 
 ## Run the example
 
-Describe what runs in each terminal. Include only the commands the learner needs.
+Name the terminal and explain what the command does. Use one `console` block for each command. Replace this example with a real command and the result a beginner can expect.
 
-```bash
-# Insert commands here.
+```console
+$ pwd
+/home/ada
 ```
+
+Explain what can vary. After a quiet command, use `(no output)` if the prompt returns or `(running silently)` if the window is still busy. Put file contents in a separate code block. Tell the student where to save the file.
 
 ## Check the result
 
