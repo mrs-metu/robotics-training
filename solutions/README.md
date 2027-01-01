@@ -16,7 +16,7 @@ $ git fetch origin
 (no output)
 ```
 
-Git can also print the names of branches it updated. Skip the next command if you have already created the reference folder in [Lesson 1.2f](../modules/01-environment/02f-review.md).
+Git can also print the names of branches it updated. Skip the next command if you have already created the reference folder in [Lesson 1.2.5](../modules/01-environment/02f-review.md).
 
 ```console
 $ git worktree add --detach ~/training-reference origin/solution
@@ -54,11 +54,11 @@ PASS · steering, scaling, track and reverse
 
 Keep your ROS workspace links pointing to your own exercise checkout. The examples below can be read side by side without changing the running system.
 
-## 1.2d and 2.3 · Test the conversion
+## 1.2.4 and 2.3 · Test the conversion
 
 At 4,096 counts per turn, 512 counts give 2π × 512 / 4096 = π/4 rad. In the existing `test_signed_angles` list add `(512, math.pi / 4)`. The method count stays at three. A signed test also checks the direction. For an encoder configured to 2,048 counts per turn, −512 gives −π/2 and 2,048 gives 2π. [Run the independent checks](encoder_and_geometry.py). To see why staging matters, compare `git diff` with `git diff --cached` immediately before committing.
 
-## 2.1b · A third encoder
+## 2.1.2 · A third encoder
 
 Inside the main block, add an independent encoder. One negative quarter turn gives −π/2 radians.
 
@@ -74,7 +74,7 @@ std::cout << third.radians(-256) << '\n';
 
 With the original settings the first two angles stay at 3.1416 and 1.5708 rad. A change to either of them points to shared calibration or to using the wrong object.
 
-## 2.4 and 2.4a · A reference and an override
+## 2.4 and 2.4.1 · A reference and an override
 
 Setting `local = item` in Python or using `Encoder& item` in C++ makes the first calibration act on the original. The first printed resolution changes from 4096 to 2048. The absent sensor case still returns before accessing the object.
 
@@ -107,7 +107,7 @@ display(stopped);
 
 A base reading of 512 now gives 512, −512 and 0 ticks. In C++ removing `const` would create a different signature. Marking the function `override` lets the compiler detect that mistake.
 
-## 2.4b and 2.5 · Timing and ownership
+## 2.4.2 and 2.5 · Timing and ownership
 
 Protect the state and its timestamp together. Copy them under the same mutex and release the lock before computation or logging. The pair must describe one sample. Use a fixed input sequence when comparing threaded logs. For the first-order unit step, the exact position at 0.2 s is 1 − exp(−0.2/τ). This gives 0.632121 for τ = 0.2 s and 0.393469 for τ = 0.4 s. The index for a timestamp is the timestamp divided by the sampling interval if it lies on the grid.
 
@@ -169,7 +169,7 @@ At shoulder angle zero and elbow +π/2, the tip should be at (0.20, 0.10, 0) m. 
 - UR5e maps `elbow_joint` to `elbow`. Its accepted command is approximately ±π rad. The actuator name and message name serve different lookups.
 - Go1 has 7 + 12 position coordinates and 6 + 12 velocity coordinates. The free joint contributes a quaternion for attitude. Its six velocity coordinates include three angular rates. Use the MuJoCo joint addresses. The foot starts 0.27 − 0.264806 = 0.005194 m above the floor.
 
-## 4.4b · Curvature and wheel limits
+## 4.4.1 · Curvature and wheel limits
 
 At 0.20 m/s and 1 rad/s with a 0.24 m track, the wheel requests are 1.6 and 6.4 rad/s. Multiplying both inputs by two would request 3.2 and 12.8. Multiply both by 12 / 12.8 to get 3.0 and 12.0, preserving curvature. For a 0.30 m track, a pure 1 rad/s turn requires −3 and +3 rad/s. If only the physical width changes and the commands stay at ±2.4, ideal yaw drops to 0.8 rad/s. [Test the actual C++ policy](drive_tests.cpp).
 
