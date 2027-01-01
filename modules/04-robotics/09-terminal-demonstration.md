@@ -1,6 +1,6 @@
 # 4.9 · Ten-minute terminal demonstration
 
-Use your own computer and the public simulation. Begin with fresh terminals and no processes running from a previous trial. Have your source files and recordings available. Work independently without an AI assistant or another person's command sequence. You may consult `--help` for command options.
+Use your own computer and one of the four course robots. Have a second example ready for a comparison of interfaces. Begin with fresh terminals and no processes running from a previous trial. Have your source files and recordings available. Work independently without an AI assistant or another person's command sequence. You may consult `--help` for command options.
 
 | Time | What to demonstrate |
 |---|---|
@@ -8,6 +8,8 @@ Use your own computer and the public simulation. Begin with fresh terminals and 
 | 2–4 min | Identify the command and measurement topics, their types, units, joint order and the nodes between them. Show one live sample. |
 | 4–7 min | Locate the requested operation in the code. Predict the effect of a new target or setting, then apply the change. |
 | 7–10 min | Verify the prediction with a fresh measurement. If the result differs, choose and explain the first diagnostic test. |
+
+**Pick one local change.** Trace FR3 joint 4 to its limits, explain why the UR5e actuator name differs from its joint name, locate the Go1 floating-base offset, or predict the wheel references after a change in track width. Show your exercise branch and a single commit that reproduces a result. Be ready to point to the exact class and operation within seconds.
 
 **Rehearse once.** Close your terminals, restart the system and use a target you have not tried before. Can you explain the difference between the requested goal, an intermediate command and the measured angle by pointing to one example of each?
 
