@@ -15,29 +15,44 @@ The suggested schedule spans 12 weeks. Work remotely at your own pace. You will 
 | 1–2 | [01 · Setting up the environment](modules/01-environment/README.md) | Choose native Ubuntu or Docker, use Git and verify a ROS 2 Jazzy Desktop Full installation. |
 | 3–5 | [02 · Building and packaging software](modules/02-programming/README.md) | Package one encoder calculation in C++ and Python and locate the code that each program uses. |
 | 6–8 | [03 · ROS 2 fundamentals](modules/03-ros2/README.md) | Connect C++ and Python nodes, diagnose a silent topic, build an rqt panel and track a red marker. |
-| 9–12 | [04 · Robotics and simulation](modules/04-robotics/README.md) | Run a MuJoCo arm, change its controller, record the response and extend the system. |
+| 9–12 | [04 · Robotics and simulation](modules/04-robotics/README.md) | Command an FR3, UR5e and Go1 through ROS 2. Build a two-wheel robot and test its external C++ controller. |
 
 ## How to work
 
 1. **Predict** one measurable result before running an example. Include its unit.
 2. **Run** the supplied example from your copy of the repository. Use the source links in the lesson to find the operation that produced the result.
-3. **Change** one thing on your own. Read the relevant manual or use built-in help. Practise without coding agents or generated completions.
+3. **Change** one thing on your own. Read the relevant manual or use built-in help. Do the first attempt independently. Try the optional Copilot review only after you can explain the change.
 4. **Repeat** the experiment in a new terminal on a different day. Save a working commit and a short observation. Keep recordings in `runs/`.
 
 There are no weekly submissions. When you can make a small change and explain the resulting measurement independently, practise the [ten-minute demonstration](modules/04-robotics/09-terminal-demonstration.md) at the end of Module 04.
 
-## Open this repository
+## Clone the course
 
-Use **Download ZIP** on the course site or **Code → Download ZIP** on GitHub. Read the Markdown files directly in GitHub or use **Open Preview** in VS Code. If you received a ZIP, extract the whole folder first. Open the folder containing this README, not an individual example. Each module has its own contents page, lessons and annotated references.
-
-The exercises target Ubuntu 24.04 LTS, ROS 2 Jazzy, C++17, Python 3.12 and VS Code. Module 01 covers installation. In shell examples, `LAB` is the absolute path of this folder. Start from the repository root each time you open a terminal.
+Use [Lesson 1.1](modules/01-environment/01-choose-a-platform.md) to choose native Ubuntu 24.04 or Docker. The course uses ROS 2 Jazzy, C++17, Python 3.12 and MuJoCo 3.3.7. In a native Ubuntu terminal, start here once. Replace `ada` with your own ID.
 
 ```bash
-export LAB="$PWD"
+mkdir -p ~/git
+cd ~/git
+git clone https://github.com/mrs-metu/robotics-training.git
+cd robotics-training
+git switch --no-track -c exercise/ada main
+export LAB="$HOME/git/robotics-training"
+bash "$LAB/tools/git/link_workspace.sh"
 ```
 
-For ROS terminals, follow the [environment check](modules/01-environment/06-check-the-environment.md). For standalone Python exercises, use the virtual environment defined in [Lesson 1.3](modules/01-environment/03-build-tools-and-python.md).
+If you already have the clone or branch, resume it in [Lesson 1.2](modules/01-environment/02-terminal-and-git.md). The ZIP is useful for offline reading. Clone with Git to access the history and compare your work with the public `solution` branch. See [GitHub and Copilot](modules/01-environment/02b-github-and-copilot.md) for the optional review workflow.
 
-## Which robot is this?
+## Run the robots
 
-The baseline is the public ROS 2 Control MuJoCo two-joint demonstration. Module 04 includes a separate magnetic rotor experiment and an explicit guide for moving to the lab's own system. All motion commands in this repository are for local simulation only. Keep hardware drivers disconnected.
+After installing the [development tools](modules/01-environment/03-build-tools-and-python.md) and [ROS 2 packages](modules/01-environment/05-install-ros.md), open a new terminal with the virtual environment inactive.
+
+```bash
+export LAB="$HOME/git/robotics-training"
+source /opt/ros/jazzy/setup.bash
+export ROS_DOMAIN_ID=46 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+bash "$LAB/tools/build_robots.sh"
+source ~/ros_ws/install/local_setup.bash
+ros2 launch mrs_sim robot.launch.py robot:=diff_drive controller:=true
+```
+
+The car is included. [Lesson 4.2](modules/04-robotics/02-reference-simulation.md) adds a second terminal to test movement and a one-time download for the three Menagerie robots. Open the [device interface](robots/README.md) to see what each process does. All motion examples are for local simulation with hardware disconnected.

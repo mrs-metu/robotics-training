@@ -5,19 +5,24 @@
 In the build terminal from lesson 3.1, load only the base ROS installation. Run colcon from the workspace root.
 
 ```bash
-cd "$LAB/examples/ros2_ws"
-colcon build --symlink-install
+cd "$HOME/ros_ws"
+colcon build --symlink-install --packages-select mrs_source mrs_reader
 ```
 
-Look for two successfully built packages. If the build fails, start with the first error in the failing package.
+Look for two successfully built packages. The selection leaves the simulation packages for Module 4. If the build fails, start with the first error in the failing package.
+
+The `ln -sr` links in `src/` tell colcon where the sources live. The `--symlink-install` option lets colcon link suitable files into the install tree. C++ changes still require compilation. Rebuild after adding a new resource or changing the package metadata.
 
 ## Run in three terminals
 
 Prepare terminals A, B and C as in lesson 3.1. In each, run this additional command to make the packages in your workspace visible on top of the base ROS installation.
 
 ```bash
-source "$LAB/examples/ros2_ws/install/local_setup.bash"
+source "$HOME/ros_ws/install/local_setup.bash"
+ros2 pkg prefix mrs_reader
 ```
+
+Check that the prefix is inside `~/ros_ws/install`. A different prefix means this shell could be running another copy.
 
 | Terminal | Command | Expected observation |
 |---|---|---|
@@ -62,7 +67,7 @@ Inspect `ros2 topic info -v /angle_rad` with both nodes running. Compare the rel
 2. In the build terminal, run the following commands.
 
 ```bash
-cd "$LAB/examples/ros2_ws"
+cd "$HOME/ros_ws"
 colcon build --symlink-install --packages-select mrs_source
 ```
 

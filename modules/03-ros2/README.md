@@ -4,7 +4,7 @@
 
 | Lesson | What you will do |
 |---|---|
-| [3.1 · Set up a ROS 2 workspace](01-workspace.md) | Locate two packages and identify their build types. |
+| [3.1 · Set up a ROS 2 workspace](01-workspace.md) | Find the two encoder packages among the five linked sources. Compare a ROS package with a C++ library and a Python distribution. |
 | [3.2 · Read the C++ publisher](02-cpp-publisher.md) | Trace ticks through a timer to an angle message. |
 | [3.3 · Trace the Python subscriber](03-python-subscriber.md) | Identify the callback and the active offset. |
 | [3.4 · Build the nodes and diagnose a silent subscriber](04-build-and-debug.md) | Distinguish a topic mismatch from incompatible QoS. |

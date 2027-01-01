@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<robot name="fr3">
+  <!-- Kinematic adaptation of MuJoCo Menagerie for RViz. Source and notices in MODEL_LICENSES.txt. -->
+  <!-- Primitive visuals only. The 0.30 rad/s reference limit is specific to this exercise. -->
+  <material name="joint">
+    <color rgba="0.08 0.41 0.47 1" />
+  </material>
+  <material name="beam">
+    <color rgba="0.74 0.80 0.87 1" />
+  </material>
+  <material name="marker">
+    <color rgba="0.93 0.47 0.12 1" />
+  </material>
+  <link name="base_link" />
+  <link name="base">
+    <visual>
+      <origin xyz="0 0 0.03" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.09" length="0.06" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <joint name="base_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="base" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link0">
+    <visual>
+      <origin xyz="0 0 0.1665" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.333" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="fr3_link0_fixed" type="fixed">
+    <parent link="base" />
+    <child link="fr3_link0" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="fr3_link1">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <joint name="fr3_joint1" type="revolute">
+    <parent link="fr3_link0" />
+    <child link="fr3_link1" />
+    <origin xyz="0 0 0.333" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.30" />
+  </joint>
+  <link name="fr3_link2">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 -0.158 0" rpy="0 1.5707963267949 -1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.032" length="0.316" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="fr3_joint2" type="revolute">
+    <parent link="fr3_link1" />
+    <child link="fr3_link2" />
+    <origin xyz="0 0 0" rpy="-1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.8361" upper="1.8361" effort="87" velocity="0.30" />
+  </joint>
+  <link name="fr3_link3">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0.04125 0 0" rpy="0 1.5707963267949 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.0825" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="fr3_joint3" type="revolute">
+    <parent link="fr3_link2" />
+    <child link="fr3_link3" />
+    <origin xyz="0 -0.316 0" rpy="1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.30" />
+  </joint>
+  <link name="fr3_link4">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="-0.04125 0.192 0" rpy="0 1.5707963267949 1.78242313556053" />
+      <geometry>
+        <cylinder radius="0.032" length="0.392762332715346" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="fr3_joint4" type="revolute">
+    <parent link="fr3_link3" />
+    <child link="fr3_link4" />
+    <origin xyz="0.0825 0 0" rpy="1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.077" upper="-0.1169" effort="87" velocity="0.30" />
+  </joint>
+  <link name="fr3_link5">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <joint name="fr3_joint5" type="revolute">
+    <parent link="fr3_link4" />
+    <child link="fr3_link5" />
+    <origin xyz="-0.0825 0.384 0" rpy="-1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8763" upper="2.8763" effort="12" velocity="0.30" />
+  </joint>
+  <link name="fr3_link6">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0.044 0 0" rpy="0 1.5707963267949 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.088" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="fr3_joint6" type="revolute">
+    <parent link="fr3_link5" />
+    <child link="fr3_link6" />
+    <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0.4398" upper="4.6216" effort="12" velocity="0.30" />
+  </joint>
+  <link name="fr3_link7">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.0535" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.107" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="fr3_joint7" type="revolute">
+    <parent link="fr3_link6" />
+    <child link="fr3_link7" />
+    <origin xyz="0.088 0 0" rpy="1.5707963267949 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.0508" upper="3.0508" effort="12" velocity="0.30" />
+  </joint>
+  <link name="attachment_site">
+    <visual>
+      <geometry>
+        <sphere radius="0.03" />
+      </geometry>
+      <material name="marker" />
+    </visual>
+  </link>
+  <joint name="attachment_site_fixed" type="fixed">
+    <parent link="fr3_link7" />
+    <child link="attachment_site" />
+    <origin xyz="0 0 0.107" rpy="0 0 0" />
+  </joint>
+</robot>

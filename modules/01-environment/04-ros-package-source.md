@@ -48,7 +48,8 @@ If GitHub redirects fail, download the file named `ros2-apt-source_<version>.nob
 ## Confirm that APT sees Jazzy
 
 ```bash
-apt-cache policy ros-jazzy-desktop-full ros-dev-tools python3-rosdep
+apt-cache policy ros-jazzy-desktop-full ros-dev-tools python3-rosdep \
+  ros-jazzy-robot-state-publisher ros-jazzy-tf2-msgs
 ```
 
 Each name should have a candidate version. If a package is absent or shows `(none)`, check the release, the Ubuntu suites and the last `apt update` output. Compare the ROS packages with the official Noble build status for [amd64](https://repo.ros2.org/status_page/ros_jazzy_default.html) or [arm64](https://repo.ros2.org/status_page/ros_jazzy_unv8.html). Continue to [Lesson 1.5](05-install-ros.md) once the package lists are current.

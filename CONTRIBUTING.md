@@ -70,3 +70,9 @@ Use a dedicated **robotics-training** repository. Its project site and deploymen
 The workflow has read access to repository contents. The deploy job alone requests the Pages and identity permissions needed to release the static site. See [GitHub’s setup instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 For example screenshots, run the commands in the corresponding lesson. State the ROS or MuJoCo version, whether the image is a measurement or a specified pose, and any visual adjustments. Store the final figures in `docs-assets/` and give each an informative alt text. Keep the source logs outside Git.
+
+## Maintain exercises and answers
+
+Keep runnable starting points on `main`. Students create `exercise/<id>` in a local clone or fork. Keep worked solutions under `solutions/` on the public `solution` branch. Merge updated main into solution after a release and rerun the examples there. Keep answers out of pull requests to main. The public branch makes comparison possible at any time.
+
+Check [the device interface](robots/README.md) when changing a robot. The launch file may start both processes. The controller must build without MuJoCo, and the device must operate with `controller:=false`. Run the [four movement checks](tools/check_robot.py), the [device checks](tools/check_ports.py), the [policy tests](robots/mrs_control/check_policy.cpp) and the [offline Git helper tests](tools/git/test_tools.py) when changing these boundaries.

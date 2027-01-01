@@ -1,46 +1,41 @@
-# 4.7 · Replace the demo with a lab simulation
+# 4.7 · Replace the controller or the robot
 
-You can complete this lesson with the public Jazzy demo. Prepare a short interface map using the installed example. Leave the lab-specific entries **unverified** until the lab provides a repository, a revision and instructions for running its simulator. You do not need access to a physical robot.
+Keep the [topic contract](../../robots/README.md) fixed and change one process. A simulator stands in for a device. A controller receives state and sends commands. Either can be replaced independently.
 
-## Trace the public example
+## Find the boundaries in the source
 
-```bash
-share=$(ros2 pkg prefix --share mujoco_ros2_control_demos)
-ros2 launch mujoco_ros2_control_demos 01_basic_robot.launch.py --show-args
-less "$share/launch/01_basic_robot.launch.py"
-less "$share/config/controllers.yaml"
-less "$share/demo_resources/robot/test_robot.xml"
-less "$share/demo_resources/scenes/scene.xml"
-```
+The lab's earlier [ros_custom_controller](https://github.com/MEfeTiryaki/ros_custom_controller) and [ros_node_utils](https://github.com/MEfeTiryaki/ros_node_utils) provide historical design context. Look for the division of responsibilities between `RobotContainerBase` and `ControllerFrameBase`. Those are older ROS sources. The exercises use only the ROS 2 packages in this clone.
 
-Record the corresponding file, setting or observed interface in your own notes. Include a source path or a runtime command for each entry.
-
-| Public example | Find in the lab project when available | Verification |
+| Responsibility | Teaching implementation | Replacement exercise |
 |---|---|---|
-| `01_basic_robot.launch.py` | Simulation package, launch file and mode selection | Use `--show-args` and read the launch source to confirm that only simulated hardware starts. |
-| `demo_resources/robot/test_robot.xml` | MJCF robot and scene | Check joint axes, limits, masses and inertias. |
-| URDF and `robot_state_publisher` | Robot description, base and tool frames | Compare the zero pose in tf2 and RViz. |
-| `config/controllers.yaml` | Controller types, active interfaces and joint order | Distinguish position, velocity and effort. |
-| `/joint_states` | Feedback topic, type and clock | Match joints by name. Measure the update rate and check timestamps. |
-| `/position_controller/commands` | Input topic, type, units and order | Remap only when the message semantics match. Otherwise implement and test a conversion. |
-| [track.py](../../examples/robotics/track.py) and bags | Control node and experiment directory | Point to the commanded value in the source and its measured effect in a recording. |
+| Device state, input validation and actuator limits | [Simulator](../../robots/mrs_sim/sim.cpp) and [Plant](../../robots/mrs_sim/plant.hpp) | Keep receipt times and name validation when changing the model. |
+| Incoming ROS messages and consistent data snapshots | [ControllerFrame](../../robots/mrs_control/controller.cpp) | Locate both critical sections and explain why numerical work runs outside the lock. |
+| Periodic task computation | [ControlLaw::advance](../../robots/mrs_control/policy.hpp) | Implement a new policy or replace this process with a lab controller. |
+| Startup and configuration | [Launch file](../../robots/mrs_sim/robot.launch.py) and [models](../../robots/mrs_models/README.md) | Keep the same ROS namespace, units and command mode. |
 
-## Replace the simulator in stages
+## Replace just the controller
 
-1. Preserve a baseline run from Section 4.5. Stop the public demo and all command publishers. Create a new Git branch for your changes.
-2. Once you have the lab project, follow its build and sourcing instructions. Identify its simulation-only configuration. Keep the tracker disabled. If you cannot confirm the mode, stop here.
-3. Launch the lab simulation by itself. Examine the graph, controller interfaces, joint limits and a sample of feedback. Update the interface map with observed values.
-4. In a copy of [bench.launch.py](../../examples/robotics/bench.launch.py), replace the included demo package, launch file and arguments. Remove the tracker action until you have checked feedback and the exact command contract.
-5. Adapt your controller to the verified names, dimensions, units, limits, timing and interface. A topic remap cannot turn an angle into a torque. Connect only to the lab simulator with one command publisher. Test a small change within its documented range and compare a new recording with the baseline.
+1. Run `ros2 launch mrs_sim robot.launch.py robot:=fr3 controller:=false` from a [prepared terminal](02-reference-simulation.md). Verify that `ros2 topic info /fr3/command` reports zero publishers.
+2. In a separate process subscribe to `/fr3/joint_states`. Discard incomplete or stale measurements. Index positions by name. Initialise a reference from a validated pose before commanding any motion.
+3. Provide a complete `sensor_msgs/msg/JointState` on `/fr3/command`. Use `name` and `position` only. Begin with the nominal home references from [the YAML](../../robots/mrs_models/fr3.yaml), then slew joint 1 by 0.05 rad. Verify that exactly one node publishes the commands.
+4. End the new process. The simulator should remain alive. Observe `command_fresh` go false. Explain why holding a reference is different from holding a measured position.
 
-## Add one feature
+For a first implementation, change `Posture` in the existing controller. Build only `mrs_control` in a fresh Jazzy shell inside `~/ros_ws` with `colcon build --symlink-install --packages-select mrs_control`. Launch the updated system with `controller:=true` after stopping the old simulation. What test proves the simulator code stayed unchanged?
 
-If you are using only the public example, choose the virtual encoder or standalone physics exercise. Keep installed files under `/opt/ros` unchanged. Use your own source branch for modifications. Change one factor at a time and show the result in a plot or a numerical test.
+## Extend the lab framework
 
-- **Camera.** Define a fixed camera link in URDF and a matching camera in MJCF. Configure `CameraPlugin`. Discover the image and calibration topics from the graph, checking names such as `/camera/color` and `/camera/camera_info` instead of assuming them. Verify the image in rqt Image View. A visual mesh alone cannot produce images.
-- **Virtual encoder.** Quantize an angle to the nearest count at 4,096 counts per revolution. Record raw and quantized signals separately. Compare the largest absolute difference with the half-count bound of π/4,096 rad.
-- **Actuator.** Start `ros2 launch mujoco_ros2_control_demos 03_pid_control.launch.py` in isolation. Inspect the active command interface and the gains in `config/mujoco_pid.yaml`. Trace the MJCF motor to its ROS joint. Never send the earlier position commands to an effort interface.
-- **Custom physics.** Add the dipole from [magnet.py](../../examples/robotics/magnet.py) to a simulation loop you control. Find the degree-of-freedom index from the named hinge. Recompute the total external torque each step, preserving other contributions without accumulating the previous magnetic torque. Repeat the zero-field check.
+Keep trajectory generation, inverse kinematics, inverse dynamics and impedance control in external controller code. For a Cartesian position experiment, use your own kinematic model in that process. Compute a joint reference, validate it, then send it over the existing port. The controller package must compile without linking MuJoCo.
+
+The three Menagerie profiles expose position servos. The car exposes wheel velocity servos. **Torque control requires an explicit new interface.** An effort-mode experiment would need a matching motor model, an effort command field, consistent limits and a suitable failure response. Writing torque values into a position field changes their physical meaning.
+
+Choose an extension and show one quantitative check.
+
+- **Sensor.** Add the rangefinder from [the car lesson](04b-differential-drive.md). Publish the reading with a frame and timestamp. Read it from a separate node. Check its value at reset.
+- **Camera.** Add a fixed camera frame to the URDF and a corresponding MJCF camera. A frame provides geometry. To produce images, implement a rendering and image publishing path, then reuse the subscriber from [Lesson 3.7b](../03-ros2/07b-camera.md). Compare its frame ID and pixel encoding with the original camera source.
+- **Physics.** Apply the drag law from [the rotor exercise](06-single-joint-physics.md) to a named simulated degree of freedom. Write the external force each step before integration. Check that its mechanical power is never positive.
+- **Hardware preparation.** Write down the units, sign, calibration, limits, update rate and loss-of-communication behavior of a proposed encoder or motor driver. Use recorded or synthetic data to test a simulated sign error and missing samples. Keep this exercise offline.
+
+**Demonstrate the change.** Trace one measurement, point to the operation that changes the command and explain what would need a separate review before using physical hardware.
 
 ---
 

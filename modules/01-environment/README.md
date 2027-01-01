@@ -5,10 +5,11 @@
 | Lesson | What you will do |
 |---|---|
 | [1.1 · Choose a platform](01-choose-a-platform.md) | Confirm that Ubuntu reports Noble and your work survives a restart. |
-| [1.2 · Navigate the terminal and make your first Git commit](02-terminal-and-git.md) | Create a branch and recover an earlier notebook version. |
+| [1.2 · Clone the course, branch and link ROS packages](02-terminal-and-git.md) | Commit an encoder test and link five packages into `~/ros_ws/src`. |
+| [1.2b · Work with GitHub, pull requests and Copilot](02b-github-and-copilot.md) | Inspect all clones, update a base branch and review proposed changes. |
 | [1.3 · Set up the compiler, editor and Python environments](03-build-tools-and-python.md) | Identify the selected compiler and both Python interpreters. |
 | [1.4 · Configure the ROS 2 Jazzy package source](04-ros-package-source.md) | Check for a Jazzy Desktop Full candidate. |
-| [1.5 · Install ROS 2 Jazzy Desktop Full and the lab tools](05-install-ros.md) | Locate the ROS executable and simulator package. |
+| [1.5 · Install ROS 2 Jazzy Desktop Full and the lab tools](05-install-ros.md) | Locate the ROS executable and check the five package manifests. |
 | [1.6 · Check the environment from fresh terminals](06-check-the-environment.md) | Run two communicating nodes and inspect the graph. |
 | [1.7 · Environment references](07-resources.md) | Find the relevant installation or troubleshooting section. |
 

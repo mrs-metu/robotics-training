@@ -1,6 +1,6 @@
 # 3.7 · Record, replay and measure
 
-Run the launch file from lesson 3.5 in terminal A. Check that only one source publishes on `/angle_rad`. Prepare terminal B with the same ROS environment.
+Run the launch file from lesson 3.5 in terminal A. Check that only one source publishes on `/angle_rad`. Prepare terminal B with the same ROS environment, including `source "$HOME/ros_ws/install/local_setup.bash"`. Bags go under the ignored `runs/` folder. Commit your code and observations separately from large binary recordings.
 
 ## Record the raw data
 

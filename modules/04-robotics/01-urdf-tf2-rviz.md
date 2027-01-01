@@ -1,13 +1,13 @@
 # 4.1 · Trace a moving joint from URDF to RViz
 
-By the end of this module you will command a two-joint arm, record the response, change one component and demonstrate a measurable effect. You will use two separate experiments. The official ROS 2 Jazzy demo connects an external controller to a MuJoCo simulation. A standalone MuJoCo model lets you check a physical law on one joint. Both work without access to the lab repository.
+Use a one-joint arm to learn how a frame moves. Then apply the same reasoning to a Franka FR3, a Universal Robots UR5e, a Unitree Go1 and a two-wheel car. The module ends with a controller change that you can verify from the terminal.
 
 ## Follow a joint through the system
 
 Use Ubuntu 24.04 and the installation from Module 1. Start each ROS terminal in the repository root with the Python virtual environment **inactive**. Repeat this setup in each new ROS terminal throughout the module.
 
 ```bash
-export LAB="$PWD"
+export LAB="$HOME/git/robotics-training"
 source /opt/ros/jazzy/setup.bash
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=46

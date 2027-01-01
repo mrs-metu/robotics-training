@@ -6,7 +6,11 @@
   },
   "forwardPorts": [6080],
   "remoteUser": "vscode",
-  "containerEnv": { "LIBGL_ALWAYS_SOFTWARE": "1" },
+  "containerEnv": {
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LAB": "/home/vscode/git/robotics-training"
+  },
+  "postCreateCommand": ["bash", "-c", "mkdir -p ~/git && { test . -ef ~/git/robotics-training || ln -srT -- . ~/git/robotics-training; }"],
   "customizations": {
     "vscode": {
       "extensions": [
