@@ -63,11 +63,10 @@ footer .wrap { padding-block: 1.8rem; font-size: .86rem; color: var(--muted); fl
 .side summary { display: list-item; color: var(--ink); font-weight: 670 }
 .side details a { padding-left: 1.3rem }
 .side details { margin-bottom: .25rem }
-.side-heading { padding: 0 .7rem .75rem }
 .side a[aria-current] { background: #d8ede8; color: #085a4d; font-weight: 690 }
 .side details[open] { margin-bottom: 1rem }
 .side a:hover,.side summary:hover { background: #e8efee }
-.mobile-nav { display: none }
+
 article { max-width: 825px; min-width: 0; overflow-wrap: anywhere }
 article h1 { font-size: 2.3rem; font-size: clamp(1.85rem,3.6vw,2.7rem); letter-spacing: -.045em; line-height: 1.13; margin: .6rem 0 1.35rem }
 article h2 { margin-top: 2.45rem; font-size: 1.58rem }
@@ -108,9 +107,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 }
 .instrument { padding: 1rem }
 .reading { grid-template-columns: 1fr; padding-top: 1rem; gap: 1.1rem }
 .side { position: static; max-height: none }
-.side-heading { display: none }
-.mobile-nav { display: block; cursor: pointer; border: none; border-bottom: 1px solid var(--line); background: none; text-align: left; padding: .6rem 0; color: var(--teal); font: inherit; font-weight: 650; width: 100% }
-.side.collapsed .contents { display: none }
 .contents { margin-top: .6rem }
 article { margin: auto; width: 100% }
  }
@@ -224,4 +220,58 @@ article .instrument { margin: 1.3rem 0; max-width: 740px }
   .instrument .fr3-poses { display: none }
   .instrument input,.lesson-head .plain { display: none }
   .instrument .readings output,.instrument .small,.instrument { color: #111 }
+}
+
+/* Course tree. The top control remains reachable when a long module scrolls. */
+.side { overflow: visible; max-height: none }
+.side-tools,.parent-lesson { display: flex; align-items: center }
+.side-tools { gap: .55rem; margin-bottom: .45rem }
+.side-tools button,.parent-lesson button { padding: 0; border: 0; color: var(--ink); background: transparent; cursor: pointer; border-radius: 7px; flex: none }
+.side-tools button { width: 2.25rem; height: 2.25rem; background: white; border: 1px solid var(--line) }
+.side button svg { margin: auto; display: block }
+.side-tools button:hover,.parent-lesson button:hover { background: #d8ede8; color: var(--teal) }
+.contents { position: relative; overflow-y: auto; scrollbar-width: thin; max-height: calc(100dvh - 6rem); padding-right: .25rem }
+.side summary { font-weight: 740 }
+.side .parent-lesson a { padding-left: .25rem; flex: 1; font-weight: 640 }
+.parent-lesson button { width: 1.35rem; height: 1.95rem }
+.parent-lesson button[aria-expanded="false"] svg { transform: rotate(-90deg) }
+.sublessons { margin: .1rem 0 .48rem 1.65rem; padding-left: .45rem; border-left: 1.5px solid #bcd5ce }
+.side .sublessons a { padding: .43rem .58rem; font-size: .81rem }
+.sublesson td:first-child { padding-left: 2.2rem; background-image: linear-gradient(#a9cbc3,#a9cbc3); background-repeat: no-repeat; background-position: 1.35rem center; background-size: 2px 100% }
+.sublesson td a { font-size: .95em }
+@media(min-width:891px) {
+  .reading:has(.side.collapsed) { grid-template-columns: 2.25rem minmax(0,1fr); gap: 1.5rem }
+  .side.collapsed .side-heading { display: none }
+  .reading:has(.side.collapsed) article { width: 100%; max-width: 970px; justify-self: center }
+  .reading:has(.side.collapsed):has(.code-pair) article { max-width: 1290px }
+}
+@media(max-width:890px) {
+  .side-tools { margin: 0 }
+  .contents { max-height: 66dvh }
+  .side-tools .sidebar-toggle { width: 2.65rem; height: 2.65rem }
+  .parent-lesson button { width: 2rem; height: 2.4rem }
+}
+
+/* Syntax colours for Pandoc tokens. No external scripts or copy controls. */
+pre[class] { background: #102e3d; color: #f2f7fa; border-radius: 9px }
+.code pre { background: none; color: inherit }
+.terminal pre { background: none; color: inherit }
+.code-pair pre { min-width: 0 }
+pre code .kw,pre code .cf,pre code .im { color: #ff9abd; font-weight: 650 }
+pre code .dt,pre code .bu,pre code .fu,pre code .ex { color: #83d6ff }
+pre code .st,pre code .ch,pre code .vs,pre code .ss { color: #b6ed9a }
+pre code .dv,pre code .fl,pre code .bn,pre code .cn { color: #ffbe78 }
+pre code .op,pre code .ot,pre code .sc { color: #78e6d8 }
+pre code .co,pre code .do,pre code .an { color: #aec3cb; font-style: italic }
+pre code .pp,pre code .at,pre code .va { color: #d5b7ff }
+pre code .er,pre code .al { color: #ffada5 }
+.terminal .terminal-image { width: 100%; height: auto; margin: .65rem 0 .12rem; border: 0; border-radius: 8px }
+.terminal .accessible-output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.text-results .terminal picture { display: none }
+.text-results .terminal .accessible-output { position: static; width: auto; height: auto; overflow: visible; clip-path: none }
+.practice-toggle + .practice-toggle { margin: .5rem 0 0 .5rem }
+@media print {
+  pre[class], .code pre, .terminal pre, pre code span { color: #111; background: #fff }
+  .terminal picture { display: none }
+  .terminal .accessible-output { position: static; width: auto; height: auto; overflow: visible; clip-path: none }
 }

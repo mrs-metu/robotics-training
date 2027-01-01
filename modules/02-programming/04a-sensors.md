@@ -1,4 +1,4 @@
-# 2.4a · Give two sensors the same interface
+# 2.4.1 · Give two sensors the same interface
 
 A robot has a left sensor and a right sensor. Both read 1,024 ticks, but the right one is mounted in reverse. You want to correct the sign while keeping the same display function.
 

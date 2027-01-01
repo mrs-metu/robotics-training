@@ -1,4 +1,4 @@
-# 2.4b · Read two wheels with threads
+# 2.4.2 · Read two wheels with threads
 
 Imagine two people writing measurements on the same sheet. Both see line 17 is free. If they start writing at once, a reading can disappear. What rule would let them take measurements independently while sharing the sheet?
 
@@ -50,7 +50,7 @@ $ ./build/wheels
 0 ticks
 ```
 
-**Your turn.** Change the right wheel's increment to −2 in each language. Leave the left at +1. Before running, calculate each worker's contribution. After rebuilding, check that both programs report 200 readings and −100 ticks. Locate the two updates that must be protected together. Why would giving each worker its own mutex fail to protect a shared object?
+**Your turn.** Change the right wheel's increment to −2 in each language. Leave the left at +1. Before running, calculate each worker's contribution. Recompile C++, then run both programs and check for 200 readings and −100 ticks. Locate the two updates that must be protected together. Why would giving each worker its own mutex fail to protect a shared object?
 
 ## Record the individual measurements
 

@@ -1,10 +1,10 @@
 # 2.2 · Compile and link a C++ library
 
-In [Lesson 2.1a](01a-first-cpp.md) one file contained every instruction. The lab example separates the calculation from the program that displays the answer. Find the calculation before you build it.
+In [Lesson 2.1.1](01a-first-cpp.md) one file contained every instruction. The lab example separates the calculation from the program that displays the answer. Find the calculation before you build it.
 
 ## Read one call across three files
 
-Work in the supplied library directory. Its `encoder.cpp` contains the implementation used by several programs. The stand-alone class from Lesson 2.1b lives in `oop`.
+Work in the supplied library directory. Its `encoder.cpp` contains the implementation used by several programs. The stand-alone class from Lesson 2.1.2 lives in `oop`.
 
 ```console
 $ cd ~/git/robotics_tutorials/examples/programming/cpp

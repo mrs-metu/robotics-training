@@ -2,9 +2,11 @@
 <package format="3">
   <name>mrs_models</name>
   <version>0.2.0</version>
-  <description>Training descriptions and device configurations.</description>
+  <description>Robot descriptions, meshes and device configurations for the MRS Lab simulations.</description>
   <maintainer email="training@example.org">Training example</maintainer>
-  <license>TODO</license>
+  <!-- Menagerie model notices and modifications are in MODEL_LICENSES.txt. -->
+  <license>Apache-2.0</license>
+  <license>BSD-3-Clause</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <export><build_type>ament_cmake</build_type></export>
 </package>

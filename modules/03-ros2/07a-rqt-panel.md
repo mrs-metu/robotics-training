@@ -1,4 +1,4 @@
-# 3.7a · Build an operator panel in rqt
+# 3.7.1 · Build an operator panel in rqt
 
 **Goal** · Send a command to a simulated robot, see its measured heading change and save the controls and plot as a reusable layout. This lab uses the plugins installed in [Lesson 1.5](../01-environment/05-install-ros.md).
 

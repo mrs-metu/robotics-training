@@ -34,12 +34,50 @@ for (const pre of document.querySelectorAll("pre")) {
 }
 const topics = document.querySelector(".side");
 if (topics) {
-  const menu = topics.querySelector("button");
-  topics.classList.add("collapsed");
-  menu.setAttribute("aria-expanded", "false");
-  menu.addEventListener("click", () => {
-    menu.setAttribute("aria-expanded", String(!topics.classList.toggle("collapsed")));
+  const button = topics.querySelector(".sidebar-toggle");
+  const nav = topics.querySelector(".contents");
+  const narrow = window.matchMedia("(max-width: 890px)");
+  const storageKey = "mrs-course.sidebar";
+  function showSidebar(open) {
+    button.hidden = false;
+    topics.classList.toggle("collapsed", !open);
+    nav.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.title = open ? "Close sidebar" : "Open sidebar";
+    button.setAttribute("aria-label", button.title);
+    if (open) {
+      const current = nav.querySelector("[aria-current]");
+      if (current && current.offsetTop > nav.clientHeight)
+        nav.scrollTop = current.offsetTop - nav.clientHeight / 2;
+    }
+  }
+  function initialSidebar() {
+    let closed = false;
+    try { closed = localStorage.getItem(storageKey) === "closed"; } catch {}
+    showSidebar(!narrow.matches && !closed);
+  }
+  button.addEventListener("click", () => {
+    showSidebar(nav.hidden);
+    if (!narrow.matches) {
+      try { localStorage.setItem(storageKey, nav.hidden ? "closed" : "open"); } catch {}
+    }
   });
+  topics.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !nav.hidden) {
+      button.click();
+      button.focus();
+    }
+  });
+  for (const toggle of nav.querySelectorAll(".parent-lesson button")) {
+    const children = document.getElementById(toggle.getAttribute("aria-controls"));
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      children.hidden = !children.hidden;
+      toggle.setAttribute("aria-expanded", String(!children.hidden));
+    });
+  }
+  narrow.addEventListener("change", initialSidebar);
+  initialSidebar();
 }
 
 // Examples start open for first-time readers. Learners can hide results to practise.
@@ -61,6 +99,17 @@ if (transcripts.length > 1) {
   sync();
   const intro = document.querySelector("article > p");
   if (intro) intro.after(control);
+  if (document.querySelector(".terminal-image")) {
+    const text = document.createElement("button");
+    text.type = "button";
+    text.className = "practice-toggle";
+    text.textContent = "Text results";
+    text.addEventListener("click", () => {
+      const plain = document.querySelector("article").classList.toggle("text-results");
+      text.textContent = plain ? "Terminal images" : "Text results";
+    });
+    control.after(text);
+  }
 }
 
 // This is a small folder model. No input reaches a real shell.

@@ -3,7 +3,6 @@
 numpy
 scipy
 matplotlib
-build
 wheel
 setuptools>=68
 mujoco==3.3.7

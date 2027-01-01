@@ -4,7 +4,7 @@ Turn the first joint of a Franka Research 3 arm through 90°. Can you predict wh
 
 ![Franka Research 3 at its home pose. Follow the white arm from its base to the mounting flange on the right.](../../docs-assets/simulation/fr3.png)
 
-*The detailed FR3 in MuJoCo. In this lesson you will work with the same seven joints in a simplified model. The orange marker in RViz corresponds to the attachment point at the end of this arm.*
+*The FR3 in MuJoCo. In RViz, the seven joints move the same arm using its URDF and the meshes included in this repository. Look for the round flange where a tool would attach.*
 
 <!-- fr3-preview -->
 
@@ -34,7 +34,7 @@ Arrange the windows side by side. **RViz** draws the robot. **Joint State Publis
 
 ![RViz and the seven Joint State Publisher sliders. The orange attachment point is on the left of this view and fr3_joint1 reads zero.](../../docs-assets/simulation/fr3-home.png)
 
-*Actual ROS 2 Jazzy windows. The camera looks from a different direction than the first picture. Find the base, elbow and orange marker in both views.*
+*Actual ROS 2 Jazzy windows. Find the base and elbow in both views. In RViz a small orange sphere marks the tool mounting point just below the flange.*
 
 ## Read the arm description
 
@@ -46,7 +46,8 @@ Open [fr3.urdf](../../robots/mrs_models/fr3.urdf) in VS Code. **URDF** stands fo
   <child link="fr3_link1" />
   <origin xyz="0 0 0.333" rpy="0 0 0" />
   <axis xyz="0 0 1" />
-  <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.30" />
+  <limit lower="-2.9007" upper="2.9007" effort="87" velocity="0.3" />
+  <dynamics damping="0.21" friction="1.137" />
 </joint>
 ```
 
@@ -56,6 +57,20 @@ Open [fr3.urdf](../../robots/mrs_models/fr3.urdf) in VS Code. **URDF** stands fo
 - `lower` and `upper` bound this angle. The slider uses these limits.
 
 A **frame** is an origin and three coordinate axes attached to a part. Find the frame `attachment_site` near the end of the file. Which joint fixes it to the wrist? In [fr3.yaml](../../robots/mrs_models/fr3.yaml), compare `home` with the seven sliders. Why do joints 4 and 6 begin away from zero?
+
+## Find the part RViz draws
+
+In the same URDF search for `<link name="fr3_link1">`. Inside `<visual>`, find `fr3_link1_white.stl` and follow its path to the [FR3 mesh folder](../../robots/mrs_models/meshes/fr3/). An STL file contains the triangles that describe the surface of a part. Its pose is relative to the link. A fixed joint can attach a second mesh to the same rigid part. The FR3 uses this to display details in different colours without adding another slider.
+
+| Inside a link | What it describes | What to look for |
+|---|---|---|
+| `visual` | The surface RViz draws | Mesh filename, origin and material |
+| `collision` | The shape used for contact checks | Geometry and its placement |
+| `inertial` | How mass is distributed | Mass in kg, centre of mass in metres and inertia in kg·m² |
+
+In RViz expand **Training robot** if needed in the **Displays** panel. Clear **Visual Enabled** and tick **Collision Enabled**. Which details disappear? Restore the visual view. Neither switch changes the joint readings. RViz displays a pose. In the next lesson MuJoCo will compute motion from its own XML model.
+
+The viewer reads the meshes in your checkout directly. The simulation launch later uses the installed `mrs_models` package. If you see a missing mesh error, compare the filename in the URDF with the file in your checkout.
 
 ## Measure before moving
 

@@ -2,11 +2,13 @@
 
 **Which file defines a joint?** Start from one joint name in the YAML. Find its parent and child in the URDF, then find the motor that drives it in the MuJoCo XML. The three files serve different purposes.
 
-| Robot | ROS frames and primitive shapes | Joint and actuator mapping | MuJoCo home pose |
+| Robot | ROS description and geometry | Joint and actuator mapping | MuJoCo home pose |
 |---|---|---|---|
 | Franka Research 3 | [fr3.urdf](fr3.urdf) | [fr3.yaml](fr3.yaml) | [View FR3](../../docs-assets/simulation/fr3.png) |
 | Universal Robots UR5e | [ur5e.urdf](ur5e.urdf) | [ur5e.yaml](ur5e.yaml) | [View UR5e](../../docs-assets/simulation/ur5e.png) |
 | Unitree Go1 | [go1.urdf](go1.urdf) | [go1.yaml](go1.yaml) | [View Go1](../../docs-assets/simulation/go1.png) |
+
+The URDFs use local [STL meshes](meshes/) derived from the same pinned scenes. The meshes ship with the Git checkout. You can [open the FR3 in RViz](../../modules/04-robotics/01-urdf-tf2-rviz.md) immediately. For the simulation launch, build and source the workspace as shown in [Lesson 4.2](../../modules/04-robotics/02-reference-simulation.md). Each `package://mrs_models/meshes/` URI then resolves inside the installed package.
 
 The [two-wheel car](diff_drive.xml) is built locally and needs no model download.
 
@@ -49,7 +51,7 @@ Go1's floating trunk contributes three translations, four quaternion components 
 
 ## Check a frame in RViz
 
-The URDFs preserve the joint axes, body transforms and named measurement sites. Their simple shapes make joint locations visible. MuJoCo uses the full scene for dynamics. With the corresponding ROS simulation and `robot_state_publisher` active, set the RViz fixed frame to the first frame below. Run one matching command in a sourced ROS terminal.
+The URDFs preserve the joint axes, body transforms and named measurement sites. Each robot description also supplies visual geometry, collision geometry and inertia. Inspect them link by link. MuJoCo uses the full scene for dynamics. With the corresponding ROS simulation and `robot_state_publisher` active, set the RViz fixed frame to the first frame below. Run one matching command in a sourced ROS terminal.
 
 For either arm, inspect the attachment point. This example shows the FR3 under gravity.
 
@@ -83,7 +85,7 @@ For Go1, `FR` is the front-right foot site. Its initial world height is about 0.
 
 ## Compare the two views
 
-These are actual RViz captures from ROS 2 Jazzy with the course launch file. In the right column the URDF supplies simple shapes. The robot state publisher positions them using the measured angles. In the left column MuJoCo renders the full physics scene. The viewpoints and sampling times differ. Compare joint locations and frames before comparing appearances.
+These are actual RViz captures from ROS 2 Jazzy with the course launch file. On the right RViz loads the meshes or car geometry from the URDF. The robot state publisher broadcasts the link transforms calculated from measured angles. In the left column MuJoCo renders the full physics scene. The viewpoints and sampling times differ. Compare joint locations and frames before comparing appearances.
 
 | MuJoCo | RViz |
 |---|---|

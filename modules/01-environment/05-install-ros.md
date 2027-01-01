@@ -1,6 +1,6 @@
 # 1.5 · Install ROS 2 Jazzy Desktop Full and the lab tools
 
-At the end of [Lesson 1.4](04-ros-package-source.md), Ubuntu could find ROS 2. Here you will install it, make it visible to a terminal and check the five packages you linked to your ROS workspace.
+At the end of [Lesson 1.4](04-ros-package-source.md), Ubuntu could find ROS 2. Here you will install it, make it available automatically in Ubuntu Bash and locate one of the programs you installed.
 
 Start a fresh Ubuntu Bash terminal. For Docker, use the course container. Keep the project virtual environment inactive. Run each command only after the previous step has succeeded.
 
@@ -138,14 +138,14 @@ jazzy
 
 Open a **new Ubuntu Bash terminal**. Make the following command your first input, from whatever folder Bash opened in.
 
+<!-- terminal-start: ~ -->
+
 ```console
 $ command -v ros2
 /opt/ros/jazzy/bin/ros2
 ```
 
 If you see that path, setup is automatic. You can start future lessons by opening a terminal and running the first command. If the reply is blank, check that this is Bash and that you saved the correct user's `.bashrc`.
-
-Your own packages will live in a separate workspace. In [Lesson 3.4](../03-ros2/04-build-and-debug.md) you will load those packages only in the terminals that run them. Keep the workspace setup out of `.bashrc` so a fresh terminal is ready to build.
 
 APT used a name with hyphens. Inside ROS the same package has a shorter name with underscores. Ask ROS for the folder where `robot_state_publisher` was installed.
 
@@ -154,9 +154,9 @@ $ ros2 pkg prefix --share robot_state_publisher
 /opt/ros/jazzy/share/robot_state_publisher
 ```
 
-## 5 · Check the workspace
+## 5 · Prepare the dependency checker
 
-A **dependency** is something a program needs in order to build or run. Each ROS package describes these requirements in `package.xml`. The `rosdep` tool reads those files and finds the corresponding Ubuntu packages.
+A **dependency** is something a program needs in order to build or run. For example, a camera program might need an image library. The `rosdep` tool looks up the Ubuntu package that supplies each dependency. Set up its list now so that you can use it for your own programs in Module 3.
 
 First check if this Ubuntu installation already has a rosdep configuration. A missing file is expected the first time.
 
@@ -181,51 +181,9 @@ $ rosdep update --rosdistro jazzy
 updated cache in /home/ada/.ros/rosdep/sources.cache
 ```
 
-Move to your ROS workspace. The links in its `src` folder point back to files in the Git clone.
+**Check your understanding.** Open a fresh terminal and locate `ros2` without changing folders. Explain which line in `.bashrc` makes this possible and which command you use to apply a change in an existing terminal. In [Lesson 1.6](06-check-the-environment.md) you will run two programs that Ubuntu installed for you.
 
-```console
-$ cd ~/ros_ws
-(no output)
-```
-
-Ask the build tool `colcon` to report which source packages it can see. It can read the files before anything has been compiled.
-
-```console
-$ colcon list --names-only
-mrs_control
-mrs_models
-mrs_reader
-mrs_sim
-mrs_source
-```
-
-**If any are missing**, check the links from the earlier workspace lesson. You can restore missing links from any folder with the following helper. It stops if an existing path points somewhere else. Diagnose that path before making changes.
-
-```console
-$ bash ~/git/robotics_tutorials/tools/git/link_workspace.sh
-…
-/home/ada/ros_ws/src/mrs_sim -> ../../git/robotics_tutorials/robots/mrs_sim
-…
-```
-
-Once all five names appear, let `rosdep` install any remaining dependencies. `--from-paths src` tells it where to read the package descriptions. `--ignore-src` skips dependencies that are already present as source in the workspace. If APT asks to install anything, review its proposal as before.
-
-```console
-$ rosdep install --from-paths src --ignore-src --rosdistro jazzy
-…
-#All required rosdeps installed successfully
-```
-
-The line starting with `#` is output from rosdep. Now check the result independently.
-
-```console
-$ rosdep check --from-paths src --ignore-src --rosdistro jazzy
-All system dependencies have been satisfied
-```
-
-**Check your understanding.** Point to one file in the Git checkout and its link under `~/ros_ws/src`. Explain how `colcon` found that package even though you have yet to build it. In [Lesson 1.6](06-check-the-environment.md) you will run two programs that Ubuntu installed for you.
-
-**References** · [Jazzy installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) · [Jazzy shell setup](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html) · [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) · [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html)
+**References** · [Jazzy installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) · [Jazzy shell setup](https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html) · [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html)
 
 ---
 

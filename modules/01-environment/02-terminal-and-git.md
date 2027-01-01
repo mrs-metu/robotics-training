@@ -37,7 +37,7 @@ Setting up git (1:2.43.0-…) ...
 
 ## Find your practice files
 
-We will record only the two files from Lesson 1.1c. Return to the folder that contains them.
+We will record only the two files from Lesson 1.1.3. Return to the folder that contains them.
 
 ```console
 $ cd ~/mrs-practice

@@ -66,12 +66,56 @@ $ python3 wheel.py
 
 If you see `can't open file`, compare the folder in the error message with the location of `wheel.py` in Explorer. Check the spelling and the `.py` ending. If you get no output at all, check that the file has been saved.
 
-## Change the direction
+## Run your Python file as a command
 
-Change only `1024` to `-1024` in the first line. Save again. Which part of the output should change?
+You just asked `python3` to open a file. Now make the file itself a command, as you did in [the executable files exercise](../01-environment/02c-executable-files.md). Two things have to be true. Linux needs to know which interpreter to start, and you need permission to run the file.
+
+In VS Code insert this **one line above** `ticks = 1024`. Keep the three original lines below it and save. The `#!` must be the very first two characters of the file.
+
+```python
+#!/usr/bin/env python3
+```
+
+This line is called a **shebang**. When you run the script directly, Linux starts `/usr/bin/env`, which looks up `python3` on your current search path. Check which interpreter it will find.
 
 ```console
-$ python3 wheel.py
+$ command -v python3
+/usr/bin/python3
+```
+
+A path ending in `.venv/bin/python3` means the course environment is active. Both interpreters can run this example.
+
+Give yourself execute permission. In `u+x`, `u` means the file's owner, `+` adds a permission and `x` stands for execute.
+
+```console
+$ chmod u+x wheel.py
+(no output)
+```
+
+Look for `rwx` in the owner's three positions. The remaining permissions and file details may differ.
+
+```console
+$ ls -l wheel.py
+-rwxr--r-- 1 ada ada … wheel.py
+```
+
+`./` tells Bash to look in the current folder. Predict whether the answer will change.
+
+```console
+$ ./wheel.py
+0.25 turns
+```
+
+The same script ran both times. `chmod` changed a permission. Your Python code is still the text in `wheel.py`. Keep the shebang and run the saved file directly after each edit. There is no compilation step for you to perform.
+
+If you see `Permission denied`, check the `x` and your current folder. If the error mentions `python3\r`, click **CRLF** in the VS Code status bar, select **LF** and save. Some shared Docker folders restrict file permissions. If direct execution is blocked there, try the same steps with a copy in your Ubuntu home folder.
+
+## Change the direction
+
+Change only `1024` to `-1024` on the `ticks` line. Save again. Which part of the output should change?
+
+```console
+$ ./wheel.py
 -0.25 turns
 ```
 
@@ -86,13 +130,13 @@ print(round(angle, 4), "rad")
 The asterisk multiplies. `round(angle, 4)` rounds the value for display to four decimal places. The variable `angle` still holds the original result.
 
 ```console
-$ python3 wheel.py
+$ ./wheel.py
 1.5708 rad
 ```
 
 **Try it without a hint.** Change the resolution to 2,048. Predict the answers for −512 ticks and 2,048 ticks. Run each case separately and record both predictions and observations. Why would changing the resolution matter if the wheel reported the same tick count? Restore the original values before moving on.
 
-**Checkpoint.** Close the terminal. Reopen it, find `wheel.py` and produce a different angle. Show which line changes the units.
+**Checkpoint.** Close the terminal. Reopen it, find `wheel.py` and run it both ways. Point to the line that selects Python and the line that changes the units. Explain why you only needed `chmod` once. Leave the file set to 1,024 ticks and 4,096 counts per turn.
 
 ---
 

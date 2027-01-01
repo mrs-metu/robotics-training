@@ -1,10 +1,10 @@
-# 1.2f · Update your projects and review your work
+# 1.2.5 · Update your projects and review your work
 
 You can come back to this page after your first programming exercise. The first two sections are useful when the lab updates the course. Publishing a branch and using Copilot are optional.
 
 ## Update the lab copy without losing your work
 
-Use a fresh Ubuntu Bash window. In [Lesson 1.2b](02b-github-and-copilot.md) you installed the lab's short commands. `gstat` works from anywhere. Some Git commands on this page need to run inside the project, so start there.
+Use a fresh Ubuntu Bash window. In [Lesson 1.2.2](02b-github-and-copilot.md) you installed the lab's short commands. `gstat` works from anywhere. Some Git commands on this page need to run inside the project, so start there.
 
 ```console
 $ cd ~/git/robotics_tutorials
@@ -89,7 +89,7 @@ $ git branch --show-current
 exercise/ada
 ```
 
-For a side-by-side review, a [worktree](https://git-scm.com/docs/git-worktree) gives another folder to the same Git repository. Start with an unused destination outside the ROS workspace. `--detach` opens the reference copy at a specific commit. Make your edits in your original exercise branch.
+For a side-by-side review, a [worktree](https://git-scm.com/docs/git-worktree) gives another folder to the same Git repository. Start with an unused destination outside the course folder. `--detach` opens the reference copy at a specific commit. Make your edits in your original exercise branch.
 
 ```console
 $ git worktree add --detach ~/training-reference origin/solution

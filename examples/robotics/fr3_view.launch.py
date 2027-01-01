@@ -11,7 +11,10 @@ from launch_ros.parameter_descriptions import ParameterValue
 def generate_launch_description():
     robots = Path(__file__).resolve().parents[2] / 'robots'
     models = robots / 'mrs_models'
-    description = (models / 'fr3.urdf').read_text()
+    # This first viewer runs directly from a checkout, before colcon installs mrs_models.
+    # The simulation launch uses the original package:// paths in the installed URDF.
+    description = (models / 'fr3.urdf').read_text().replace(
+        'package://mrs_models/', models.as_uri() + '/')
     settings = yaml.safe_load((models / 'fr3.yaml').read_text())
     home = dict(zip(settings['joints'], settings['home'], strict=True))
 

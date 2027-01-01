@@ -171,7 +171,7 @@ $ command -v python3
 
 Docker may show the mounted path under `/workspaces/`. Look for the `.venv/bin/` part. If you still see `/usr/bin/python3`, stop before installing packages.
 
-Open [requirements.txt](../../requirements.txt) in the editor. Lines starting with `#` are comments. `mujoco==3.3.7` requests exactly that release. The other entries include tools for building a Python package in Module 2.
+Open [requirements.txt](../../requirements.txt) in the editor. Lines starting with `#` are comments. `mujoco==3.3.7` requests exactly that release. The other entries include tools for installing a local Python library in Module 2.
 
 ```console
 $ python -m pip install -r requirements.txt

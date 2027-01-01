@@ -1,4 +1,4 @@
-# 1.1a · Open a terminal and read the prompt
+# 1.1.1 · Open a terminal and read the prompt
 
 By the end of this page you will be able to recognise when the computer is waiting for you, run a command and find out which folder you are in.
 
@@ -22,6 +22,8 @@ ada@laptop:~$
 This is the **prompt**. Here, `ada` is a username, `laptop` is the computer and `~` means the user's home folder. Your prompt can have different text, colours or a `%` in place of `$`. The terminal prints it for you.
 
 **How to read every example.** Read the command and expected result first. Type only the command after the prompt. Press Enter once. Wait for the next prompt and compare your result with the example. Never type the output. The symbol `…` means we have left out some lines. A result marked `(no output)` means the prompt returns without a message. A result marked `(running silently)` means the program is still using the terminal. When reading the Markdown on GitHub, the first `$` and space stand for the prompt.
+
+The terminal illustrations show a complete example, including the prompt. Compare the folder in the prompt before and after a command. When you see the cursor after a new prompt, the shell is ready again. Switch to **Text results** if you want to select the reply.
 
 On the training page, select the command and use your usual copy shortcut. On Ubuntu, **Ctrl+Shift+V** pastes into the terminal. Read the line before pressing Enter. For longer selections, **Plain text** at the top of the lesson preserves the line breaks in the explanations and results. Keep those out of the terminal.
 

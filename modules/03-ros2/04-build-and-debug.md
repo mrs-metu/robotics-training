@@ -2,7 +2,7 @@
 
 ## Build once
 
-Use the **build terminal** from [Lesson 3.1](01-workspace.md), with only the base ROS installation loaded. Move to the main workspace, where the five links live. Leave your separate practice files in their own folder.
+Use the **build terminal** from [Lesson 3.1.1](01a-workspace-links.md), with only the base ROS installation loaded. Move to the main workspace, where the five links live. Leave your separate practice files in their own folder.
 
 ```console
 $ cd ~/ros_ws
@@ -21,9 +21,9 @@ Finished <<< mrs_reader [1.32s]
 Summary: 2 packages finished [10.8s]
 ```
 
-If the build fails, start with the first error in the failing package. Check the names against the list in Lesson 3.1.
+If the build fails, start with the first error in the failing package. Check the names against the list in [Lesson 3.1.1](01a-workspace-links.md).
 
-The `ln -sr` links in `src/` tell colcon where the sources live. The `--symlink-install` option lets colcon link suitable files into the install tree. C++ changes still require compilation. Rebuild after adding a new resource or changing the package metadata.
+The `ln -srT` links in `src/` tell colcon where the sources live. The `--symlink-install` option lets colcon link suitable files into the install tree. Here `colcon` compiles the C++ publisher and installs the Python reader with the `reader` command defined in `setup.py`. C++ changes still require compilation. Rebuild after adding a new resource or changing the package metadata.
 
 ## Run in three terminals
 
@@ -36,7 +36,7 @@ $ source ~/ros_ws/install/local_setup.bash
 (no output)
 ```
 
-**B** — Check the reader's installation path. Compare this with `Package not found` in Lesson 3.1. A path outside `~/ros_ws/install` could mean this shell is running another copy.
+**B** — Check the reader's installation path. Compare this with `Package not found` in Lesson 3.1.1. A path outside `~/ros_ws/install` could mean this shell is running another copy.
 
 ```console
 $ ros2 pkg prefix mrs_reader
