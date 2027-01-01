@@ -1,0 +1,364 @@
+<?xml version="1.0"?>
+<robot name="go1">
+  <!-- Kinematic adaptation of MuJoCo Menagerie for RViz. Source and notices in MODEL_LICENSES.txt. -->
+  <!-- Primitive visuals only. The 0.30 rad/s reference limit is specific to this exercise. -->
+  <material name="joint">
+    <color rgba="0.08 0.41 0.47 1" />
+  </material>
+  <material name="beam">
+    <color rgba="0.74 0.80 0.87 1" />
+  </material>
+  <material name="marker">
+    <color rgba="0.93 0.47 0.12 1" />
+  </material>
+  <link name="trunk">
+    <visual>
+      <geometry>
+        <box size="0.46 0.12 0.105" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0.15 0 0" rpy="0 1.5707963267949 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.3" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <link name="FR_hip">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 -0.04 0" rpy="0 1.5707963267949 -1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.016" length="0.08" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="FR_hip_joint" type="revolute">
+    <parent link="trunk" />
+    <child link="FR_hip" />
+    <origin xyz="0.1881 -0.04675 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="FR_thigh">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="FR_thigh_joint" type="revolute">
+    <parent link="FR_hip" />
+    <child link="FR_thigh" />
+    <origin xyz="0 -0.08 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="FR_calf">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="FR_calf_joint" type="revolute">
+    <parent link="FR_thigh" />
+    <child link="FR_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+  </joint>
+  <link name="FL_hip">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0.04 0" rpy="0 1.5707963267949 1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.016" length="0.08" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <parent link="trunk" />
+    <child link="FL_hip" />
+    <origin xyz="0.1881 0.04675 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="FL_thigh">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="FL_thigh_joint" type="revolute">
+    <parent link="FL_hip" />
+    <child link="FL_thigh" />
+    <origin xyz="0 0.08 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="FL_calf">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="FL_calf_joint" type="revolute">
+    <parent link="FL_thigh" />
+    <child link="FL_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+  </joint>
+  <link name="RR_hip">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 -0.04 0" rpy="0 1.5707963267949 -1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.016" length="0.08" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="RR_hip_joint" type="revolute">
+    <parent link="trunk" />
+    <child link="RR_hip" />
+    <origin xyz="-0.1881 -0.04675 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="RR_thigh">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="RR_thigh_joint" type="revolute">
+    <parent link="RR_hip" />
+    <child link="RR_thigh" />
+    <origin xyz="0 -0.08 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="RR_calf">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="RR_calf_joint" type="revolute">
+    <parent link="RR_thigh" />
+    <child link="RR_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+  </joint>
+  <link name="RL_hip">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0.04 0" rpy="0 1.5707963267949 1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.016" length="0.08" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="RL_hip_joint" type="revolute">
+    <parent link="trunk" />
+    <child link="RL_hip" />
+    <origin xyz="-0.1881 0.04675 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="RL_thigh">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="RL_thigh_joint" type="revolute">
+    <parent link="RL_hip" />
+    <child link="RL_thigh" />
+    <origin xyz="0 0.08 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+  </joint>
+  <link name="RL_calf">
+    <visual>
+      <geometry>
+        <sphere radius="0.027" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.213" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="RL_calf_joint" type="revolute">
+    <parent link="RL_thigh" />
+    <child link="RL_calf" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+  </joint>
+  <link name="head">
+    <visual>
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+      <material name="marker" />
+    </visual>
+  </link>
+  <joint name="head_fixed" type="fixed">
+    <parent link="trunk" />
+    <child link="head" />
+    <origin xyz="0.3 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="imu" />
+  <joint name="imu_fixed" type="fixed">
+    <parent link="trunk" />
+    <child link="imu" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="FR">
+    <visual>
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+      <material name="marker" />
+    </visual>
+  </link>
+  <joint name="FR_fixed" type="fixed">
+    <parent link="FR_calf" />
+    <child link="FR" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+  <link name="FL">
+    <visual>
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+      <material name="marker" />
+    </visual>
+  </link>
+  <joint name="FL_fixed" type="fixed">
+    <parent link="FL_calf" />
+    <child link="FL" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+  <link name="RR">
+    <visual>
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+      <material name="marker" />
+    </visual>
+  </link>
+  <joint name="RR_fixed" type="fixed">
+    <parent link="RR_calf" />
+    <child link="RR" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+  <link name="RL">
+    <visual>
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+      <material name="marker" />
+    </visual>
+  </link>
+  <joint name="RL_fixed" type="fixed">
+    <parent link="RL_calf" />
+    <child link="RL" />
+    <origin xyz="0 0 -0.213" rpy="0 0 0" />
+  </joint>
+</robot>

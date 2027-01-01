@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<robot name="ur5e">
+  <!-- Kinematic adaptation of MuJoCo Menagerie for RViz. Source and notices in MODEL_LICENSES.txt. -->
+  <!-- Primitive visuals only. The 0.30 rad/s reference limit is specific to this exercise. -->
+  <material name="joint">
+    <color rgba="0.08 0.41 0.47 1" />
+  </material>
+  <material name="beam">
+    <color rgba="0.74 0.80 0.87 1" />
+  </material>
+  <material name="marker">
+    <color rgba="0.93 0.47 0.12 1" />
+  </material>
+  <link name="base_link" />
+  <link name="base">
+    <visual>
+      <origin xyz="0 0 0.03" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.09" length="0.06" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.0815" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.163" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="base_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="base" />
+    <origin xyz="0 0 0" rpy="0 0 -3.14159265358979" />
+  </joint>
+  <link name="shoulder_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0.069 0" rpy="0 1.5707963267949 1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.032" length="0.138" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base" />
+    <child link="shoulder_link" />
+    <origin xyz="0 0 0.163" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.2831" upper="6.2831" effort="150" velocity="0.30" />
+  </joint>
+  <link name="upper_arm_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 -0.0655 0.2125" rpy="0 0.298994881289276 -1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.032" length="0.444731379598966" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="shoulder_lift_joint" type="revolute">
+    <parent link="shoulder_link" />
+    <child link="upper_arm_link" />
+    <origin xyz="0 0.138 0" rpy="0 1.5707963267949 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-6.2831" upper="6.2831" effort="150" velocity="0.30" />
+  </joint>
+  <link name="forearm_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.196" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.392" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link" />
+    <child link="forearm_link" />
+    <origin xyz="0 -0.131 0.425" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.1415" upper="3.1415" effort="150" velocity="0.30" />
+  </joint>
+  <link name="wrist_1_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0.0635 0" rpy="0 1.5707963267949 1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.032" length="0.127" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="wrist_1_joint" type="revolute">
+    <parent link="forearm_link" />
+    <child link="wrist_1_link" />
+    <origin xyz="0 0 0.392" rpy="0 1.5707963267949 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-6.2831" upper="6.2831" effort="28" velocity="0.30" />
+  </joint>
+  <link name="wrist_2_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.032" length="0.1" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="wrist_2_joint" type="revolute">
+    <parent link="wrist_1_link" />
+    <child link="wrist_2_link" />
+    <origin xyz="0 0.127 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-6.2831" upper="6.2831" effort="28" velocity="0.30" />
+  </joint>
+  <link name="wrist_3_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.051" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+    <visual>
+      <origin xyz="0 0.05 0" rpy="0 1.5707963267949 1.5707963267949" />
+      <geometry>
+        <cylinder radius="0.032" length="0.1" />
+      </geometry>
+      <material name="beam" />
+    </visual>
+  </link>
+  <joint name="wrist_3_joint" type="revolute">
+    <parent link="wrist_2_link" />
+    <child link="wrist_3_link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-6.2831" upper="6.2831" effort="28" velocity="0.30" />
+  </joint>
+  <link name="attachment_site">
+    <visual>
+      <geometry>
+        <sphere radius="0.03" />
+      </geometry>
+      <material name="marker" />
+    </visual>
+  </link>
+  <joint name="attachment_site_fixed" type="fixed">
+    <parent link="wrist_3_link" />
+    <child link="attachment_site" />
+    <origin xyz="0 0.1 0" rpy="-1.5707963267949 0 0" />
+  </joint>
+</robot>

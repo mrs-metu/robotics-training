@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<robot name="diff_drive">
+  <material name="teal"><color rgba=".06 .63 .61 1"/></material>
+  <material name="rubber"><color rgba=".09 .12 .16 1"/></material>
+  <link name="base_link">
+    <visual><geometry><box size=".28 .18 .05"/></geometry><material name="teal"/></visual>
+    <visual><origin xyz=".11 0 .029"/><geometry><box size=".056 .168 .008"/></geometry>
+      <material name="front"><color rgba="1 .39 .09 1"/></material></visual>
+    <visual><origin xyz=".115 0 -.038"/><geometry><sphere radius=".012"/></geometry></visual>
+    <visual><origin xyz="-.115 0 -.038"/><geometry><sphere radius=".012"/></geometry></visual>
+  </link>
+  <link name="left_wheel">
+    <visual><origin rpy="1.570796 0 0"/><geometry><cylinder radius=".05" length=".03"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 .016 0"/><geometry><box size=".086 .002 .012"/></geometry></visual>
+  </link>
+  <link name="right_wheel">
+    <visual><origin rpy="1.570796 0 0"/><geometry><cylinder radius=".05" length=".03"/></geometry><material name="rubber"/></visual>
+    <visual><origin xyz="0 -.016 0"/><geometry><box size=".086 .002 .012"/></geometry></visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="left_wheel"/><origin xyz="0 .12 0"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="right_wheel"/><origin xyz="0 -.12 0"/><axis xyz="0 1 0"/>
+  </joint>
+</robot>

@@ -1,0 +1,10 @@
+# Position references in radians, in Menagerie actuator order.
+# speed is the reference slew rate for the lab exercise, in rad/s.
+mode: position
+keyframe: home
+joints: [FR_hip_joint, FR_thigh_joint, FR_calf_joint, FL_hip_joint, FL_thigh_joint, FL_calf_joint, RR_hip_joint, RR_thigh_joint, RR_calf_joint, RL_hip_joint, RL_thigh_joint, RL_calf_joint]
+actuator_names: [FR_hip, FR_thigh, FR_calf, FL_hip, FL_thigh, FL_calf, RR_hip, RR_thigh, RR_calf, RL_hip, RL_thigh, RL_calf]
+home: [0.0, 0.9, -1.8, 0.0, 0.9, -1.8, 0.0, 0.9, -1.8, 0.0, 0.9, -1.8]
+speed: 0.30
+lower: [-0.863, -0.686, -2.818, -0.863, -0.686, -2.818, -0.863, -0.686, -2.818, -0.863, -0.686, -2.818]
+upper: [0.863, 4.501, -0.888, 0.863, 4.501, -0.888, 0.863, 4.501, -0.888, 0.863, 4.501, -0.888]
