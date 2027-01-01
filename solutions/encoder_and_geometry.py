@@ -1,5 +1,10 @@
-"""Run with PYTHONPATH=examples/programming/py/src at the repository root."""
+"""Run the reference checks with the encoder from this checkout."""
 import math
+from pathlib import Path
+import sys
+
+source = Path(__file__).resolve().parents[1] / "examples" / "programming" / "py" / "src"
+sys.path.insert(0, str(source))
 from lab_encoder import Encoder
 
 encoder = Encoder()

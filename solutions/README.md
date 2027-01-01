@@ -5,7 +5,7 @@ Use these examples after you can reproduce the starting point and explain your o
 First check that you are in your course folder.
 
 ```console
-$ cd ~/git/robotics-training
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
@@ -19,7 +19,7 @@ $ git fetch origin
 Git can also print the names of branches it updated. Skip the next command if you have already created the reference folder in [Lesson 1.2f](../modules/01-environment/02f-review.md).
 
 ```console
-$ git worktree add --detach "$HOME/training-reference" origin/solution
+$ git worktree add --detach ~/training-reference origin/solution
 Preparing worktree (detached HEAD …)
 HEAD is now at …
 ```
@@ -27,14 +27,14 @@ HEAD is now at …
 Enter that separate folder.
 
 ```console
-$ cd "$HOME/training-reference"
+$ cd ~/training-reference
 (no output)
 ```
 
-This command tells Python to use the encoder in the reference folder for this run only.
+Run the checks. The script loads the encoder from this reference checkout.
 
 ```console
-$ PYTHONPATH=examples/programming/py/src python3 solutions/encoder_and_geometry.py
+$ python3 solutions/encoder_and_geometry.py
 PASS · two encoder resolutions and two arm configurations
 ```
 
@@ -57,6 +57,55 @@ Keep your ROS workspace links pointing to your own exercise checkout. The exampl
 ## 1.2d and 2.3 · Test the conversion
 
 At 4,096 counts per turn, 512 counts give 2π × 512 / 4096 = π/4 rad. In the existing `test_signed_angles` list add `(512, math.pi / 4)`. The method count stays at three. A signed test also checks the direction. For an encoder configured to 2,048 counts per turn, −512 gives −π/2 and 2,048 gives 2π. [Run the independent checks](encoder_and_geometry.py). To see why staging matters, compare `git diff` with `git diff --cached` immediately before committing.
+
+## 2.1b · A third encoder
+
+Inside the main block, add an independent encoder. One negative quarter turn gives −π/2 radians.
+
+```python
+third = Encoder(1024)
+print(round(third.radians(-256), 4))
+```
+
+```cpp
+Encoder third(1024);
+std::cout << third.radians(-256) << '\n';
+```
+
+With the original settings the first two angles stay at 3.1416 and 1.5708 rad. A change to either of them points to shared calibration or to using the wrong object.
+
+## 2.4 and 2.4a · A reference and an override
+
+Setting `local = item` in Python or using `Encoder& item` in C++ makes the first calibration act on the original. The first printed resolution changes from 4096 to 2048. The absent sensor case still returns before accessing the object.
+
+For the stopped sensor, put the new class beside `ReversedSensor`. Then pass an instance into the existing display function at the end of the main block.
+
+```python
+class StoppedSensor(Sensor):
+    def read(self):
+        return 0
+```
+
+```cpp
+class StoppedSensor : public Sensor {
+public:
+    int read() const override {
+        return 0;
+    }
+};
+```
+
+```python
+stopped = StoppedSensor()
+display(stopped)
+```
+
+```cpp
+StoppedSensor stopped;
+display(stopped);
+```
+
+A base reading of 512 now gives 512, −512 and 0 ticks. In C++ removing `const` would create a different signature. Marking the function `override` lets the compiler detect that mistake.
 
 ## 2.4b and 2.5 · Timing and ownership
 
@@ -87,7 +136,13 @@ Double value is: -0.125
 
 Zero ticks should now report −0.1250 rad. Restart the launch. The file restores +0.25 rad. A YAML key that does not match the node name leaves the declared default of 0.0 rad. Inspect the installed YAML with `ros2 pkg prefix --share mrs_reader` if the source and live behavior disagree.
 
-## 4.1 · Add a moving elbow
+## 4.1 · The FR3 tool path
+
+![Franka FR3 at the second slider position](../docs-assets/simulation/fr3-turn.png)
+
+Joint 1 rotates the tool about the base z-axis. At the home configuration the mounting point is about 0.5545 m from the axis and 0.6245 m above the base. At 45° the x and y coordinates are both 0.5545/√2 ≈ 0.3921 m. At 90° they are approximately 0 and 0.5545 m. The height stays constant. The positive local z direction of the flange faces down, so a 50 mm extension puts the tip about 0.5745 m above the base.
+
+### Additional geometry practice · Add a moving elbow
 
 [Two-link URDF](two_link.urdf) puts a 0.10 m forearm on the end of the 0.20 m first link. In a prepared ROS terminal run the following, then start tf2 in another.
 
@@ -132,10 +187,10 @@ $ ros2 launch mrs_sim robot.launch.py robot:=fr3 controller:=false
 [INFO] … process started …
 ```
 
-Leave it running. Compile the [independent reference controller](fr3_reference.cpp) with the [build file](CMakeLists.txt) from a second prepared shell. Both shells must use the same isolated simulation domain. Start from reset, with no hardware driver or other command publisher present.
+Leave it running. Compile the [independent reference controller](fr3_reference.cpp) with the [build file](CMakeLists.txt) from a second prepared shell. Use both shells on the same computer. Start from reset, with no hardware driver or other command publisher present.
 
 ```console
-$ cd "$HOME/training-reference"
+$ cd ~/training-reference
 (no output)
 ```
 
