@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(reference_controller)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+add_executable(fr3_reference fr3_reference.cpp)
+target_compile_features(fr3_reference PRIVATE cxx_std_17)
+ament_target_dependencies(fr3_reference rclcpp sensor_msgs)
