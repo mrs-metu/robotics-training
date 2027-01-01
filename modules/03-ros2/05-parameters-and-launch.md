@@ -13,7 +13,7 @@ Recreate the launch and YAML files in your scratch package. Add their installati
 
 ## Run the supplied example
 
-Stop any standalone source and reader. Repeat the full build in lesson 3.4. Prepare two fresh runtime terminals with both the base ROS environment and the workspace overlay.
+Stop any standalone source and reader. Repeat the two-package build from [Lesson 3.4](04-build-and-debug.md). Prepare two fresh runtime terminals with the base ROS environment and `source "$HOME/ros_ws/install/local_setup.bash"`.
 
 In A, start the system.
 

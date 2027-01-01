@@ -45,9 +45,9 @@ Stop turtlesim after the experiment. Compare the lifetime of a velocity command,
 
 ## Independent extension
 
-Add a sample counter to the Python reader and reset it through a `std_srvs/srv/Trigger` service. Declare `std_srvs` in the reader manifest. Show the count before and after the reset, and confirm that the angle stream continues.
+Add a sample counter to the Python reader and reset it through a `std_srvs/srv/Trigger` service. Declare `std_srvs` in the reader manifest. Rebuild the two packages and source the overlay as in [Lesson 3.4](04-build-and-debug.md). Show the count before and after the reset, and confirm that the angle stream continues.
 
-Then reverse the language roles. Write a Python source and a C++ reader that can each work with the corresponding original node. Test one publisher at a time.
+Then reverse the language roles. Write a Python source and a C++ reader that can each work with the corresponding original node. Test one publisher at a time. Use `git -C "$LAB" diff` to locate the exact files changed through the workspace links and commit the working extension on your exercise branch.
 
 ---
 
