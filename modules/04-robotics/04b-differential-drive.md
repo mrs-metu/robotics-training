@@ -10,17 +10,8 @@ The orange strip marks the front. Stand behind the car and look forward. The lef
 
 Work on your exercise branch. This car uses local files and needs no model download. Keep the supplied files open as references and build your own version in a new directory.
 
-Save the course path in `LAB`.
-
 ```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-Go there before asking Git which branch you are on.
-
-```console
-$ cd "$LAB"
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
@@ -29,37 +20,23 @@ $ git branch --show-current
 exercise/ada
 ```
 
-If you see `main`, switch to your exercise branch before continuing. Prepare a folder for experiments.
+If you see `main`, switch to your exercise branch before continuing. Activate the [Python environment](../01-environment/03-build-tools-and-python.md) for the offline model checks.
 
 ```console
-$ mkdir -p practice
+$ source .venv/bin/activate
 (no output)
 ```
 
-Choose a new name for this car. If you already have a `car` directory, use `car2` in the next command instead.
+Choose a fresh directory for your work. If you already have a `practice/car` folder, use a different name throughout this lesson.
 
 ```console
-$ CAR="$LAB/practice/car"
-(no output)
-```
-
-Create the directory. If Bash reports that it exists, choose a different name above.
-
-```console
-$ mkdir "$CAR"
+$ mkdir -p practice/car
 (no output)
 ```
 
 ```console
-$ cd "$CAR"
+$ cd practice/car
 (no output)
-```
-
-Check where the editor should save your work.
-
-```console
-$ pwd
-/home/ada/git/robotics-training/practice/car
 ```
 
 Create `diff_drive.xml` there. Start with this complete MuJoCo scene.
@@ -81,12 +58,12 @@ Create `diff_drive.xml` there. Start with this complete MuJoCo scene.
 
 A MuJoCo box uses **half lengths**. The chassis is 0.28 m long, 0.18 m wide and 0.05 m high. Its free joint lets it fall, roll and turn. Predict the height of its centre after it settles on the floor without wheels.
 
-Run this check from your new directory after each edit. It uses the virtual environment from [Lesson 1.3](../01-environment/03-build-tools-and-python.md) without activating it in the ROS shell.
+Run this check from your new directory after each edit. The path `../../tools` goes up two levels to the project root and then into `tools`.
 
 [car_trials.py](../../tools/car_trials.py) reads `diff_drive.xml` from your **current directory**. Its `dimensions` check lets the model settle, then counts the position coordinates (`q`), velocity coordinates (`v`) and motor inputs.
 
 ```console
-$ "$LAB/.venv/bin/python" "$LAB/tools/car_trials.py" dimensions
+$ python ../../tools/car_trials.py dimensions
 q, v, motors 7 6 0
 height in metres 0.0249
 ```
@@ -113,7 +90,7 @@ Add these elements **inside** `base_link`, after the chassis geometry.
 3. Run the check again. Each wheel joint adds one angle and one velocity.
 
 ```console
-$ "$LAB/.venv/bin/python" "$LAB/tools/car_trials.py" dimensions
+$ python ../../tools/car_trials.py dimensions
 q, v, motors 9 8 0
 height in metres 0.0499
 ```
@@ -134,10 +111,12 @@ Now add two velocity servos **after** `</worldbody>`, before `</mujoco>`.
 Check that MuJoCo found both actuators.
 
 ```console
-$ "$LAB/.venv/bin/python" "$LAB/tools/car_trials.py" dimensions
+$ python ../../tools/car_trials.py dimensions
 q, v, motors 9 8 2
 height in metres 0.0499
-``` The targets are wheel speeds in rad/s. Each servo can apply up to 1.2 N·m in either direction. A target and a measured speed can differ.
+```
+
+The targets are wheel speeds in rad/s. Each servo can apply up to 1.2 N·m in either direction. A target and a measured speed can differ.
 
 ## 3. Describe the same car for ROS
 
@@ -162,6 +141,10 @@ Create `diff_drive.urdf`. Start with this base and left wheel. Add a right link 
 ```
 
 URDF uses full lengths here. The simulator publishes the moving transform from `world` to `base_link`. The ROS robot state publisher combines the URDF with measured joint angles to locate each wheel.
+
+![The same two-wheel car in RViz. The world grid lets you estimate the chassis dimensions and wheel spacing.](../../docs-assets/simulation/rviz-diff_drive.png)
+
+*When you launch with `rviz:=true` in step 5, check the position of each wheel against the chassis.*
 
 Create `diff_drive.yaml`. Measure the distance **between the wheel centres** before filling in `track`. The chassis width would give the wrong turn rate.
 
@@ -191,7 +174,7 @@ For the opening request, the two ground speeds are 0.08 and 0.32 m/s. Divide eac
 Check the mechanics with four fixed inputs, each from a fresh reset. This bench test sets the two motor targets once. The live ROS exercise uses a separate controller process.
 
 ```console
-$ "$LAB/.venv/bin/python" "$LAB/tools/car_trials.py" trials
+$ python ../../tools/car_trials.py trials
 (0, 0) x=0.000 y=-0.000 yaw=0.000 wheels=(-0.000, -0.000)
 (4, 4) x=0.389 y=-0.000 yaw=-0.000 wheels=(3.944, 3.944)
 (-2.4, 2.4) x=0.000 y=0.000 yaw=1.818 wheels=(-2.281, 2.290)
@@ -213,17 +196,22 @@ In the straight trial, the measured final wheel speeds were about 3.944 rad/s. I
 
 ## 5. Launch your model with an external controller
 
-Compare the three files before installing your version. Run these commands from the same practice directory. A difference from `diff` is a prompt to review the change.
+Leave the virtual environment and return to the repository root to compare the three files.
 
 ```console
-$ MODEL_DIR="$LAB/robots/mrs_models"
+$ deactivate
+(no output)
+```
+
+```console
+$ cd ../..
 (no output)
 ```
 
 The following example keeps the student's title for the model. `<` marks the line from the supplied file, `>` the one from the student's file. You may have more differences. Identical files give no output.
 
 ```console
-$ diff "$MODEL_DIR/diff_drive.xml" diff_drive.xml
+$ diff robots/mrs_models/diff_drive.xml practice/car/diff_drive.xml
 1c1
 < <mujoco model="MRS differential drive">
 ---
@@ -233,21 +221,14 @@ $ diff "$MODEL_DIR/diff_drive.xml" diff_drive.xml
 Now compare the URDF geometry.
 
 ```console
-$ diff "$MODEL_DIR/diff_drive.urdf" diff_drive.urdf
+$ diff robots/mrs_models/diff_drive.urdf practice/car/diff_drive.urdf
 (no output)
 ```
 
 Check the YAML separately.
 
 ```console
-$ diff "$MODEL_DIR/diff_drive.yaml" diff_drive.yaml
-(no output)
-```
-
-Return to the repository root.
-
-```console
-$ cd "$LAB"
+$ diff robots/mrs_models/diff_drive.yaml practice/car/diff_drive.yaml
 (no output)
 ```
 
@@ -263,18 +244,18 @@ On your exercise branch, save any existing model edits in a commit first. To run
 The `-i` option asks before replacing each file. At each prompt, type `y` and press Enter only if you have reviewed that file. A reply of `n` keeps the existing copy.
 
 ```console
-$ cp -i "$CAR/diff_drive.xml" "$MODEL_DIR/"
-cp: overwrite '/home/ada/git/robotics-training/robots/mrs_models/diff_drive.xml'? y
+$ cp -i practice/car/diff_drive.xml robots/mrs_models/
+cp: overwrite 'robots/mrs_models/diff_drive.xml'? y
 ```
 
 ```console
-$ cp -i "$CAR/diff_drive.urdf" "$MODEL_DIR/"
-cp: overwrite '/home/ada/git/robotics-training/robots/mrs_models/diff_drive.urdf'? y
+$ cp -i practice/car/diff_drive.urdf robots/mrs_models/
+cp: overwrite 'robots/mrs_models/diff_drive.urdf'? y
 ```
 
 ```console
-$ cp -i "$CAR/diff_drive.yaml" "$MODEL_DIR/"
-cp: overwrite '/home/ada/git/robotics-training/robots/mrs_models/diff_drive.yaml'? y
+$ cp -i practice/car/diff_drive.yaml robots/mrs_models/
+cp: overwrite 'robots/mrs_models/diff_drive.yaml'? y
 ```
 
 Check the changes. Press `q` if Git opens a pager. If all three files matched, the command is silent.
@@ -287,66 +268,23 @@ $ git diff -- robots/mrs_models
 …
 ```
 
-Build in a fresh Bash terminal with the Python virtual environment deactivated.
-
-```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-Load Jazzy.
-
-```console
-$ source /opt/ros/jazzy/setup.bash
-(no output)
-```
+This terminal has Jazzy available and the Python virtual environment is now inactive. If you have previously loaded the local workspace in this shell, start a fresh one in the repository root before building.
 
 Link and build the five packages. The exact time depends on your computer.
 
 ```console
-$ bash "$LAB/tools/build_robots.sh"
+$ bash tools/build_robots.sh
 …
 Summary: 5 packages finished [8.2s]
 Source this in every ROS terminal after the Jazzy underlay: /home/ada/ros_ws/install/local_setup.bash
 ```
 
-Open three new terminals. Run the following setup in **each** of A, B and C. Keep hardware drivers disconnected and use the same simulation-only ROS domain in all terminals.
+Open three new terminals. Use the [run-terminal setup](02-reference-simulation.md#prepare-every-run-terminal) in **A**, **B** and **C**. Keep hardware drivers disconnected.
+
+**Terminal A** starts the system. The command below opens MuJoCo. Add `rviz:=true` for the URDF view or omit `viewer:=true` on a headless computer.
 
 ```console
-$ export LAB="$HOME/git/robotics-training"
-(no output)
-```
-
-```console
-$ source /opt/ros/jazzy/setup.bash
-(no output)
-```
-
-Load the packages you built.
-
-```console
-$ source ~/ros_ws/install/local_setup.bash
-(no output)
-```
-
-Use the same domain number in A, B and C.
-
-```console
-$ export ROS_DOMAIN_ID=46
-(no output)
-```
-
-Restrict discovery to this computer.
-
-```console
-$ export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-(no output)
-```
-
-**Terminal A** starts the system. Append `viewer:=true rviz:=true` for both windows on a graphical desktop.
-
-```console
-$ ros2 launch mrs_sim robot.launch.py robot:=diff_drive controller:=true
+$ ros2 launch mrs_sim robot.launch.py robot:=diff_drive controller:=true viewer:=true
 …
 [INFO] [simulator-1]: process started with pid [23]
 [INFO] [controller-2]: process started with pid [25]
@@ -357,7 +295,7 @@ $ ros2 launch mrs_sim robot.launch.py robot:=diff_drive controller:=true
 **Terminal B** runs a short [motion check](../../tools/check_robot.py). It requests 0.2 m/s, waits for two positive wheel commands and more than 3 cm of travel, then verifies zero wheel targets. Check that no other driver is publishing velocity requests.
 
 ```console
-$ python3 "$LAB/tools/check_robot.py" diff_drive
+$ python3 tools/check_robot.py diff_drive
 /diff_drive moved 0.0327 m
 PASS · wheel commands stopped
 ```
@@ -466,17 +404,24 @@ Repeat the command and pose checks in C.
 - With the old YAML, expect −2.4 and +2.4 rad/s. The ideal yaw rate with the wider track drops to 0.8 rad/s.
 - Update `track` in YAML to 0.30. Predict the new wheel commands, then check for −3.0 and +3.0 rad/s. Use the measured pose to assess the turn.
 
-Check the turn with the two-second bench test in the package model directory. The path matters because the wider model now lives in the package.
+Stop the launch. For the two-second bench test, open a **separate terminal** in `~/git/robotics_tutorials`. Activate the Python environment here. Keep the other terminals for ROS.
 
 ```console
-$ cd "$LAB/robots/mrs_models"
+$ source .venv/bin/activate
+(no output)
+```
+
+This time enter the package model directory. It contains your wider car.
+
+```console
+$ cd robots/mrs_models
 (no output)
 ```
 
 The `wide` check applies the old and new wheel targets to that same model.
 
 ```console
-$ "$LAB/.venv/bin/python" "$LAB/tools/car_trials.py" wide
+$ python ../../tools/car_trials.py wide
 (-2.4, 2.4) x=-0.000 y=-0.000 yaw=1.490 wheels=(-2.289, 2.290)
 (-3.0, 3.0) x=-0.000 y=-0.000 yaw=1.882 wheels=(-2.882, 2.866)
 ```
@@ -511,21 +456,14 @@ In the URDF, add the same frame inside `<robot>`.
 </joint>
 ```
 
-Check the initial reading before stepping physics.
+Use the `clearance` check in the same bench test terminal, still inside `robots/mrs_models`. This time the script calculates the sensor reading at reset, before the car settles.
 
 ```console
-$ cd "$LAB/robots/mrs_models"
-(no output)
-```
-
-Use the `clearance` check. This time the script calculates the sensor reading at reset, before the car settles.
-
-```console
-$ "$LAB/.venv/bin/python" "$LAB/tools/car_trials.py" clearance
+$ python ../../tools/car_trials.py clearance
 clearance in metres 0.0250
 ```
 
-Expect **0.025 m** from 0.051 − 0.026. Rebuild and relaunch. In a prepared ROS terminal, verify the mounting offset. Give the frames a moment to appear, then stop with Ctrl+C.
+Expect **0.025 m** from 0.051 − 0.026. Close the bench terminal. Rebuild and relaunch as in step 5. In a prepared ROS terminal, verify the mounting offset. Give the frames a moment to appear, then stop with Ctrl+C.
 
 ```console
 $ ros2 run tf2_ros tf2_echo base_link ground_probe
