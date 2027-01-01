@@ -4,21 +4,22 @@ Start a fresh Ubuntu Bash terminal at the course root. Keep `.venv` inactive. Co
 
 ## What you will install
 
-[Desktop Full](https://index.ros.org/p/desktop_full/#jazzy) includes Desktop, perception, simulation and Gazebo examples. Many optional ROS packages ship separately. The list below adds everything needed for these exercises, including the MuJoCo interface, camera driver and plugin development tools.
+[Desktop Full](https://index.ros.org/p/desktop_full/#jazzy) includes Desktop, perception, simulation and Gazebo examples. Many optional ROS packages ship separately. The list below adds the camera driver, plugin development tools and transform messages. The compiled MuJoCo interface comes from your `mrs_sim` checkout. You will build it in [Lesson 4.2](../04-robotics/02-reference-simulation.md).
 
 | Work | Official references |
 |---|---|
 | Build a workspace and resolve dependencies | [Jazzy installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html) · [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) · [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html) |
 | Inspect nodes and create a Python panel | [rqt Python plugins](https://index.ros.org/p/rqt_gui_py/#jazzy) · [Qt Designer tools](https://packages.ubuntu.com/noble/qttools5-dev-tools) |
 | Capture, transport and process images | [usb_cam](https://index.ros.org/p/usb_cam/#jazzy) · [image_transport](https://index.ros.org/p/image_transport/#jazzy) · [cv_bridge](https://index.ros.org/p/cv_bridge/#jazzy) · [Ubuntu OpenCV](https://packages.ubuntu.com/noble/python3-opencv) |
-| Display a robot and control simulated joints | [URDF tutorials](https://index.ros.org/p/urdf_tutorial/#jazzy) · [ros2_control](https://control.ros.org/jazzy/) · [MuJoCo demos](https://index.ros.org/p/mujoco_ros2_control_demos/#jazzy) |
+| Display a robot and publish transforms | [URDF tutorials](https://index.ros.org/p/urdf_tutorial/#jazzy) · [robot_state_publisher](https://index.ros.org/p/robot_state_publisher/#jazzy) · [tf2_msgs](https://index.ros.org/p/tf2_msgs/#jazzy) |
 
 ## Install the course packages
 
 Use the same Bash terminal for the next three blocks. Review the proposed updates and available disk space before confirming. The full installation includes large graphics and simulation libraries.
 
 ```bash
-export LAB="$PWD"
+export LAB="$HOME/git/robotics-training"
+cd "$LAB"
 sudo apt update
 sudo apt upgrade
 df -h /
@@ -46,9 +47,7 @@ course_packages=(
 
   ros-jazzy-rviz2 ros-jazzy-joint-state-publisher-gui ros-jazzy-robot-state-publisher
   ros-jazzy-urdf-tutorial ros-jazzy-xacro ros-jazzy-tf2-tools ros-jazzy-tf2-ros
-  ros-jazzy-ros2-control ros-jazzy-ros2-controllers ros-jazzy-ros2controlcli
-  ros-jazzy-mujoco-ros2-control ros-jazzy-mujoco-ros2-control-demos
-  ros-jazzy-mujoco-ros2-control-plugins ros-jazzy-mujoco-ros2-control-msgs
+  ros-jazzy-tf2-msgs libglfw3-dev python3-yaml
 )
 ```
 
@@ -59,7 +58,7 @@ apt-get --simulate install "${course_packages[@]}" &&
   sudo apt install "${course_packages[@]}"
 ```
 
-If APT reports a missing package, leave it in the list. For example, inspect `apt-cache policy ros-jazzy-mujoco-ros2-control-demos` and compare your architecture with the status pages in [Lesson 1.4](04-ros-package-source.md). Check for outdated package lists, disabled Ubuntu suites or an incorrect release. If the binary is genuinely unavailable, record the exact package, architecture and error for the lab. Keep the affected exercise pending. Avoid mixing ROS distributions or substituting a pip package for a missing ROS integration.
+If APT reports a missing package, leave it in the list. For example, inspect `apt-cache policy ros-jazzy-robot-state-publisher` and compare your architecture with the status pages in [Lesson 1.4](04-ros-package-source.md). Check for outdated package lists, disabled Ubuntu suites or an incorrect release. If the binary is genuinely unavailable, record the exact package, architecture and error for the lab. Keep the affected exercise pending. Avoid mixing ROS distributions or substituting a pip package for a missing ROS integration.
 
 ## Resolve the workspace dependencies
 
@@ -72,16 +71,17 @@ if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then
   sudo rosdep init
 fi
 rosdep update --rosdistro jazzy
-cd "$LAB/examples/ros2_ws"
+bash "$LAB/tools/git/link_workspace.sh"
+cd "$HOME/ros_ws"
 colcon list
 rosdep install --from-paths src --ignore-src --rosdistro jazzy
 rosdep check --from-paths src --ignore-src --rosdistro jazzy
 cd "$LAB"
 ```
 
-Expect the supplied packages in `colcon list` and a successful dependency check. `--ignore-src` tells rosdep that packages in this workspace will be built locally. Repeat the dependency check whenever you add a package. Standalone examples outside `src/` still need the system packages above.
+Expect `mrs_source`, `mrs_reader`, `mrs_models`, `mrs_sim` and `mrs_control` in `colcon list` and a successful dependency check. If the link script reports a conflict, inspect it before proceeding. `--ignore-src` tells rosdep that packages in this workspace will be built locally. Repeat the dependency check whenever you add a package. Standalone examples outside `src/` still need the system packages above.
 
-**Check yourself.** Find the ROS package corresponding to the APT name `ros-jazzy-mujoco-ros2-control-demos` with `ros2 pkg prefix --share mujoco_ros2_control_demos`. Inspect its `launch/` folder, then try the [fresh-terminal checks](06-check-the-environment.md).
+**Check yourself.** Find the ROS package corresponding to the APT name `ros-jazzy-robot-state-publisher` with `ros2 pkg prefix --share robot_state_publisher`. Inspect its `package.xml`, then try the [fresh-terminal checks](06-check-the-environment.md).
 
 ---
 

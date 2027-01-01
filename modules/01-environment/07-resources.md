@@ -25,13 +25,14 @@ Pick a question, find its answer in the linked manual, then verify it in a new s
 
 - [Ubuntu command line](https://ubuntu.com/tutorials/command-line-for-beginners) and [VS Code terminal basics](https://code.visualstudio.com/docs/terminal/basics) — Set different working directories in two split terminals.
 - [Pro Git, chapters 2 and 3](https://git-scm.com/book/en/v2) — Use a single file to demonstrate the difference between a working copy, the index and a commit.
+- [Git branch switching](https://git-scm.com/docs/git-switch), [worktrees](https://git-scm.com/docs/git-worktree) and [Copilot in VS Code](https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet) — Compare an exercise with a solution and explain how to review an agent's edits.
 - [VS Code for Linux](https://code.visualstudio.com/docs/setup/linux), [GCC debugging](https://code.visualstudio.com/docs/cpp/config-linux) and [Python environments](https://code.visualstudio.com/docs/python/environments) — Find the binary or interpreter that your debugger uses.
 - [Python 3.12 virtual environments](https://docs.python.org/3.12/library/venv.html) — Compare `PATH` before and after activation.
 
 ## Verify your ROS installation
 
 - [Jazzy installation with Ubuntu debs](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html), [official source text](https://raw.githubusercontent.com/ros2/ros2_documentation/jazzy/source/Installation/Ubuntu-Install-Debs.rst) and [ROS apt sources](https://github.com/ros-infrastructure/ros-apt-source/releases/latest) — Find the repository, desktop installation and development tools.
-- [MuJoCo integration with ROS 2 Control](https://control.ros.org/jazzy/doc/mujoco_ros2_control/doc/index.html) — Which package provides the simulator interface and which provides the demonstrations?
+- [Robot State Publisher](https://index.ros.org/p/robot_state_publisher/#jazzy) and [TF messages](https://index.ros.org/p/tf2_msgs/#jazzy) — What does a joint state describe? What does its corresponding transform describe?
 
 ---
 

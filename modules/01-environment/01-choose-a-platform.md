@@ -10,7 +10,7 @@ The course runs on **Ubuntu 24.04 LTS (Noble)**. Choose one route below and fini
 | Apple silicon Mac | D2 for Docker. Read C for native Linux limitations. | Local macOS folder |
 | Other supported Linux distribution | D3 for Docker | Linux home directory |
 
-Use **Download ZIP** on the course site or **Code → Download ZIP** on GitHub to get the **whole repository** for the exercises. If you have a ZIP, extract it first. The folder to open in VS Code contains `README.md`, `modules/`, `examples/` and the hidden `.devcontainer/` directory. The folder name may end in `-main`.
+Use a **Git clone** for the exercises. It includes the history and remote branches. A downloaded ZIP works for reading. Keep any edits in an extracted copy until you have transferred them to your personal branch in Lesson 1.2. Clone only once, on native Ubuntu or on your Docker host. Open the folder containing `README.md`, `modules/`, `examples/`, `robots/` and the hidden `.devcontainer/` directory.
 
 ## A · Keep Windows and install Ubuntu alongside it
 
@@ -41,10 +41,15 @@ df -h "$HOME"
 
 ### Open the course on native Ubuntu
 
-Install [VS Code for Linux](https://code.visualstudio.com/docs/setup/linux) using the Ubuntu package matching your architecture. Open the extracted repository with **File → Open Folder** or use the terminal. Adjust the folder name to match your copy.
+Install [VS Code for Linux](https://code.visualstudio.com/docs/setup/linux) using the Ubuntu package matching your architecture. Use the terminal to install Git, create your repository directory and clone the course. Skip the clone command if you already have this checkout. Open the clone using **File → Open Folder** or `code .`.
 
 ```bash
-cd ~/robotics-training
+sudo apt update
+sudo apt install git
+mkdir -p "$HOME/git"
+cd "$HOME/git"
+git clone https://github.com/mrs-metu/robotics-training.git
+cd "$HOME/git/robotics-training"
 code .
 ```
 
@@ -71,6 +76,26 @@ Use **D2** for this course. An Apple silicon Mac has a different boot process an
 
 Complete **one** host setup, then follow **Open the shared development container**. These initial commands run on your current operating system. Later course commands run inside Ubuntu.
 
+Install [Git for your host](https://git-scm.com/install/). Open PowerShell on Windows or a host terminal on macOS or Linux. Keep your repository under your home directory. For an existing checkout, skip the clone. The per-repository line-ending setting below keeps Ubuntu scripts in Linux format on Windows.
+
+**Windows PowerShell**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME/git"
+Set-Location "$HOME/git"
+git clone --config core.autocrlf=input https://github.com/mrs-metu/robotics-training.git
+```
+
+**macOS or Linux**
+
+```bash
+mkdir -p "$HOME/git"
+cd "$HOME/git"
+git clone https://github.com/mrs-metu/robotics-training.git
+```
+
+Open `git/robotics-training` under your home directory in VS Code after installing Docker. Keep the Git metadata in this mounted folder.
+
 ### D1 · Windows with WSL 2
 
 1. Check [Docker Desktop’s Windows requirements](https://docs.docker.com/desktop/setup/install/windows-install/), including hardware virtualization. In PowerShell, run `wsl --version` and `wsl --status`.
@@ -81,7 +106,7 @@ Complete **one** host setup, then follow **Open the shared development container
 
 1. Check the macOS version and chip in **About This Mac**. On the [Docker Desktop for Mac page](https://docs.docker.com/desktop/setup/install/mac-install/), select **Mac with Intel chip** for Intel or **Mac with Apple silicon** for an Apple chip.
 2. Open the downloaded disk image, move Docker to Applications and start it. Complete first-run setup and wait for the engine. Install [VS Code for macOS](https://code.visualstudio.com/download) and open the local course folder.
-3. Keep the default architecture selection. In the Ubuntu terminal, expect `amd64` on Intel and `arm64` on Apple silicon. ROS 2 Jazzy provides Noble packages for both. Verify the individual simulator packages in Lessons 1.4–1.6.
+3. Keep the default architecture selection. In the Ubuntu terminal, expect `amd64` on Intel and `arm64` on Apple silicon. ROS 2 Jazzy provides Noble packages for both. Check the package candidates in Lessons 1.4–1.5 and the MuJoCo installation in Lesson 1.6.
 
 ### D3 · Linux
 
@@ -100,10 +125,10 @@ docker run --rm mcr.microsoft.com/devcontainers/base:ubuntu-24.04 dpkg --print-a
 
 Look for a Docker client and server, a successful greeting and the expected architecture. If only the client responds, check that Docker is running and your account can reach it.
 
-1. Install Microsoft’s [Dev Containers extension](https://code.visualstudio.com/docs/devcontainers/containers) in VS Code. Review the supplied [development container configuration](../../.devcontainer/devcontainer.json). It requests Ubuntu 24.04, the `vscode` user, Desktop Lite, software rendering and the C++, CMake, Python and debugger extensions.
+1. Install Microsoft’s [Dev Containers extension](https://code.visualstudio.com/docs/devcontainers/containers) in VS Code. Review the supplied [development container configuration](../../.devcontainer/devcontainer.json). It requests Ubuntu 24.04, the `vscode` user, Desktop Lite, software rendering and the C++, CMake, Python and debugger extensions. Its setup command links the mounted checkout to `~/git/robotics-training` inside Ubuntu.
 2. With the repository root open, press **F1** and select **Dev Containers: Reopen in Container**. Wait for the build and open a new terminal. Keep all ROS terminals in this same container.
 3. In **Ports**, open the local address forwarded for container port **6080**. In [Desktop Lite](https://github.com/devcontainers/features/blob/main/src/desktop-lite/README.md), select **Connect** and enter the default password `vscode`. Keep this address private and local to your computer. Graphical Linux tools appear on this desktop.
-4. Check `whoami`, `echo "$DISPLAY"` and `echo "$LIBGL_ALWAYS_SOFTWARE"`. Expect `vscode`, a nonempty display and `1`. Software rendering can be slow. Lesson 1.6 includes a headless simulation check to separate graphics issues from simulation failures.
+4. Check `whoami`, `echo "$DISPLAY"` and `echo "$LIBGL_ALWAYS_SOFTWARE"`. Expect `vscode`, a nonempty display and `1`. Software rendering can be slow. Lesson 1.6 checks MuJoCo without opening a viewer.
 
 Keep source files and data in the [mounted project folder](https://docs.docker.com/engine/storage/bind-mounts/). Rebuilding the container can remove packages installed interactively. Repeat the package setup in Lessons 1.2–1.5 as needed and rerun Lesson 1.6.
 
@@ -120,7 +145,7 @@ dpkg --print-architecture
 test -f README.md && test -d modules && test -d examples && test -w . && echo "Course folder ready"
 ```
 
-Expect Ubuntu 24.04, `noble`, `amd64` or `arm64`, and `Course folder ready`. In Docker, edit a practice note in the mounted folder and confirm that the same note is visible on the host. Explain which files survive a restart and which packages might need reinstalling after a rebuild. Continue with [Lesson 1.2](02-terminal-and-git.md).
+Expect Ubuntu 24.04, `noble`, `amd64` or `arm64`, and `Course folder ready`. In Docker, create a note in the ignored `practice/` directory inside the mounted folder and confirm that the same note is visible on the host. Explain which files survive a restart and which packages might need reinstalling after a rebuild. Continue with [Lesson 1.2](02-terminal-and-git.md).
 
 ---
 

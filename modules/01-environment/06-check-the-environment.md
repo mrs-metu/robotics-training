@@ -5,7 +5,8 @@ Use this page whenever a lesson asks for a **prepared ROS terminal**. Open three
 ## Prepare each terminal
 
 ```bash
-export LAB="$PWD"
+export LAB="$HOME/git/robotics-training"
+cd "$LAB"
 source /opt/ros/jazzy/setup.bash
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 export ROS_DOMAIN_ID=46
@@ -57,24 +58,35 @@ ros2 run image_transport list_transports
 
 Look for `3 2 bgr8`, `usb_cam_node_exe` and raw and compressed image transports. This verifies software availability. For a physical [USB camera](https://index.ros.org/p/usb_cam/#jazzy), `v4l2-ctl --list-devices` must also show a capture device inside your Ubuntu environment. A host webcam may need separate [Docker device access](https://docs.docker.com/reference/cli/docker/container/run/#device). You can complete the checks on this page without a webcam.
 
-## Check the reference simulator
+## Check the linked packages and MuJoCo
 
-In A, verify that the [MuJoCo demo](https://index.ros.org/p/mujoco_ros2_control_demos/#jazzy) offers a `headless` argument, then start it without its viewer.
-
-```bash
-ros2 launch mujoco_ros2_control_demos 01_basic_robot.launch.py --show-args
-ros2 launch mujoco_ros2_control_demos 01_basic_robot.launch.py headless:=true
-```
-
-In B, wait for startup to finish and inspect the simulated robot.
+Check the two teaching nodes and three robotics packages in the workspace. Locate the transform message and the installed state publisher. These commands work before you compile any lab packages.
 
 ```bash
-ros2 control list_controllers
-ros2 control list_hardware_interfaces
-ros2 topic echo /joint_states --once
+cd "$HOME/ros_ws"
+colcon list --names-only
+readlink -f src/mrs_sim
+ros2 interface show tf2_msgs/msg/TFMessage
+ros2 pkg executables robot_state_publisher
 ```
 
-Look for an active `position_controller` and `joint_state_broadcaster`. Match the names `joint1` and `joint2` to their measured positions. Stop the simulator with Ctrl+C in A.
+Use the virtual environment's interpreter for one **headless model check**. This loads the bundled differential-drive car, takes one physics step and exits. No viewer, ROS node, controller or model download is needed.
+
+```bash
+"$LAB/.venv/bin/python" - "$LAB/robots/mrs_models/diff_drive.xml" <<'PY'
+import sys
+import mujoco
+
+model = mujoco.MjModel.from_xml_path(sys.argv[1])
+state = mujoco.MjData(model)
+mujoco.mj_step(model, state)
+assert model.nu == 2 and state.time > 0
+print(mujoco.__version__, model.nu, state.time)
+PY
+cd "$LAB"
+```
+
+Expect two actuators and a positive elapsed time in seconds. Locate the timestep in [diff_drive.xml](../../robots/mrs_models/diff_drive.xml). In [Lesson 4.2](../04-robotics/02-reference-simulation.md), you will build the C++ simulator and inspect its ROS interface. The controller runs in a separate process.
 
 ## Diagnose one failure
 
@@ -84,8 +96,8 @@ Look for an active `position_controller` and `joint_state_broadcaster`. Match th
 | The listener is silent | Compare both domain IDs, discovery settings and container identities. Check `ros2 node list` after a few seconds. |
 | The Python imports fail | Check `command -v python3`. Open a fresh terminal, deactivate the virtual environment and source Jazzy again. |
 | Windows fail to appear | Inspect `echo "$DISPLAY"` and `glxinfo -B`. Check the container desktop if applicable. |
-| The demo launch file is missing | Run `ls "$(ros2 pkg prefix --share mujoco_ros2_control_demos)/launch"` and inspect the version with `apt-cache policy ros-jazzy-mujoco-ros2-control-demos`. |
-| No controllers appear | Check the first error in A. Verify the demo, plugins, controllers and control CLI are installed, then repeat the test in B. |
+| A linked package is missing | Inspect `ls -l ~/ros_ws/src` and rerun `bash "$LAB/tools/git/link_workspace.sh"`. Check the active Git branch. |
+| MuJoCo fails before stepping | Check `"$LAB/.venv/bin/python" -m pip show mujoco`, the model path and the first error. Revisit [Lesson 1.3](03-build-tools-and-python.md). |
 
 **Independent check.** Restart the computer or container. Find the repository and Git history, reproduce communication from two fresh terminals and explain why a third shell might fail to find the same executable.
 
