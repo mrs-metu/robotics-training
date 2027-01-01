@@ -133,7 +133,10 @@ def landing():
         <h3>{title}</h3><p>{summary}</p><span class="go">{len(lessons)} lessons →</span></a>''')
     previews = [
         ("ros2/connected-reader.png", "3.4", "Trace a ROS 2 message"),
-        ("simulation/two-joint.png", "4.2", "Command the two-joint arm"),
+        ("simulation/fr3.png", "4.2", "Inspect a Franka FR3"),
+        ("simulation/ur5e.png", "4.3", "Move the UR5e shoulder"),
+        ("simulation/go1.png", "4.4", "Trace a Go1 leg joint"),
+        ("simulation/diff_drive.png", "4.4b", "Build a two-wheel robot"),
         ("simulation/rotor-response.png", "4.6", "Compare rotor damping")]
     gallery = []
     for image, number, caption in previews:
@@ -173,10 +176,10 @@ def generate():
             shutil.copyfile(ROOT / src, build / src)
         if src in titles:
             document(src, markdown(src))
-        elif src.parts[0] in ("examples", ".devcontainer", "site", ".github") or src.name in (".gitignore", "requirements.txt"):
+        elif src.parts[0] in ("examples", "robots", "tools", "solutions", ".devcontainer", "site", ".github") or src.name in (".gitignore", "requirements.txt"):
             content = escape(read(src))
             document(src, f"<h1>{escape(src.name)}</h1><p>{escape(src.as_posix())}</p><pre><code>{content}</code></pre>")
-    for directory in {d for p in files if p.parts[0] == "examples" for d in p.parents if d.parts}:
+    for directory in {d for p in files if p.parts[0] in ("examples", "robots", "tools", "solutions") for d in p.parents if d.parts}:
         if (directory / "README.md") in files:
             continue
         children = sorted({directory / p.parts[len(directory.parts)] for p in files if directory in p.parents})
