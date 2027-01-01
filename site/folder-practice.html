@@ -1,0 +1,17 @@
+<section class="path-lab" aria-labelledby="lab-title" hidden>
+  <h3 id="lab-title">Practise moving between folders</h3>
+  <p>Start in <code>readings</code>. Pick a command and watch the current folder change. Can you reach <code>plots</code> in one move? This example runs entirely on the page.</p>
+  <div class="folder-map">
+    <div><span>Home</span><code>/home/ada</code></div>
+    <div data-dir="mrs-practice"><span>Parent</span><code>mrs-practice</code></div>
+    <div data-dir="readings"><span>Folder</span><code>readings</code></div>
+    <div data-dir="plots"><span>Folder</span><code>plots</code></div>
+  </div>
+  <div class="path-actions" aria-label="Try a command">
+    <button type="button">pwd</button><button type="button">ls</button>
+    <button type="button">cd ..</button><button type="button">cd mrs-practice</button><button type="button">cd readings</button>
+    <button type="button">cd plots</button><button type="button">cd ../plots</button>
+    <button type="button">Reset</button>
+  </div>
+  <output aria-live="polite"></output>
+</section>
