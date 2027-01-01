@@ -1,14 +1,14 @@
-"""Run offline with Python 3 and Git. All writes are inside a temporary folder."""
+"""Offline tests for the Bash helpers. Only this test harness needs Python."""
 import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 
 
 TOOLS = Path(__file__).resolve().parent
+HELPERS = TOOLS / "git_directory_tools.bash"
 
 
 class Tools(unittest.TestCase):
@@ -28,11 +28,68 @@ class Tools(unittest.TestCase):
         self.assertEqual(result.returncode != 0, fails, result.stdout + result.stderr)
         return result.stdout + result.stderr
 
-    def repos(self, *args, **kwargs):
-        return self.run_cmd(sys.executable, TOOLS / "repos.py", *args, **kwargs)
+    def bash(self, script, *args, **kwargs):
+        return self.run_cmd("bash", "--noprofile", "--norc", "-eu", "-c", script,
+                            "test-shell", HELPERS, *args, **kwargs)
+
+    def repos(self, action, *args, **kwargs):
+        command = {"status": "gstat", "fetch": "gfetch", "pull": "gpull"}[action]
+        return self.bash('source "$1"; shift; "$@"', command, *args, **kwargs)
 
     def git(self, repo, *args):
         return self.run_cmd("git", "-C", repo, *args)
+
+    def test_completion_and_environment(self):
+        self.run_cmd("git", "init", "-q", "-b", "main", self.root / "robotics-training")
+        self.run_cmd("git", "init", "-q", "-b", "main", self.root / "lab demo")
+        (self.root / "robotics-notes").mkdir()
+        (self.root / "mounted").symlink_to(self.root / "lab demo", target_is_directory=True)
+        result = self.bash(r'''
+            before=$PWD
+            export GIT_DIR=/nonexistent GIT_WORK_TREE=/nonexistent
+            export GIT_TERMINAL_PROMPT=1
+            branch=original
+            source "$1"
+            source "$1"
+            gstat
+            [[ "$PWD" == "$before" && "$branch" == original ]]
+            [[ "$GIT_DIR" == /nonexistent && "$GIT_WORK_TREE" == /nonexistent ]]
+            [[ "$GIT_TERMINAL_PROMPT" == 1 ]]
+            for cmd in gstat gfetch gpull; do
+                [[ $(type -t "$cmd") == function ]]
+                [[ $(complete -p "$cmd") == "complete -F _mrs_git_complete $cmd" ]]
+                COMP_CWORD=1
+                COMP_WORDS=("$cmd" rob)
+                _mrs_git_complete
+                [[ ${#COMPREPLY[@]} == 1 && ${COMPREPLY[0]} == robotics-training ]]
+                COMP_WORDS=("$cmd" lab)
+                _mrs_git_complete
+                [[ ${COMPREPLY[0]} == 'lab\ demo' ]]
+                COMP_WORDS=("$cmd" mou)
+                _mrs_git_complete
+                [[ ${COMPREPLY[0]} == mounted ]]
+            done
+        ''')
+        self.assertIn("robotics-training: main  clean  no upstream", result)
+        self.assertNotIn("robotics-notes", result)
+
+    def test_conflicts_and_arguments(self):
+        self.bash(r'''
+            shopt -s expand_aliases
+            alias gstat='git status'
+            function gpull { echo "existing"; }
+            complete -W "mine" gfetch
+            source "$1"
+            [[ $(type -t gstat) == alias ]]
+            [[ $(gpull) == existing ]]
+            [[ $(complete -p gfetch) == *mine* ]]
+        ''')
+        self.repos("fetch", fails=True)
+        self.repos("pull", "--all", "sample", fails=True)
+        self.repos("pull", ".", fails=True)
+        self.repos("pull", "..", fails=True)
+        self.repos("pull", "", fails=True)
+        self.repos("fetch", "sample/folder", fails=True)
 
     def test_updates(self):
         origin = self.home / "source"
@@ -51,6 +108,9 @@ class Tools(unittest.TestCase):
         self.repos("pull", fails=True)
         self.assertIn("advanced 1", self.repos("pull", "--all"))
         self.assertEqual((local / "file").read_text(), "two")
+        self.git(local, "switch", "-c", "Main", "--track", "origin/main")
+        result = self.bash('source "$1"; shopt -s nocasematch; gpull "$2"; shopt -q nocasematch', name)
+        self.assertIn("skip: on Main, expected main", result)
         self.git(local, "switch", "-c", "exercise/student")
         self.assertIn("skip: on exercise/student", self.repos("pull", name))
         self.git(local, "switch", "--detach")

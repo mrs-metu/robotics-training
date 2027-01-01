@@ -1,134 +1,196 @@
-# 1.2 · Clone the course, branch and link ROS packages
+# 1.2 · Save your first version with Git
 
-Your first change will be a test for a wheel encoder. Keep it in a personal branch. The same checkout will later supply both your ROS nodes and the simulator.
+If you changed the heading in `report.sh` yesterday, how could you see exactly what changed today? You could keep a folder of copies called `report-final.sh` and `report-final-2.sh`. **Git** lets you record a sequence of snapshots of the same files and attach a short explanation to each one.
 
-## 1. Start in Ubuntu
+This lesson runs entirely on your computer. **GitHub** is a website where people can share a Git project. We will use it in [the next lesson](02a-clone-the-course.md). Finish [the file exercise](01c-files-and-scripts.md) first.
 
-Use Bash in Ubuntu or the running course container. Open a terminal with **Ctrl+Alt+T** on Ubuntu or **Terminal → New Terminal** in VS Code.
+## Check whether Git is available
 
-```bash
-. /etc/os-release
-echo "$PRETTY_NAME"
-pwd
-ls -la
-sudo apt update
-sudo apt install git python3 curl locales software-properties-common
-mkdir -p "$HOME/git"
+In your usual Bash terminal, ask for the installed version.
+
+```console
+$ git --version
+git version 2.43.0
 ```
 
-| Try this | What you should find |
-|---|---|
-| `cd ~`, then `pwd` | Your home directory, also named by `$HOME`. |
-| `cd ~/git`, then `ls -a` | Your repository folders, including hidden entries. |
-| `command -v git` | An executable, generally under `/usr/bin`. |
-| `ls /usr/lib`, `ls /usr/include` | Libraries and C/C++ headers respectively. |
-| `ls /opt/ros/jazzy` | ROS 2 files after Lesson 1.5. |
+Any recent version from 2.28 onward supports the commands below. If you see a version, continue at **Find your practice files**.
 
-Use Tab to complete names, Ctrl+R to search command history, Ctrl+C to interrupt a process and `cd -` to return to the previous directory. Split the terminal into three views for **Simulation**, **Control** and **Measurement**. Change directories in one view. Check `pwd` in the other two.
+**If Git is missing on Ubuntu**, use Ubuntu's package manager, APT, to install it. `sudo` asks to run one command with administrator privileges. If it asks for your Ubuntu password, the screen stays blank as you type. Press Enter when finished. The symbol `…` in an example means some lines have been omitted.
 
-## 2. Keep one checkout
-
-**Native Ubuntu.** If you cloned the course in Lesson 1.1, skip this block. Otherwise, clone once into an unused directory.
-
-```bash
-cd ~/git
-git clone https://github.com/mrs-metu/robotics-training.git
+```console
+$ sudo apt update
+…
+Reading package lists... Done
+…
 ```
 
-**Dev Container.** Clone the project on the host before reopening it in the container. The container mounts the checkout and links it to your Ubuntu home directory automatically. Check with `ls -ld ~/git/robotics-training`. In **a new container terminal at the mounted course root**, run this once if `~/git/robotics-training` is missing. Verify that the printed remote belongs to the course before creating the link.
+This refreshed Ubuntu's list of available software. Now install Git. Read the proposed changes. If asked to continue, type `y` and press Enter.
 
-```bash
-pwd
-git remote -v
-test -d .git && test -d modules && ln -srT -- "$PWD" "$HOME/git/robotics-training"
+```console
+$ sudo apt install git
+…
+Setting up git (1:2.43.0-…) ...
+…
 ```
 
-After rebuilding a container, repeat the workspace linking step below if needed. Keep your commits in the mounted clone. A ZIP download lacks Git history and remote branches.
+**Other hosts.** Windows users can open Git Bash from [Git for Windows](https://gitforwindows.org/). A Mac may prompt you to install the command line developer tools. Follow the [Git installation guide](https://git-scm.com/install/) for your system, reopen the terminal and repeat the version check.
 
-**Both paths.** Set `LAB` in each new terminal. An exported variable belongs to that shell and its children. Later, `source /opt/ros/jazzy/setup.bash` will run a script in the current shell to set ROS variables.
+## Find your practice files
 
-```bash
-export LAB="$HOME/git/robotics-training"
-cd "$LAB"
-git rev-parse --show-toplevel
-git remote -v
-git branch -a
-git status -sb
+We will record only the two files from Lesson 1.1c. Return to the folder that contains them.
+
+```console
+$ cd ~/mrs-practice
+(no output)
 ```
 
-Expect the course root, `origin` pointing to `mrs-metu/robotics-training`, and a clean `main` branch tracking `origin/main`. The root can resolve to the mounted path in Docker. Stop if you see unrelated work or another repository.
-
-## 3. Create your own branch from main
-
-Replace `ada` with a short ID throughout both lessons. Run the next block once from a clean checkout. A fast-forward moves the branch to a later commit in the same history. If Git refuses, inspect `git log --graph --oneline --all -12` before continuing.
-
-```bash
-cd "$LAB"
-git switch main
-git pull --ff-only origin main
-git switch --no-track -c exercise/ada main
-git branch --show-current
-git config user.name
-git config user.email
+```console
+$ pwd
+/home/ada/mrs-practice
 ```
 
-Check for `exercise/ada` before editing. If a name or email is missing, set it in this repository with `git config user.name "Your Name"` and `git config user.email "you@example.org"`. Use your own details. Commit identities become visible when you publish. On future visits use `git switch exercise/ada` to resume the existing branch.
+Check the **last folder name**. Stop here if you are in your home folder or in the course repository.
 
-## 4. Commit an encoder test
-
-Find the conversion and read the [current tests](../../examples/programming/check_encoder.py). A full revolution is 4,096 counts. What angle should 512 counts produce? Write your prediction in radians before running anything.
-
-```bash
-cd "$LAB"
-git grep -n 'def radians' -- examples/programming/py/src
-cat examples/programming/check_encoder.py
-PYTHONPATH="$LAB/examples/programming/py/src" /usr/bin/python3 examples/programming/check_encoder.py
+```console
+$ ls -1
+plots
+readings
+report.sh
 ```
 
-This one command uses the local library source. Module 2 will teach how to install the package. Open `examples/programming/check_encoder.py`. In `test_signed_angles`, add a tuple for 512 counts alongside the existing cases. Deliberately try a wrong prediction first. Rerun the last command and locate the failing subtest. Correct the expected angle and run it again. Expect **3 tests, OK**. The new tuple adds a subtest to an existing method.
+A **repository** is a project whose history Git manages. Ask Git to create one here. `init` means initialise, and `-b main` gives the first line of work the name `main`. Run this once in the new practice folder.
 
-```bash
-git diff -- examples/programming/check_encoder.py
-git add -- examples/programming/check_encoder.py
-git diff --cached
-git status -sb
-git commit -m "Check the encoder angle at one eighth of a turn"
-git show --stat HEAD
-git show HEAD~1:examples/programming/check_encoder.py
+```console
+$ git init -b main
+Initialized empty Git repository in /home/ada/mrs-practice/.git/
 ```
 
-Explain why `git diff` can be empty while `git diff --cached` still shows your edit. To unstage the file while keeping your edits **before** committing, use `git restore --staged -- examples/programming/check_encoder.py`. A local commit needs no GitHub account or push.
+`ls -a` includes normally hidden names beginning with a dot. Find `.git`. Git stores the project's records there. Leave the contents alone.
 
-## 5. Link packages into a separate ROS workspace
-
-Keep the repository in `~/git` and the build products in `~/ros_ws`. Try one link by hand if the destination is unused.
-
-```bash
-mkdir -p "$HOME/ros_ws/src"
-ln -srT -- "$LAB/examples/ros2_ws/src/mrs_source" "$HOME/ros_ws/src/mrs_source"
-readlink "$HOME/ros_ws/src/mrs_source"
-readlink -f "$HOME/ros_ws/src/mrs_source"
+```console
+$ ls -a
+.  ..  .git  plots  readings  report.sh
 ```
 
-GNU `ln -sr` creates a symbolic link with a relative target. Adding `-T` treats the final argument as the exact link name, protecting against accidentally creating a nested link inside an existing directory. If a path already exists, inspect it with `ls -ld` and `readlink -f`.
+## Choose which files to record
 
-Use the [workspace helper](../../tools/git/link_workspace.sh) to check all five paths and create missing links. Run it twice to confirm the result stays the same.
+`status` describes work Git sees. `--short` prints one line per change. The two question marks mean **untracked**. Git sees a file but has never saved a version of it.
 
-```bash
-bash "$LAB/tools/git/link_workspace.sh"
-bash "$LAB/tools/git/link_workspace.sh"
-ls -l ~/ros_ws/src
+```console
+$ git status --short
+?? readings/
+?? report.sh
 ```
 
-| Source inside the clone | Package names under `~/ros_ws/src` |
-|---|---|
-| `examples/ros2_ws/src` | `mrs_source`, `mrs_reader` |
-| `robots` | `mrs_models`, `mrs_sim`, `mrs_control` |
+The empty `plots` folder is missing from this list because Git records files. Use `add` to select the first file for your next snapshot. This selection is called the **staging area**.
 
-The script stops on a conflicting path. To keep an existing workspace intact, pass a separate path such as `bash "$LAB/tools/git/link_workspace.sh" "$HOME/training_ws"` and use that workspace in later commands. Build after installing the dependencies. Stop running nodes before changing branches. The links follow the active checkout, so rebuild affected packages and source the new workspace in fresh terminals after a change.
+```console
+$ git add report.sh
+(no output)
+```
 
-**Independent check.** Show which commit contains your test, identify the line that converts ticks to radians and prove that `~/ros_ws/src/mrs_source/package.xml` and its counterpart in the checkout are the same file using `test FILE1 -ef FILE2 && echo same`.
+```console
+$ git status --short
+A  report.sh
+?? readings/
+```
+
+`A` in the first column means “added to the next snapshot”. Select the reading too.
+
+```console
+$ git add readings/wheel.txt
+(no output)
+```
+
+```console
+$ git status --short
+A  readings/wheel.txt
+A  report.sh
+```
+
+## Save a snapshot
+
+A saved snapshot is a **commit**. Git records an author name and email with it. Use your own details in place of the examples. These settings apply only to this practice repository. Choose an email you are comfortable sharing if you later publish any project.
+
+```console
+$ git config user.name "Ada Student"
+(no output)
+```
+
+```console
+$ git config user.email "ada@example.org"
+(no output)
+```
+
+Write a message describing what this version does. The option `-m` introduces the message. The short identifier on your computer will differ.
+
+```console
+$ git commit -m "Report the left wheel reading"
+[main (root-commit) 6cb419a] Report the left wheel reading
+ 2 files changed, 4 insertions(+)
+ create mode 100644 readings/wheel.txt
+ create mode 100644 report.sh
+```
+
+Ask what remains to be saved.
+
+```console
+$ git status --short
+(no output)
+```
+
+## Look at a change before saving it
+
+In VS Code change `readings/wheel.txt` from `1024` to `2048`. Save the file. `diff` compares your working file to the staged version. `--no-pager` keeps this small result in the same window. The lines starting with a minus and a plus show the old and new values.
+
+```console
+$ git --no-pager diff
+…
+-1024
++2048
+```
+
+Select the new version.
+
+```console
+$ git add readings/wheel.txt
+(no output)
+```
+
+Try the comparison again. Why is it quiet now?
+
+```console
+$ git --no-pager diff
+(no output)
+```
+
+The working file matches the staged copy. To compare the staged copy with the last **commit**, add `--cached`.
+
+```console
+$ git --no-pager diff --cached
+…
+-1024
++2048
+```
+
+```console
+$ git commit -m "Record half a wheel turn"
+[main 3d85a2e] Record half a wheel turn
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+
+`log` shows history, `--oneline` gives each commit one line and `-2` asks for the last two. Newest comes first.
+
+```console
+$ git --no-pager log --oneline -2
+3d85a2e Record half a wheel turn
+6cb419a Report the left wheel reading
+```
+
+**Checkpoint.** Explain the three separate actions you took to save a file in the editor, select that version with `git add` and record it with `git commit`. Which of them sent your file to the internet?
+
+[Pro Git · Recording changes](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) explains these three states with diagrams.
 
 ---
 
-[Next · GitHub and Copilot](02b-github-and-copilot.md) · [Module contents](README.md) · [Course overview](../../README.md)
+[Module contents](README.md) · [Course overview](../../README.md)

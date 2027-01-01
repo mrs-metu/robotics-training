@@ -1,6 +1,6 @@
 # 4.6 · Test the physics of one joint
 
-Use a clean terminal in the repository root for this standalone Python experiment. It runs in the virtual environment from Module 1 and needs no ROS nodes. Open [magnet.py](../../examples/robotics/magnet.py) and locate the hinge, its angular encoder and the applied torque.
+Open a fresh Ubuntu terminal for this standalone Python experiment. It runs in the virtual environment from Module 1 and needs no ROS nodes. Open [magnet.py](../../examples/robotics/magnet.py) and locate the hinge, its angular encoder and the applied torque.
 
 ## Predict the first step
 
@@ -15,13 +15,52 @@ At zero angle and speed, the torque is +0.001 N·m. The initial acceleration sho
 
 ## Run three experiments
 
-```bash
-export LAB="$PWD"
-source "$LAB/.venv/bin/activate"
-python "$LAB/examples/robotics/magnet.py"
-python "$LAB/examples/robotics/magnet.py" --field 0
-python "$LAB/examples/robotics/magnet.py" --drag 0.00004
-deactivate
+First point `LAB` at your course folder. You can use the same terminal for the entire experiment.
+
+```console
+$ export LAB="$HOME/git/robotics-training"
+(no output)
+```
+
+Activate the course Python environment. The prompt may gain a `(.venv)` prefix.
+
+```console
+$ source "$LAB/.venv/bin/activate"
+(no output)
+```
+
+**Run 1.** Use the default field and drag. Compare the first number with your predicted angular acceleration in rad/s². The script runs to completion, prints three lines and returns to the prompt. Your final digits may differ.
+
+```console
+$ python "$LAB/examples/robotics/magnet.py"
+initial acceleration 10.0
+encoder [rad] 2.552729760127693
+peak absolute angle over 1 s [rad] 2.552729760127693
+```
+
+**Run 2.** Switch off the field. With zero initial speed, what torque could start the motion?
+
+```console
+$ python "$LAB/examples/robotics/magnet.py" --field 0
+initial acceleration 0.0
+encoder [rad] 0.0
+peak absolute angle over 1 s [rad] 0.0
+```
+
+**Run 3.** Start again with the default field and double the drag coefficient. Look for the value that stays the same as Run 1 and the values that change.
+
+```console
+$ python "$LAB/examples/robotics/magnet.py" --drag 0.00004
+initial acceleration 10.0
+encoder [rad] 2.296655277607934
+peak absolute angle over 1 s [rad] 2.296655277607934
+```
+
+Leave the virtual environment when you finish. The `(.venv)` prefix should disappear.
+
+```console
+$ deactivate
+(no output)
 ```
 
 Each run starts from rest and integrates 1,000 steps of 0.001 s. The final `mj_forward` refreshes the encoder reading at the last integrated pose.

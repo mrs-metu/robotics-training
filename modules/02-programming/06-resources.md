@@ -1,34 +1,43 @@
-# 2.6 · Documentation and independent exercises
+# 2.6 · References and independent practice
 
-Choose the question you need to answer. Before opening the link, write down the term you would search for. Record the section that helped you and one observation from your test. Keep practice projects under `$LAB/examples/programming/` and generated files under `$LAB/runs/programming/`.
+Pick one task you struggled with. Write down what you expected, the result you obtained and a short phrase you could search for. Open the matching reference below. Use Ctrl+F to find the term in the page. Then close the reference and test what you learned.
 
-## C++ and build tools
+## First programs
 
-1. [GCC support for C++17](https://gcc.gnu.org/projects/cxx-status.html#cxx17) — Compile a short program that prints `__cplusplus` with `g++ -std=c++14` and `g++ -std=c++17`. Compare the values.
-2. [C++ Core Guidelines, C.121](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rh-abstract) — Implement two simulated sensors derived from `Sensor`. Use one function taking `Sensor&` to read both.
-3. [Getting started with CMake](https://cmake.org/cmake/help/latest/guide/tutorial/Getting%20Started%20with%20CMake.html) — Move the sensor code into a `sensor` library. Identify the line that links it to a `demo` executable.
-4. [CMake add_library](https://cmake.org/cmake/help/latest/command/add_library.html) — Build the sensor target as `STATIC` and `SHARED` in separate Linux build directories. Locate the `.a` and `.so` files.
-5. [Installing and exporting CMake targets](https://cmake.org/cmake/help/latest/guide/importing-exporting/index.html) — Trace `install(TARGETS)` and `install(EXPORT)` in the guide. Install its `MathFunctions` example locally and locate both the library and `MathFunctionsConfig.cmake`.
-6. [Finding CMake dependencies](https://cmake.org/cmake/help/latest/guide/using-dependencies/index.html) — Use `find_package` in a second project. Compare the supplied `CMAKE_PREFIX_PATH` with the resulting `MathFunctions_DIR`.
+| Question | Reference | Try it |
+|---|---|---|
+| What does division do in Python? | [Python 3.12, numbers](https://docs.python.org/3.12/tutorial/introduction.html#numbers) | Explain the result of dividing 1,024 ticks by 4,096. Compare with the integer-division mistake in [2.1a](01a-first-cpp.md). |
+| How can a function give a result back? | [Python functions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions) | Find `return`. Call your angle function twice and add the answers before displaying anything. |
+| What does the compiler do with a source file? | [GCC compilation stages](https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html) and [C++17 support](https://gcc.gnu.org/projects/cxx-status.html#cxx17) | Identify the input and output in your first C++ build. Create a second executable with a different name. |
 
-## Python objects and packages
+## Libraries and packages
 
-7. [Class and instance variables](https://docs.python.org/3.12/tutorial/classes.html#class-and-instance-variables) — Give two encoders separate measurement histories. Add a reading to the left encoder and verify that the right history remains empty.
-8. [PyPA packaging tutorial](https://packaging.python.org/en/latest/tutorials/packaging-projects/) — Use the setuptools option to create a practice package in `src/robot_lab`. Build it locally with `python -m build` and identify both distribution formats in `dist/`. Skip the publishing steps.
-9. [Setuptools package discovery](https://setuptools.pypa.io/en/latest/userguide/package_discovery.html) — Add a second package under `src/`. Configure `include` to select only `robot_lab` and its subpackages. Inspect the rebuilt wheel.
-10. [Python module search path](https://docs.python.org/3.12/tutorial/modules.html#the-module-search-path) — Install that wheel in a fresh virtual environment. Import it outside the project and use `robot_lab.__file__` and `sys.path` to identify which copy was loaded.
+| Question | Reference | Try it |
+|---|---|---|
+| How does the C++ program find the encoder? | [CMake tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/index.html) and [target_link_libraries](https://cmake.org/cmake/help/latest/command/target_link_libraries.html) | Point to the file that defines the library, then the CMake instruction that connects it to the executable. |
+| Why are the Python library and import spelled differently? | [Python packaging tutorial](https://packaging.python.org/en/latest/tutorials/packaging-projects/) and [setuptools package discovery](https://setuptools.pypa.io/en/latest/userguide/package_discovery.html) | Find the distribution name in `pyproject.toml` and compare it with the folder under `src`. Skip the publishing steps. |
+| Which copy of my module did Python load? | [Python module search path](https://docs.python.org/3.12/tutorial/modules.html#the-module-search-path) | Use the probe from [2.3](03-python-package.md). Show how its first output line changes after an editable install. |
 
-## Threads and synchronization
+## Objects and threads
 
-11. [Bjarne Stroustrup on threads](https://www.stroustrup.com/C++11FAQ.html#threads) — Have two C++ threads write 100 wheel samples each into separate arrays. Print the sizes after both `join()` calls.
-12. [C++ Core Guidelines, CP.20](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rconc-raii) — Protect a shared sample counter with one `std::mutex` and a named `std::lock_guard`. Check for 200 updates and mark where the guard releases the lock.
-13. [Python threading](https://docs.python.org/3.12/library/threading.html) — Repeat the counter exercise using `Thread` and `Lock`. Identify which operations belong inside `with lock` and when the lock is released.
+| Question | Reference | Try it |
+|---|---|---|
+| What belongs to each object? | [Python classes](https://docs.python.org/3.12/tutorial/classes.html#class-and-instance-variables) | Give two encoders separate lists of readings. Append one value to the first list. Check that the other stays empty. |
+| When does a caller select a different method? | [Python inheritance](https://docs.python.org/3.12/tutorial/classes.html#inheritance) and [C++ interface guidance](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rh-abstract) | Introduce one deliberately faulty sensor in [2.4a](04a-sensors.md). Can you identify it from its readings? |
+| Why should both workers finish before writing the file? | [Python threading](https://docs.python.org/3.12/library/threading.html) and [C++ thread examples](https://www.stroustrup.com/C++11FAQ.html#threads) | Locate the two calls to `join` and the first line that opens the CSV. Explain the order. |
+| When does the lock get released? | [C++ lock guards](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rconc-raii) and [Python locks](https://docs.python.org/3.12/library/threading.html#lock-objects) | Mark exactly where the list and the counter are protected in each logger. |
 
-## Numerical methods and plotting
+## Plots and numerical checks
 
-14. [NumPy arrays](https://numpy.org/doc/stable/user/absolute_beginners.html) — Explain why 101 equally spaced samples including both endpoints span 100 intervals.
-15. [SciPy solve_ivp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html) — Compare runs with and without `t_eval`. Distinguish requested output times from steps chosen by the integrator.
-16. [Matplotlib quick start](https://matplotlib.org/stable/users/explain/quick_start.html) — Plot the two time constants on one set of axes. Add units and label each curve so a reader can identify the slower response.
+Read [NumPy for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) to understand the sample array. In the [SciPy solver reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html), look for `t_eval`. These are the times at which we request output. The solver can use other times for its internal calculations. Use the [Matplotlib quick start](https://matplotlib.org/stable/users/explain/quick_start.html) to put the two response curves from [2.5](05-step-response.md) on one set of axes and label both time constants.
+
+## Optional extension after the checkpoints
+
+Try a different way to distribute the C++ code. Read [CMake add_library](https://cmake.org/cmake/help/latest/command/add_library.html). A static library stores compiled code in an archive. The linker can copy the pieces it needs into the finished program. On your exercise branch change `SHARED` to `STATIC` and add `ARCHIVE DESTINATION lib` to the install rule. Use a separate build directory called `static-build`. Explain why the encoder library no longer appears in the executable's list of shared libraries.
+
+For a separate project to locate the library automatically, investigate [installing and exporting targets](https://cmake.org/cmake/help/latest/guide/importing-exporting/index.html) and [finding dependencies](https://cmake.org/cmake/help/latest/guide/using-dependencies/index.html). Compare the installed files with those from [2.2a](02a-install.md).
+
+**Ready for ROS 2?** From a fresh terminal, produce one angle in each language. Show the file that performs the conversion. Change the resolution for one encoder and verify the other stays unchanged. Finally, point to a shared measurement and the code that protects it. If one part feels unfamiliar, repeat just that experiment with a new input.
 
 ---
 
