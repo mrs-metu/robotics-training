@@ -4,7 +4,7 @@
 
 ## Start a clean simulation
 
-Stop earlier nodes and bag playback. Open three [prepared ROS terminals](../01-environment/06-check-the-environment.md) in the same environment. In Docker, open the graphical desktop forwarded on port 6080.
+Stop earlier nodes and bag playback. Open three Ubuntu Bash terminals in the same environment. In Docker, open the graphical desktop forwarded on port 6080.
 
 **A** — Start the simulator. Leave it running. The turtle should face right.
 
@@ -35,21 +35,19 @@ float32 linear_velocity
 float32 angular_velocity
 ```
 
-Make a directory for your saved layout.
+**C** — Use the `runs` folder you made in [Lesson 3.7](07-record-and-replay.md). Keep its path visible so that you can save your panel there.
 
 ```console
-$ mkdir -p "$LAB/runs"
+$ cd ~/git/robotics_tutorials/runs
 (no output)
 ```
 
-Keep the full path visible in B. Your username may differ.
-
 ```console
-$ echo "$LAB/runs"
-/home/ada/git/robotics-training/runs
+$ pwd
+/home/ada/git/robotics_tutorials/runs
 ```
 
-**C** — Open rqt, a window where you can arrange several ROS tools called **plugins**. Some systems also print startup messages. Leave the window open.
+Open rqt, a window where you can arrange several ROS tools called **plugins**. Some systems also print startup messages. Leave the window open.
 
 ```console
 $ rqt
@@ -85,10 +83,10 @@ In the Service Caller change only `theta` to `-1.57` and call again. Then select
 
 ## Save and reopen your layout
 
-Drag the plugin title bars to arrange them side by side. Select **Perspectives → Export**. Save `turtle.perspective` in the absolute directory printed in B. Close rqt, leave the simulator running and reopen the file in C.
+Drag the plugin title bars to arrange them side by side. Select **Perspectives → Export**. Save `turtle.perspective` in the folder printed in C. Close rqt, leave the simulator running and reopen the file in C.
 
 ```console
-$ rqt --perspective-file "$LAB/runs/turtle.perspective"
+$ rqt --perspective-file turtle.perspective
 (running silently)
 ```
 

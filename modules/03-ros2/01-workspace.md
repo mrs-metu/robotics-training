@@ -4,25 +4,9 @@ You will start a simulated encoder in C++, read its joint angles in Python and a
 
 The [two encoder packages](../../examples/ros2_ws/src) generate their own inputs. Build them in `~/ros_ws` through the links created in [Lesson 1.2e](../01-environment/02e-workspace-links.md). Keep the original source files in your Git clone.
 
-## Prepare a fresh Bash terminal
+## Find the two encoder packages
 
-Use **section 1** of [Lesson 1.6](../01-environment/06-check-the-environment.md) in each new ROS terminal. It sets `LAB`, loads the base ROS installation and puts the programs on the same local network domain. Stop after checking those settings. Keep one terminal for building. In [Lesson 3.4](04-build-and-debug.md) you will add a step in the other terminals to run your own packages.
-
-Check which interpreter will run Python code. If the path includes `.venv`, follow the deactivation step in Lesson 1.6 first.
-
-```console
-$ command -v python3
-/usr/bin/python3
-```
-
-All terminals should show the same three values.
-
-```console
-$ echo "$ROS_DISTRO $ROS_AUTOMATIC_DISCOVERY_RANGE $ROS_DOMAIN_ID"
-jazzy LOCALHOST 46
-```
-
-In the build terminal enter the workspace root.
+Open a fresh Ubuntu Bash terminal for building. The [Jazzy setup in `.bashrc`](../01-environment/05-install-ros.md) loads ROS when the terminal opens. Leave the Python virtual environment inactive. Start in the workspace.
 
 ```console
 $ cd ~/ros_ws
@@ -33,7 +17,7 @@ Follow the link for the reader. Docker may show a path under `/workspaces`. Chec
 
 ```console
 $ readlink -f src/mrs_reader
-/home/ada/git/robotics-training/examples/ros2_ws/src/mrs_reader
+/home/ada/git/robotics_tutorials/examples/ros2_ws/src/mrs_reader
 ```
 
 Ask colcon to look for source packages. Each row shows a package name, a path and the build type.
@@ -104,38 +88,27 @@ The last three directories appear as you use colcon. It orders packages by depen
 
 Make two empty starter packages to compare with the completed examples. They will have the same names as the originals. Give them their own **practice workspace** inside the Git checkout so colcon never sees two packages with the same name in `~/ros_ws/src`.
 
-Check your branch first. The `-C` option asks Git to work in the course folder while your shell stays in `~/ros_ws`. If you see `main`, return to [the exercise branch instructions](../01-environment/02a-clone-the-course.md).
+Go back to the course root and check your exercise branch.
 
 ```console
-$ git -C "$LAB" branch --show-current
+$ cd ~/git/robotics_tutorials
+(no output)
+```
+
+```console
+$ git branch --show-current
 exercise/ada
 ```
 
-Choose a name for this practice workspace. If you have already tried the exercise, choose an unused name such as `ros2-practice-2`. The variable lasts in this terminal.
+If you see `main`, return to [the exercise branch instructions](../01-environment/02a-clone-the-course.md). Make a separate practice workspace for your starter packages. Use a fresh name if you have already tried this exercise.
 
 ```console
-$ PRACTICE="$LAB/exercises/ros2-practice"
+$ mkdir -p exercises/ros2-practice/src
 (no output)
 ```
 
-Check where you are about to create files.
-
 ```console
-$ echo "$PRACTICE"
-/home/ada/git/robotics-training/exercises/ros2-practice
-```
-
-Create the source directory and its parents.
-
-```console
-$ mkdir -p "$PRACTICE/src"
-(no output)
-```
-
-Move into it.
-
-```console
-$ cd "$PRACTICE/src"
+$ cd exercises/ros2-practice/src
 (no output)
 ```
 
@@ -183,7 +156,7 @@ $ mkdir -p mrs_reader/launch mrs_reader/config
 Move up to the practice workspace root.
 
 ```console
-$ cd "$PRACTICE"
+$ cd ..
 (no output)
 ```
 
@@ -195,15 +168,20 @@ mrs_reader   src/mrs_reader   (ros.ament_python)
 mrs_source   src/mrs_source   (ros.ament_cmake)
 ```
 
-Compare these starter packages with the examples in Lessons 3.2, 3.3 and 3.5. Recreate the missing pieces here. Check which files Git sees. If you have other work, additional paths may be listed.
+Compare the starter packages with the examples in Lessons 3.2, 3.3 and 3.5. Recreate the missing pieces here. Return to the course root to see what Git found.
 
 ```console
-$ git -C "$LAB" status -sb
-## exercise/ada
-?? exercises/
+$ cd ../..
+(no output)
 ```
 
-If you already have tracked work in `exercises/`, the new directory may appear as `exercises/ros2-practice/`. When ready, [review and commit](../01-environment/02d-first-exercise.md) just your practice source files on your exercise branch.
+```console
+$ git status -sb
+## exercise/ada
+?? exercises/ros2-practice/
+```
+
+If this is your first exercise Git may show the entire `exercises/` folder instead. When ready, [review and commit](../01-environment/02d-first-exercise.md) just your practice source files on your exercise branch.
 
 Return to the main workspace for the remaining commands. Leave the practice workspace out of your running ROS environment.
 
