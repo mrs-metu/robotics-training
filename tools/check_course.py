@@ -45,7 +45,13 @@ def main():
             elif path.suffix == '.py':
                 ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
             elif path.suffix in {'.xml', '.urdf'}:
-                ElementTree.parse(path)
+                tree = ElementTree.parse(path)
+                if path.suffix == '.urdf' and path.parent.name == "mrs_models":
+                    for mesh in tree.findall(".//mesh"):
+                        uri = mesh.get("filename", "")
+                        target = path.parent / uri.removeprefix("package://mrs_models/")
+                        if not uri.startswith("package://mrs_models/meshes/") or not target.is_file():
+                            failures.append(f"{path.name} cannot resolve {uri}")
             elif path.suffix == '.json':
                 json.loads(path.read_text(encoding='utf-8'))
         except (ValueError, SyntaxError, ElementTree.ParseError) as exc:
@@ -60,9 +66,26 @@ def main():
             failures.append(f'Add {index.relative_to(ROOT)} and link it from the course overview.')
             continue
         listed = set(links(index))
+        parent = child = 0
+        for heading, name in re.findall(r'^\| \[(.*?)\]\(([^)]+\.md)\)', index.read_text(), re.M):
+            lesson = module / name
+            if not lesson.is_file():
+                continue
+            title = lesson.read_text().splitlines()[0].removeprefix("# ")
+            number = title.split(" · ")[0]
+            if number.count(".") == 1:
+                parent += 1
+                child = 0
+            else:
+                child += 1
+            expected = f"{int(module.name[:2])}.{parent}" + (f".{child}" if child else "")
+            if number != expected or not heading.startswith(expected + " · "):
+                failures.append(f"{lesson.name} needs lesson number {expected} in its heading and table")
         for lesson in module.glob('*.md'):
             if lesson == index:
                 continue
+            if lesson.relative_to(ROOT).as_posix() == "modules/01-environment/02e-workspace-links.md":
+                continue  # Compatibility link for earlier bookmarks.
             lessons += 1
             body = lesson.read_text(encoding="utf-8")
             for block in re.findall(r"^```console\n(.*?)^```", body, re.M | re.S):

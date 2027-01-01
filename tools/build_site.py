@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a portable multi-page course using Pandoc and Python 3.10+."""
 import html
+from terminal_images import TerminalImages
 import os
 import re
 import shutil
@@ -36,7 +37,7 @@ def page(path):
         return path.with_name("index.html")
     if path.suffix == ".md":
         return path.with_suffix(".html")
-    if path.parts[0] == "docs-assets":
+    if path.parts[0] == "docs-assets" or path.suffix == ".stl":
         return path
     return Path(str(path).replace(".devcontainer/", "container/").replace(".gitignore", "gitignore").replace(".github/", "github/") + ".html")
 
@@ -53,13 +54,40 @@ def menu(source):
     def item(dest, text=None):
         current = ' aria-current="page"' if dest == source else ""
         return f'<a href="{relative(source, dest)}"{current}>{text or label(dest)}</a>'
-    parts = ['<aside class="side"><button type="button" aria-expanded="true" class="mobile-nav">Course contents ▾</button>',
-             '<nav aria-label="Lessons" class="contents"><div class="side-heading">Course contents</div>',
+    parts = ["""<aside class="side">
+        <div class="side-tools">
+        <button type="button" class="sidebar-toggle" aria-label="Close sidebar" title="Close sidebar"
+                aria-expanded="true" aria-controls="lessons" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M9 4v16"/>
+            <path d="M5.7 8h.1m-.1 4h.1" stroke-linecap="round"/>
+          </svg>
+        </button><span class="side-heading">Course contents</span></div>
+        <nav id="lessons" aria-label="Lessons" class="contents">""",
              item(Path("README.md"), "How to work")]
     for module, lessons in sequence.items():
         opened = " open" if source == module or source in lessons else ""
         parts += [f"<details{opened}><summary>{label(module)}</summary>", item(module, "Module overview")]
-        parts += [item(lesson) for lesson in lessons]
+        groups = {}
+        for lesson in lessons:
+            number = titles[lesson].split(" · ")[0]
+            if number.count(".") == 1:
+                groups[number] = (lesson, [])
+            else:
+                groups[number.rsplit(".", 1)[0]][1].append(lesson)
+        for number, (lesson, children) in groups.items():
+            if not children:
+                parts.append(item(lesson))
+                continue
+            ident = "children-" + number.replace(".", "-")
+            parts.append(f'<div class="parent-lesson"><button type="button" hidden '
+                         f'aria-controls="{ident}" aria-expanded="true" '
+                         f'aria-label="Toggle lessons under {number}"><svg width="14" height="14" '
+                         'viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" '
+                         'fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'
+                         f'{item(lesson)}</div><div class="sublessons" id="{ident}">')
+            parts.extend(item(child) for child in children)
+            parts.append("</div>")
         parts.append("</details>")
     parts += [item(Path("examples/README.md")), "</nav></aside>"]
     return "".join(parts)
@@ -76,7 +104,7 @@ def pager(source):
     return '<nav aria-label="Reading order" class="turn">' + "".join(parts) + "</nav>" if parts else ""
 
 
-def terminal_figure(match):
+def terminal_figure(match, images=None):
     """Render a GitHub-readable console transcript without a copy-all control."""
     raw = html.unescape(match[1])
     line, separator, response = raw.partition("\n")
@@ -91,6 +119,9 @@ def terminal_figure(match):
         result = '<p class="quiet">No text appears. The program is still running. Leave this terminal open.</p>'
     else:
         result = f'<pre><code>{escape(response)}</code></pre>'
+    if images:
+        picture = images.draw(prompt, command, response)
+        result = f'{picture}<div class="accessible-output">{result}</div>'
     return (f'<figure class="terminal" aria-label="{shell} example">'
             f'<div class="entry"><span class="action">Type in {shell}</span>'
             f'<pre data-prompt="{escape(prompt)}"><code>{escape(command)}</code></pre></div>'
@@ -132,6 +163,29 @@ def lesson_text(source, body):
     target.write_text(plain, encoding="utf-8")
 
 
+def highlight(body):
+    """Use Pandoc’s bundled syntax definitions. Keep the text selectable as written."""
+    rendered = subprocess.run(
+        ["pandoc", "--from=gfm+tex_math_dollars", "--to=html5", "--mathml", "--wrap=none"],
+        input=body, encoding="utf-8", stdout=subprocess.PIPE, check=True).stdout
+    # Drop generated line links and wrappers. Preserve spans around syntax tokens.
+    rendered = re.sub(r'<div class="sourceCode"[^>]*>\s*<pre[^>]*class="sourceCode (\w+)"[^>]*>'
+                      r'<code[^>]*>(.*?)</code></pre>\s*</div>',
+                      r'<pre class="\1"><code>\2</code></pre>', rendered, flags=re.S)
+    return re.sub(r'<span id="cb\d+-\d+"><a [^>]*></a>(.*?)</span>(?=\n|</code>)',
+                  r'\1', rendered)
+
+
+def source_html(src):
+    kind = {".py": "python", ".cpp": "cpp", ".hpp": "cpp", ".urdf": "xml", ".xml": "xml",
+            ".sh": "bash", ".bash": "bash", ".yaml": "yaml", ".rviz": "yaml"}.get(src.suffix)
+    content = read(src)
+    if kind:
+        fence = "`" * (1 + max([2] + [len(s) for s in re.findall(r"`+", content)]))
+        return highlight(f"{fence}{kind}\n{content.rstrip()}\n{fence}")
+    return f"<pre><code>{escape(content)}</code></pre>"
+
+
 def markdown(source):
     body = read(source)
     if source in order and source.parent.parent == Path("modules"):
@@ -141,10 +195,9 @@ def markdown(source):
         if "<!-- compare:" in body:
             raise ValueError(f"Malformed comparison in {source}")
         lesson_text(source, body)
-    rendered = subprocess.run(
-        ["pandoc", "--from=gfm+tex_math_dollars", "--to=html5", "--mathml",
-         "--no-highlight", "--wrap=none"], input=body, encoding="utf-8",
-        stdout=subprocess.PIPE, check=True).stdout
+    # The transcript parser needs the untouched prompt and result on all Pandoc versions.
+    rendered = highlight(re.sub(r"^```console$", "```mrs-console", body, flags=re.M))
+    images = TerminalImages(source, build) if source.parent.name == "01-environment" else None
 
     def local_link(match):
         url = html.unescape(match[1])
@@ -158,12 +211,22 @@ def markdown(source):
         return 'href="' + escape(link) + '"'
 
     rendered = re.sub(r'href="([^"]+)"', local_link, rendered)
-    rendered = re.sub(r'<pre class="console"><code>(.*?)</code></pre>',
-                      terminal_figure, rendered, flags=re.S)
+    def example(match):
+        if match[2]:
+            return images.reset(match[2]) if images else ""
+        return terminal_figure(match, images)
+    rendered = re.sub(r'<pre class="mrs-console"><code>(.*?)</code></pre>|'
+                      r'<!-- terminal-start: ([^ ]+) -->', example, rendered, flags=re.S)
     # Place matching excerpts in one row without duplicating source text.
-    rendered = re.sub(r'(<pre class="python"><code>[^<]*</code></pre>)\s*'
-                      r'(<pre class="cpp"><code>[^<]*</code></pre>)',
-                      r'<div class="code-pair">\1\2</div>', rendered)
+    rendered = re.sub(r'(<pre class="python"><code>(?:(?!</code>).)*</code></pre>)\s*'
+                      r'(<pre class="cpp"><code>(?:(?!</code>).)*</code></pre>)',
+                      r'<div class="code-pair">\1\2</div>', rendered, flags=re.S)
+    if source.name == "01a-first-terminal.md" and images:
+        illustrated = images.draw("$", "", "(no output)", initial=True)
+        rendered = rendered.replace('<pre class="text"><code>ada@laptop:~$</code></pre>', illustrated)
+    if source.name == "README.md" and source in sequence:
+        rendered = re.sub(r'<tr([^>]*)>\s*<td><a href="[^"]+">\d+\.\d+\.\d+ · ',
+                          lambda m: m[0].replace('<tr', '<tr class="sublesson"', 1), rendered)
     if '<!-- fr3-preview -->' in rendered:
         rendered = rendered.replace('<!-- fr3-preview -->', robot_preview())
     if '<!-- practice-folders -->' in rendered:
@@ -211,7 +274,7 @@ def landing():
         ("simulation/fr3.png", "4.2", "Inspect a Franka FR3"),
         ("simulation/ur5e.png", "4.3", "Move the UR5e shoulder"),
         ("simulation/go1.png", "4.4", "Trace a Go1 leg joint"),
-        ("simulation/diff_drive.png", "4.4b", "Build a two-wheel robot"),
+        ("simulation/diff_drive.png", "4.4.1", "Build a two-wheel robot"),
         ("simulation/rviz-fr3.png", "4.1", "Move the FR3 in RViz")]
     gallery = []
     for image, number, caption in previews:
@@ -246,14 +309,15 @@ def generate():
             package.write(ROOT / src, "robotics_tutorials/" + src.as_posix())
     landing()
     for src in sorted(files):
-        if src.parts[0] == "docs-assets" or src.as_posix() in ("site/course.css", "site/course.js"):
+        if src.parts[0] == "docs-assets" or src.suffix == ".stl" or src.as_posix() in ("site/course.css", "site/course.js"):
             (build / src).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / src, build / src)
+            if src.suffix == ".stl":
+                continue
         if src in titles:
             document(src, markdown(src))
         elif src.parts[0] in ("examples", "robots", "tools", "solutions", ".devcontainer", "site", ".github") or src.name in (".gitignore", "requirements.txt"):
-            content = escape(read(src))
-            document(src, f"<h1>{escape(src.name)}</h1><p>{escape(src.as_posix())}</p><pre><code>{content}</code></pre>")
+            document(src, f"<h1>{escape(src.name)}</h1><p>{escape(src.as_posix())}</p>{source_html(src)}")
     for directory in {d for p in files if p.parts[0] in ("examples", "robots", "tools", "solutions") for d in p.parents if d.parts}:
         if (directory / "README.md") in files:
             continue
@@ -285,7 +349,10 @@ if __name__ == "__main__":
         lessons = [m.parent / name for name in re.findall(r'^\| \[.*?\]\(([^)]+\.md)\)', read(m), re.M)]
         sequence[m] = lessons
         order.extend([m, *lessons])
-    if set(order) != {p for p in titles if p.parts[0] == "modules"} or len(order) != len(set(order)):
+    moved = Path("modules/01-environment/02e-workspace-links.md")
+    if moved in titles and moved not in order:
+        titles[moved] = "Workspace links have moved to Module 3"
+    if set(order) != {p for p in titles if p.parts[0] == "modules" and p != moved} or len(order) != len(set(order)):
         raise SystemExit("List each module and lesson once in the appropriate README table.")
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         build = Path(tmp)
