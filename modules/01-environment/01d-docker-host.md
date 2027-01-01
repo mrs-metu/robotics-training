@@ -1,4 +1,4 @@
-# 1.1d · Prepare your computer for Docker
+# 1.1.4 · Prepare your computer for Docker
 
 **Only for the Docker route.** If you already work directly in Ubuntu 24.04, continue to [Git basics](02-terminal-and-git.md).
 
@@ -35,7 +35,7 @@ Start Docker Desktop. In its settings use the [WSL 2 engine](https://docs.docker
 
 ## macOS
 
-Follow [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/). Match the download to the Intel processor or Apple chip in **About This Mac**. Move the app to Applications, start it and complete its first-run setup. Use Terminal with Bash as in Lesson 1.1a.
+Follow [Docker Desktop for Mac](https://docs.docker.com/desktop/setup/install/mac-install/). Match the download to the Intel processor or Apple chip in **About This Mac**. Move the app to Applications, start it and complete its first-run setup. Use Terminal with Bash as in Lesson 1.1.1.
 
 ## Linux host
 

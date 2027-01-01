@@ -1,4 +1,4 @@
-# 1.2b · Use short Git commands in Bash
+# 1.2.2 · Use short Git commands in Bash
 
 You will use three short commands to check projects, fetch updates and update a clean copy of `main`. First try the ordinary Git command. Then teach Bash the shortcut and prove it works in a fresh terminal.
 
@@ -95,6 +95,8 @@ The skip is intentional. The helper updates a clean `main` branch only when Git 
 ## Keep the commands after you close the terminal
 
 Open a second Ubuntu Bash terminal. Before changing any settings ask it to identify `gstat`.
+
+<!-- terminal-start: ~ -->
 
 ```console
 $ type -t gstat

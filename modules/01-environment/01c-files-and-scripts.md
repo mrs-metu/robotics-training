@@ -1,4 +1,4 @@
-# 1.1c · Write a file and run your first Bash script
+# 1.1.3 · Write a file and run your first Bash script
 
 Imagine a wheel sensor has reported 512 counts. You want to save that reading and have the terminal tell you which experiment it belongs to. Keep the same two terminal windows open.
 
@@ -106,7 +106,7 @@ Wheel counts
 
 **Try without the example.** Change the heading to say “Left wheel counts”. Confirm the number stays the same. Save this version for the first Git exercise.
 
-**Next.** If you chose native Ubuntu, continue to [Lesson 1.2](02-terminal-and-git.md). Docker users prepare the host in [Lesson 1.1d](01d-docker-host.md) first.
+**Next.** If you chose native Ubuntu, continue to [Lesson 1.2](02-terminal-and-git.md). Docker users prepare the host in [Lesson 1.1.4](01d-docker-host.md) first.
 
 ---
 

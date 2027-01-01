@@ -59,13 +59,13 @@ Your everyday operating system is the **host**. You will practise with folders o
 - **macOS** — Use the built-in Terminal app. The next lesson explains how to start Bash in it.
 - **Linux** — Use the terminal supplied with your desktop.
 
-You can wait until [Lesson 1.1d](01d-docker-host.md) to install Docker. There is no need to open a container or download the course yet.
+You can wait until [Lesson 1.1.4](01d-docker-host.md) to install Docker. There is no need to open a container or download the course yet.
 
 ## Open your first terminal
 
 Install [Visual Studio Code](https://code.visualstudio.com/download) for the operating system you are using now. This is the text editor we use to write files. You can leave its welcome page open. Skip any prompts to sign in or enable AI assistance.
 
-Keep the lessons open in a browser next to your work. Start [Lesson 1.1a](01a-first-terminal.md) when you can name the system you are using and the route you chose.
+Keep the lessons open in a browser next to your work. Start [Lesson 1.1.1](01a-first-terminal.md) when you can name the system you are using and the route you chose.
 
 ---
 

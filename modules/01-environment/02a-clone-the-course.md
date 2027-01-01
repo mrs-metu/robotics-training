@@ -1,4 +1,4 @@
-# 1.2a · Make a home for your projects and clone the course
+# 1.2.1 · Make a home for your projects and clone the course
 
 You have saved two versions of your own files. The lab has already recorded many versions of a different project on GitHub. A **clone** is a local copy of that project with its history. You will make one clone and choose your own line of work inside it.
 
@@ -12,7 +12,6 @@ When you join a lab you may work on several projects. If they all sit directly i
 | `~/git` | One ordinary folder that groups projects |
 | `~/git/robotics_tutorials` | The course files and their own Git history |
 | `~/git/robotics_tutorials/.git` | The hidden history and settings Git manages for this course |
-| `~/ros_ws` | A separate place for the ROS build tools later |
 
 The names `git` and `.git` look similar. We create `git` ourselves. Git creates `.git` inside each repository. **Do not run `git init` in the parent folder.** The practice repository from the previous lesson can stay where it is.
 
@@ -101,6 +100,8 @@ The host stores your clone. VS Code will share that folder with a container, so 
 3. For graphical applications, open **Ports**, follow the local address for port **6080**, select **Connect** and use the [Desktop Lite](https://github.com/devcontainers/features/blob/main/src/desktop-lite/README.md) default password `vscode`. Keep the forwarded port private and local.
 
 Check which user is running inside Ubuntu.
+
+<!-- terminal-start: ~ -->
 
 ```console
 $ whoami

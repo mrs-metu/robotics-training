@@ -22,17 +22,18 @@ $ cd -
 
 Your previous folder is the one Bash prints. Predict where the same command will take you on a second attempt.
 
-For a program installed as a file, try its own help option. Find `--relative` in the reply.
+For a program installed as a file, try its own help option. Find `--all` in the reply.
 
 ```console
-$ ln --help
-Usage: ln [OPTION]... [-T] TARGET LINK_NAME
+$ ls --help
+Usage: ls [OPTION]... [FILE]...
 …
-  -r, --relative              with -s, create links relative to link location
+  -a, --all                  do not ignore entries starting with .
+  -A, --almost-all           do not list implied . and ..
 …
 ```
 
-Which folder is the reference point for each package link under `~/ros_ws/src`? Compare your answer with the [Ubuntu manual for ln](https://manpages.ubuntu.com/manpages/noble/man1/ln.1.html).
+Which option would show `.git` in your course folder and leave out `.` and `..`? Try it there, then compare the listing with ordinary `ls`.
 
 ## Choose a native Ubuntu installation
 
@@ -66,7 +67,7 @@ Which folder is the reference point for each package link under `~/ros_ws/src`? 
 ## Verify your ROS installation
 
 - [Jazzy installation with Ubuntu debs](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html), [official source text](https://raw.githubusercontent.com/ros2/ros2_documentation/jazzy/source/Installation/Ubuntu-Install-Debs.rst) and [ROS apt sources](https://github.com/ros-infrastructure/ros-apt-source/releases/latest) — Find the repository, desktop installation and development tools.
-- [Desktop Full](https://index.ros.org/p/desktop_full/#jazzy), [colcon](https://colcon.readthedocs.io/en/released/user/quick-start.html) and [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html) — Explain which tool finds the packages in your workspace and which checks their dependencies.
+- [Desktop Full](https://index.ros.org/p/desktop_full/#jazzy) and [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html) — Name one package that Desktop Full brings in. Which command updates your local list of dependencies?
 - [rqt Python plugins](https://index.ros.org/p/rqt_gui_py/#jazzy) and [Qt Designer tools](https://packages.ubuntu.com/noble/qttools5-dev-tools) — Find one tool for designing a panel and one for displaying it.
 - [USB camera](https://index.ros.org/p/usb_cam/#jazzy), [image transport](https://index.ros.org/p/image_transport/#jazzy), [cv_bridge](https://index.ros.org/p/cv_bridge/#jazzy) and [Ubuntu OpenCV](https://packages.ubuntu.com/noble/python3-opencv) — Trace the conversion from a ROS image to the pixel values used in Python.
 - [Robot State Publisher](https://index.ros.org/p/robot_state_publisher/#jazzy) and [TF messages](https://index.ros.org/p/tf2_msgs/#jazzy) — What does a joint state describe? What does its corresponding transform describe?

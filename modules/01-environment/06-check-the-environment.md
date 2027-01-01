@@ -143,13 +143,6 @@ Integrated Camera (usb-…):
 
 ## 5 · Check the robot software
 
-Use `readlink -f` to follow a workspace link all the way to the folder it points to. The final two folders should be `robots/mrs_sim`. Docker may show the mounted path under `/workspaces/`.
-
-```console
-$ readlink -f ~/ros_ws/src/mrs_sim
-/home/ada/git/robotics_tutorials/robots/mrs_sim
-```
-
 Inspect a ROS message that describes how coordinate frames relate to one another. You will use these frames in Module 4. For now, check that ROS recognises the message and prints its fields.
 
 ```console
