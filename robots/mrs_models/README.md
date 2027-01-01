@@ -14,10 +14,19 @@ The [two-wheel car](diff_drive.xml) is built locally and needs no model download
 
 From the course repository root, use Python 3.12. This step only needs the standard library.
 
-```bash
-export LAB="$PWD"
-python3 "$LAB/robots/mrs_models/fetch_models.py"
-python3 "$LAB/robots/mrs_models/fetch_models.py" --check
+```console
+$ python3 robots/mrs_models/fetch_models.py
+fr3: checking 39 files...
+Verified /home/ada/.cache/mrs_models/fr3/scene.xml
+…
+```
+
+Verify the local cache.
+
+```console
+$ python3 robots/mrs_models/fetch_models.py --check
+…
+Verified /home/ada/.cache/mrs_models/go1/scene.xml
 ```
 
 The first command downloads about 72 MiB into `~/.cache/mrs_models`. To fetch one robot, append `fr3`, `ur5e` or `go1`. The second command verifies the [file hashes](SHA256SUMS) offline. Give both commands the same robot names. The default is all three. In Docker, use the same home directory or a persistent volume between sessions.
@@ -42,12 +51,25 @@ Go1's floating trunk contributes three translations, four quaternion components 
 
 The URDFs preserve the joint axes, body transforms and named measurement sites. Their simple shapes make joint locations visible. MuJoCo uses the full scene for dynamics. With the corresponding ROS simulation and `robot_state_publisher` active, set the RViz fixed frame to the first frame below. Run one matching command in a sourced ROS terminal.
 
-```bash
-# FR3 or UR5e
-ros2 run tf2_ros tf2_echo base_link attachment_site
-# Go1
-ros2 run tf2_ros tf2_echo trunk FR
+For either arm, inspect the attachment point. This example shows the FR3 under gravity.
+
+```console
+$ ros2 run tf2_ros tf2_echo base_link attachment_site
+…
+- Translation: [0.556, -0.000, 0.619]
+…
 ```
+
+For Go1, inspect the foot relative to the trunk.
+
+```console
+$ ros2 run tf2_ros tf2_echo trunk FR
+…
+- Translation: [0.196, -0.129, -0.256]
+…
+```
+
+Stop the repeating output with **Ctrl+C**.
 
 The following positions are measured at the exact `home` keyframe **before** the first physics step. The live values will shift under gravity, motor tracking error and contact. Compare the correct reference frames before diagnosing a difference.
 
