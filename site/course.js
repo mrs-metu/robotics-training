@@ -1,17 +1,23 @@
 "use strict";
 const angle = document.getElementById("angle");
 if (angle) {
-  const label = id => document.getElementById(id);
+  // Each tile is rendered at its actual joint position in the FR3 MuJoCo scene.
+  const poses = document.querySelector(".fr3-poses");
+  const view = document.querySelector(".fr3-view");
+  const xyz = document.getElementById("xyz");
+  const rad = document.getElementById("rad");
   function drawArm() {
-    const q = Number(angle.value) / 1000;
-    const x = 200 * Math.cos(q), y = 200 * Math.sin(q);
-    const u = 106 + .72 * x, v = 162 - .72 * y;
-    label("px").textContent = x.toFixed(1);
-    label("py").textContent = y.toFixed(1);
-    label("projection").setAttribute("d", `M106 ${v} H${u} V162`);
-    label("joint").setAttribute("transform", `translate(106,162) rotate(${-q * 180 / Math.PI})`);
-    label("rad").textContent = (q > 0 ? "+" : "") + q.toFixed(3) + " rad";
-    angle.setAttribute("aria-valuetext", label("rad").textContent);
+    const degrees = Number(angle.value);
+    const frame = degrees / 5;
+    const q = degrees * Math.PI / 180;
+    const x = (554.499478 * Math.cos(q)).toFixed(1);
+    const y = (554.499478 * Math.sin(q)).toFixed(1);
+    poses.style.transform = `translate(${-(frame % 5) * 20}%, ${-Math.floor(frame / 5) * 25}%)`;
+    rad.textContent = `${degrees}° · ${q.toFixed(3)} rad`;
+    xyz.textContent = `x ${x} · y ${y} · z 624.5 mm`;
+    angle.setAttribute("aria-valuetext", rad.textContent + ", " + xyz.textContent);
+    view.setAttribute("aria-label", "FR3 joint 1 at " + rad.textContent + ". Tool " + xyz.textContent);
+    view.setAttribute("role", "img");
   }
   angle.addEventListener("input", drawArm);
   drawArm();
@@ -21,26 +27,10 @@ for (const pre of document.querySelectorAll("pre")) {
   const panel = document.createElement("div");
   panel.className = "code";
   const label = document.createElement("div");
-  const copy = document.createElement("button");
-  copy.type = "button";
-  copy.textContent = "Copy";
-  copy.setAttribute("aria-label", "Copy code");
-  const labelMap = { "bash": "Bash file", "python": "Python", "cpp": "C++", "text": "Example", "yaml": "YAML", "xml": "XML" };
-  label.textContent = labelMap[pre.className] || pre.className || "Code";
-  if (!pre.classList.contains("text")) label.append(copy);
+  const names = {bash: "Bash file", python: "Python", cpp: "C++", text: "Example", yaml: "YAML", xml: "XML"};
+  label.textContent = names[pre.className] || pre.className || "Source";
   pre.before(panel);
   panel.append(label, pre);
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(pre.innerText);
-      copy.textContent = "Copied";
-    } catch {
-      const sel = window.getSelection();
-      sel.selectAllChildren(pre);
-      copy.textContent = "Selected · Ctrl/Cmd+C";
-    }
-    setTimeout(() => { copy.textContent = "Copy"; }, 2200);
-  });
 }
 const topics = document.querySelector(".side");
 if (topics) {
