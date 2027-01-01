@@ -1,37 +1,25 @@
 # 3.1 · Set up a ROS 2 workspace
 
-You will start a simulated encoder in C++, read its joint angles in Python and adjust the readings while the system runs. First you will run each node in its own terminal. Later you will start both from one launch file and record the data for replay.
+In [Lesson 1.6](../01-environment/06-check-the-environment.md), a C++ talker sent text to a Python listener. Both came with Ubuntu's ROS installation. This time the C++ program will send the angle of a simulated wheel and Python will read it. The two programs are already in your Git checkout. How will ROS find them?
 
-The [two encoder packages](../../examples/ros2_ws/src) generate their own inputs. Build them in `~/ros_ws` through the links created in [Lesson 1.2e](../01-environment/02e-workspace-links.md). Keep the original source files in your Git clone.
+## Start with the files you have
 
-## Find the two encoder packages
-
-Open a fresh Ubuntu Bash terminal for building. The [Jazzy setup in `.bashrc`](../01-environment/05-install-ros.md) loads ROS when the terminal opens. Leave the Python virtual environment inactive. Start in the workspace.
+Open a fresh Ubuntu Bash terminal. Call this your **build terminal**. The [line in `.bashrc`](../01-environment/05-install-ros.md) loads ROS 2 Jazzy automatically. Leave the Python virtual environment inactive. In Docker, open this terminal inside your course container.
 
 ```console
-$ cd ~/ros_ws
+$ cd ~/git/robotics_tutorials
 (no output)
 ```
 
-Follow the link for the reader. Docker may show a path under `/workspaces`. Check the last four folders.
+Find the [two encoder packages](../../examples/ros2_ws/src). Each folder contains the files for one part of this experiment.
 
 ```console
-$ readlink -f src/mrs_reader
-/home/ada/git/robotics_tutorials/examples/ros2_ws/src/mrs_reader
+$ ls -1 examples/ros2_ws/src
+mrs_reader
+mrs_source
 ```
 
-Ask colcon to look for source packages. Each row shows a package name, a path and the build type.
-
-```console
-$ colcon list
-mrs_control   src/mrs_control   (ros.ament_cmake)
-mrs_models    src/mrs_models    (ros.ament_cmake)
-mrs_reader    src/mrs_reader    (ros.ament_python)
-mrs_sim       src/mrs_sim       (ros.ament_cmake)
-mrs_source    src/mrs_source    (ros.ament_cmake)
-```
-
-This module uses `mrs_source` and `mrs_reader`. Module 4 uses the other three. If a row is missing, inspect the links and repeat the linking procedure in [Lesson 1.2e](../01-environment/02e-workspace-links.md).
+In the editor, open each folder and find `package.xml`. This **manifest** tells ROS the name of the package and what it needs to run. Look for `rclcpp` in the C++ package and `rclpy` in the Python package.
 
 ## What does a package provide?
 
@@ -60,137 +48,41 @@ $ ros2 pkg prefix --share rclpy
 /opt/ros/jazzy/share/rclpy
 ```
 
-One Git repository can contain several ROS packages. `colcon list` just found the reader's source files. Does ROS also know where to find its installed program? In a fresh terminal with only the base installation, expect the following result.
+## Give the build tools a place to work
 
-```console
-$ ros2 pkg prefix mrs_reader
-Package not found
-```
+A **workspace** is a folder where the ROS build tool, `colcon`, can find a set of packages and prepare them to run. One Git repository can contain several packages. One workspace can bring together packages from several repositories.
 
-Keep this result for comparison in Lesson 3.4. The longer command `ros2 pkg list` lists every installed package visible to this shell.
+We will keep the editable files under `~/git`. We will use a separate folder called `~/ros_ws` for the workspace. That way generated files stay out of Git and the programs you edit have one home.
 
-## Follow the package layout
-
-| Workspace path | What to look for |
+| Path | Purpose |
 |---|---|
-| `src/` | Relative links to the packages in the Git checkout. |
-| [mrs_source/package.xml](../../examples/ros2_ws/src/mrs_source/package.xml) | Package name, version, build system and dependencies. |
-| [mrs_source/CMakeLists.txt](../../examples/ros2_ws/src/mrs_source/CMakeLists.txt) | C++ target, build requirements and installation path. |
-| [mrs_reader/setup.py](../../examples/ros2_ws/src/mrs_reader/setup.py) and [setup.cfg](../../examples/ros2_ws/src/mrs_reader/setup.cfg) | Python executable, resource files and script destinations. |
-| [launch](../../examples/ros2_ws/src/mrs_reader/launch) and [config](../../examples/ros2_ws/src/mrs_reader/config) | Nodes to start and settings to load. |
-| `build/` | Intermediate build files for each package. |
-| `install/` | Installed executables, package index and resources that ROS uses at runtime. |
-| `log/` | Build and test logs. |
+| `~/ros_ws/src` | Packages you choose to work with. You will link these to the original folders in Git. |
+| `~/ros_ws/build` | Intermediate files such as the object files from the C++ compiler. |
+| `~/ros_ws/install` | Executables, libraries and other resources that ROS uses at runtime. |
+| `~/ros_ws/log` | Records of what happened during a build or test. |
 
-The last three directories appear as you use colcon. It orders packages by dependency. CMake builds the C++ executable. The `ros2 run` command resolves an installed executable by package and name.
-
-## Practice generating the packages separately
-
-Make two empty starter packages to compare with the completed examples. They will have the same names as the originals. Give them their own **practice workspace** inside the Git checkout so colcon never sees two packages with the same name in `~/ros_ws/src`.
-
-Go back to the course root and check your exercise branch.
+Create just the source folder. The `-p` option also creates its parent if needed. The other three directories appear as you use `colcon`.
 
 ```console
-$ cd ~/git/robotics_tutorials
+$ mkdir -p ~/ros_ws/src
 (no output)
 ```
 
-```console
-$ git branch --show-current
-exercise/ada
-```
-
-If you see `main`, return to [the exercise branch instructions](../01-environment/02a-clone-the-course.md). Make a separate practice workspace for your starter packages. Use a fresh name if you have already tried this exercise.
-
-```console
-$ mkdir -p exercises/ros2-practice/src
-(no output)
-```
-
-```console
-$ cd exercises/ros2-practice/src
-(no output)
-```
-
-Check that the directory is empty before continuing. If files are already there, pick a fresh name above.
-
-```console
-$ ls -A
-(no output)
-```
-
-Generate a C++ package. `--build-type` selects a build system. `--dependencies` lists the packages needed for C++ ROS calls and standard messages.
-
-```console
-$ ros2 pkg create mrs_source --build-type ament_cmake --dependencies rclcpp std_msgs
-going to create a new package
-package name: mrs_source
-…
-creating ./mrs_source/package.xml
-…
-creating ./mrs_source/CMakeLists.txt
-…
-```
-
-Now generate the Python package. Before typing, identify which two words besides the package name should change.
-
-```console
-$ ros2 pkg create mrs_reader --build-type ament_python --dependencies rclpy std_msgs
-going to create a new package
-package name: mrs_reader
-…
-creating ./mrs_reader/setup.py
-creating ./mrs_reader/setup.cfg
-…
-```
-
-The generator may warn that no license was selected. The supplied packages also leave the license as `TODO` and use placeholder maintainer details. Review those fields before distributing a project.
-
-Make two folders for the launch and configuration files you will write in Lesson 3.5.
-
-```console
-$ mkdir -p mrs_reader/launch mrs_reader/config
-(no output)
-```
-
-Move up to the practice workspace root.
-
-```console
-$ cd ..
-(no output)
-```
-
-Predict the number of rows this time.
-
-```console
-$ colcon list
-mrs_reader   src/mrs_reader   (ros.ament_python)
-mrs_source   src/mrs_source   (ros.ament_cmake)
-```
-
-Compare the starter packages with the examples in Lessons 3.2, 3.3 and 3.5. Recreate the missing pieces here. Return to the course root to see what Git found.
-
-```console
-$ cd ../..
-(no output)
-```
-
-```console
-$ git status -sb
-## exercise/ada
-?? exercises/ros2-practice/
-```
-
-If this is your first exercise Git may show the entire `exercises/` folder instead. When ready, [review and commit](../01-environment/02d-first-exercise.md) just your practice source files on your exercise branch.
-
-Return to the main workspace for the remaining commands. Leave the practice workspace out of your running ROS environment.
+Move to the workspace root, one level **above** `src`. This is where you will run `colcon` in later steps.
 
 ```console
 $ cd ~/ros_ws
 (no output)
 ```
 
-**Design question.** Which parts of your code would still work if you read a CSV file instead of a ROS message? Keep unit conversions in ordinary functions or libraries and let the node handle message delivery.
+Check what is here. If you already have a workspace, leave its contents in place. The next lesson shows you how to check for existing links.
+
+```console
+$ ls -1
+src
+```
+
+**Predict the next step.** Would a tool searching inside this empty `src` folder find the encoder packages? Point to their current location. In [Lesson 3.1.1](01a-workspace-links.md), give the tool a path to them without copying any source files.
 
 ---
 

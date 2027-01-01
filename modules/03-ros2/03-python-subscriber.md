@@ -10,7 +10,7 @@ The reader declares `offset_rad` with a default of zero. For every new sample, t
 
 Open [setup.py](../../examples/ros2_ws/src/mrs_reader/setup.py) and find the `console_scripts` entry. The executable `reader` loads the `main` function from the module `mrs_reader.reader`. [setup.cfg](../../examples/ros2_ws/src/mrs_reader/setup.cfg) places that executable under the package's `lib` directory.
 
-**Preview only.** Wait until [Lesson 3.4](04-build-and-debug.md) to run the reader. Once both programs are built and the publisher is running in A, you will see something like this in B. The brackets contain a timestamp. The first value depends on when the reader connects.
+**Preview only.** Wait until [Lesson 3.4](04-build-and-debug.md) to run the reader. Once both packages are installed and the publisher is running in A, you will see something like this in B. The brackets contain a timestamp. The first value depends on when the reader connects.
 
 ```console
 $ ros2 run mrs_reader reader
