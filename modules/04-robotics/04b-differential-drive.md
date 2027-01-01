@@ -1,4 +1,4 @@
-# 4.4b · Build a two-wheel differential-drive car
+# 4.4.1 · Build a two-wheel differential-drive car
 
 A driver requests **0.20 m/s forward and 1.0 rad/s to the left**. Which wheel should turn faster? Build a car, calculate both targets and check what the wheels actually do.
 
@@ -139,6 +139,8 @@ Create `diff_drive.urdf`. Start with this base and left wheel. Add a right link 
   </joint>
 </robot>
 ```
+
+Open the reference again. Give each wheel a `collision` cylinder with the same radius, length and axis as its visual. Match its `inertial` block to the reference and check the wheel mass against the XML. Look for the chassis collision box and the two contact spheres. The painted wheel stripes need only a visual.
 
 URDF uses full lengths here. The simulator publishes the moving transform from `world` to `base_link`. The ROS robot state publisher combines the URDF with measured joint angles to locate each wheel.
 

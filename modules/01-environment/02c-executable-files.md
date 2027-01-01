@@ -1,4 +1,4 @@
-# 1.2c · Make Bash and Python files executable
+# 1.2.3 · Make Bash and Python files executable
 
 You have used a program by typing its name. Now you will find where that program lives and make one of your own files run the same way. Use an **Ubuntu** terminal, including on the Docker route.
 

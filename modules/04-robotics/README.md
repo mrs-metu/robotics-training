@@ -16,7 +16,7 @@ Begin with the FR3 viewer in 4.1. It runs from the clone with ROS 2 Jazzy. In 4.
 | [4.2 · Send a wheel command and watch the car stop](02-reference-simulation.md) | Measure a 5 cm move and compare the FR3 pose with the slider model. |
 | [4.3 · Trace a command through the external controller](03-feedback-tracker.md) | Follow a reference from a ROS callback to the FR3 and UR5e motors. |
 | [4.4 · Configure the launch and inspect Go1](04-combined-launch.md) | Follow a foot and the floating trunk, then check all four robots. |
-| [4.4b · Build a two-wheel differential-drive car](04b-differential-drive.md) | Model a chassis and wheels, drive an arc and add a rangefinder. |
+| [4.4.1 · Build a two-wheel differential-drive car](04b-differential-drive.md) | Model a chassis and wheels, drive an arc and add a rangefinder. |
 | [4.5 · Record and compare two FR3 responses](05-record-and-compare.md) | Compare reference and measurement with rqt, rosbag and CSV. |
 | [4.6 · Measure the torque holding up an FR3 arm](06-single-joint-physics.md) | Check the shoulder servo torque. Then isolate magnetic torque and drag on a rotor. |
 | [4.7 · Stop the FR3 controller and keep the simulator running](07-adapt-to-the-lab.md) | Run the controller separately and verify that the device still reports after it exits. |

@@ -59,7 +59,7 @@ response:
 std_srvs.srv.Empty_Response()
 ```
 
-You can also call it from **Plugins → Services → Service Caller** in rqt, as you will in [Lesson 3.7a](07a-rqt-panel.md).
+You can also call it from **Plugins → Services → Service Caller** in rqt, as you will in [Lesson 3.7.1](07a-rqt-panel.md).
 
 **B** — Look up actions. The `-t` flag includes their types.
 

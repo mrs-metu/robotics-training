@@ -1,303 +1,826 @@
 <?xml version="1.0"?>
 <robot name="go1">
-  <!-- Kinematic adaptation of MuJoCo Menagerie for RViz. Source and notices in MODEL_LICENSES.txt. -->
-  <!-- Primitive visuals only. The 0.30 rad/s reference limit is specific to this exercise. -->
-  <material name="joint">
-    <color rgba="0.08 0.41 0.47 1" />
-  </material>
-  <material name="beam">
-    <color rgba="0.74 0.80 0.87 1" />
-  </material>
-  <material name="marker">
-    <color rgba="0.93 0.47 0.12 1" />
+  <!-- Adapted from MuJoCo Menagerie. See MODEL_LICENSES.txt for sources and changes. -->
+  <!-- Motion limits follow the course commands. The reference speed is in rad/s. -->
+  <material name="dark">
+    <color rgba="0.2 0.2 0.2 1" />
   </material>
   <link name="trunk">
     <visual>
       <geometry>
-        <box size="0.46 0.12 0.105" />
+        <mesh filename="package://mrs_models/meshes/go1/trunk.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0.15 0 0" rpy="0 1.5707963267949 0" />
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.3" />
+        <box size="0.25 0.08 0.114" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.04 0" rpy="0 1.5707963267949 0" />
+      <geometry>
+        <cylinder radius="0.058" length="0.25" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0.04 0" rpy="0 1.5707963267949 0" />
+      <geometry>
+        <cylinder radius="0.058" length="0.25" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01 0.12 0.1" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 0.06 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.07" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 0.06 -0.045" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 0.06 0.025" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 -0.06 -0.01" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.009" length="0.07" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 -0.06 -0.045" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 -0.06 0.025" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.009" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 0 -0.05" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.01" length="0.12" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 0.06 -0.05" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.25 -0.06 -0.05" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.255 0 0.0355" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.021" length="0.104" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.255 0.052 0.0355" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.021" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.255 -0.052 0.0355" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.021" />
+      </geometry>
+    </collision>
   </link>
+  <!-- This fixed link carries the trunk inertia for KDL. -->
+  <link name="trunk_inertia">
+    <inertial>
+      <origin xyz="0.0223 0.002 -0.0005" rpy="-0.715765066895008 -1.56367408268807 -2.42083880054883" />
+      <mass value="5.204" />
+      <inertia ixx="0.0716565" ixy="0" ixz="0" iyy="0.0630105" iyz="0" izz="0.0168101" />
+    </inertial>
+  </link>
+  <joint name="trunk_inertia_fixed" type="fixed">
+    <parent link="trunk" />
+    <child link="trunk_inertia" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
   <link name="FR_hip">
+    <inertial>
+      <origin xyz="-0.0049166 0.00762615 -8.865e-05" rpy="1.58964063156517 0.00571985187621982 1.52725265795055" />
+      <mass value="0.68" />
+      <inertia ixx="0.000734064" ixy="0" ixz="0" iyy="0.000468438" iyz="0" izz="0.000398719" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/hip.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 -0.04 0" rpy="0 1.5707963267949 -1.5707963267949" />
+    <collision>
+      <origin xyz="0 -0.045 0" rpy="1.5707963267949 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.08" />
+        <cylinder radius="0.046" length="0.04" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.065 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.031" length="0.04" />
+      </geometry>
+    </collision>
   </link>
   <joint name="FR_hip_joint" type="revolute">
     <parent link="trunk" />
     <child link="FR_hip" />
     <origin xyz="0.1881 -0.04675 0" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.3" />
+    <dynamics damping="1" friction="0.2" />
   </joint>
   <link name="FR_thigh">
+    <inertial>
+      <origin xyz="-0.00304722 0.019315 -0.0305004" rpy="0.0821867017633224 0.142657586481923 1.72004797178918" />
+      <mass value="1.009" />
+      <inertia ixx="0.00478717" ixy="0" ixz="0" iyy="0.00460903" iyz="0" izz="0.000709268" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/thigh_mirror.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="-0.02 0 -0.08" rpy="0 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.015" length="0.16" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.05" rpy="0 0.197395559849881 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.101980390271856" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.1" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.18" rpy="0 -0.463647609000806 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.0447213595499958" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
   </link>
   <joint name="FR_thigh_joint" type="revolute">
     <parent link="FR_hip" />
     <child link="FR_thigh" />
     <origin xyz="0 -0.08 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
   <link name="FR_calf">
+    <inertial>
+      <origin xyz="0.00429862 0.000976676 -0.146197" rpy="0.012328893507236 0.00190011236127319 1.61514249071776" />
+      <mass value="0.195862" />
+      <inertia ixx="0.00149767" ixy="0" ixz="0" iyy="0.00148468" iyz="0" izz="3.58427e-05" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/calf.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="0.01 0 -0.065" rpy="0 -0.152649328395265 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.01" length="0.131529464379659" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.01 0 -0.165" rpy="0 0.278299659005111 0" />
+      <geometry>
+        <cylinder radius="0.01" length="0.0728010988928052" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+    </collision>
   </link>
   <joint name="FR_calf_joint" type="revolute">
     <parent link="FR_thigh" />
     <child link="FR_calf" />
     <origin xyz="0 0 -0.213" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
   <link name="FL_hip">
+    <inertial>
+      <origin xyz="-0.0049166 -0.00762615 -8.865e-05" rpy="1.58964063156517 -0.00571985187621959 1.61433999563925" />
+      <mass value="0.68" />
+      <inertia ixx="0.000734064" ixy="0" ixz="0" iyy="0.000468438" iyz="0" izz="0.000398719" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/hip.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0.04 0" rpy="0 1.5707963267949 1.5707963267949" />
+    <collision>
+      <origin xyz="0 0.045 0" rpy="1.5707963267949 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.08" />
+        <cylinder radius="0.046" length="0.04" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0 0.065 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.031" length="0.04" />
+      </geometry>
+    </collision>
   </link>
   <joint name="FL_hip_joint" type="revolute">
     <parent link="trunk" />
     <child link="FL_hip" />
     <origin xyz="0.1881 0.04675 0" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.3" />
+    <dynamics damping="1" friction="0.2" />
   </joint>
   <link name="FL_thigh">
+    <inertial>
+      <origin xyz="-0.00304722 -0.019315 -0.0305004" rpy="0.0821867017633225 -0.142657586481923 1.42154468180061" />
+      <mass value="1.009" />
+      <inertia ixx="0.00478717" ixy="0" ixz="0" iyy="0.00460903" iyz="0" izz="0.000709268" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/thigh.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="-0.02 0 -0.08" rpy="0 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.015" length="0.16" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.05" rpy="0 0.197395559849881 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.101980390271856" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.1" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.18" rpy="0 -0.463647609000806 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.0447213595499958" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
   </link>
   <joint name="FL_thigh_joint" type="revolute">
     <parent link="FL_hip" />
     <child link="FL_thigh" />
     <origin xyz="0 0.08 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
   <link name="FL_calf">
+    <inertial>
+      <origin xyz="0.00429862 0.000976676 -0.146197" rpy="0.012328893507236 0.00190011236127319 1.61514249071776" />
+      <mass value="0.195862" />
+      <inertia ixx="0.00149767" ixy="0" ixz="0" iyy="0.00148468" iyz="0" izz="3.58427e-05" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/calf.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="0.01 0 -0.065" rpy="0 -0.152649328395265 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.01" length="0.131529464379659" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.01 0 -0.165" rpy="0 0.278299659005111 0" />
+      <geometry>
+        <cylinder radius="0.01" length="0.0728010988928052" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+    </collision>
   </link>
   <joint name="FL_calf_joint" type="revolute">
     <parent link="FL_thigh" />
     <child link="FL_calf" />
     <origin xyz="0 0 -0.213" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
   <link name="RR_hip">
+    <inertial>
+      <origin xyz="0.0049166 0.00762615 -8.865e-05" rpy="1.55195202202462 0.00571985187621982 1.61433999563925" />
+      <mass value="0.68" />
+      <inertia ixx="0.000734064" ixy="0" ixz="0" iyy="0.000468438" iyz="0" izz="0.000398719" />
+    </inertial>
     <visual>
+      <origin xyz="0 0 0" rpy="0 0 -3.14159265358979" />
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/hip.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 -0.04 0" rpy="0 1.5707963267949 -1.5707963267949" />
+    <collision>
+      <origin xyz="0 -0.045 0" rpy="1.5707963267949 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.08" />
+        <cylinder radius="0.046" length="0.04" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0 -0.065 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.031" length="0.04" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.04" />
+      </geometry>
+    </collision>
   </link>
   <joint name="RR_hip_joint" type="revolute">
     <parent link="trunk" />
     <child link="RR_hip" />
     <origin xyz="-0.1881 -0.04675 0" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.3" />
+    <dynamics damping="1" friction="0.2" />
   </joint>
   <link name="RR_thigh">
+    <inertial>
+      <origin xyz="-0.00304722 0.019315 -0.0305004" rpy="0.0821867017633224 0.142657586481923 1.72004797178918" />
+      <mass value="1.009" />
+      <inertia ixx="0.00478717" ixy="0" ixz="0" iyy="0.00460903" iyz="0" izz="0.000709268" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/thigh_mirror.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="-0.02 0 -0.08" rpy="0 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.015" length="0.16" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.05" rpy="0 0.197395559849881 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.101980390271856" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.1" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.18" rpy="0 -0.463647609000806 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.0447213595499958" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
   </link>
   <joint name="RR_thigh_joint" type="revolute">
     <parent link="RR_hip" />
     <child link="RR_thigh" />
     <origin xyz="0 -0.08 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
   <link name="RR_calf">
+    <inertial>
+      <origin xyz="0.00429862 0.000976676 -0.146197" rpy="0.012328893507236 0.00190011236127319 1.61514249071776" />
+      <mass value="0.195862" />
+      <inertia ixx="0.00149767" ixy="0" ixz="0" iyy="0.00148468" iyz="0" izz="3.58427e-05" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/calf.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="0.01 0 -0.065" rpy="0 -0.152649328395265 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.01" length="0.131529464379659" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.01 0 -0.165" rpy="0 0.278299659005111 0" />
+      <geometry>
+        <cylinder radius="0.01" length="0.0728010988928052" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+    </collision>
   </link>
   <joint name="RR_calf_joint" type="revolute">
     <parent link="RR_thigh" />
     <child link="RR_calf" />
     <origin xyz="0 0 -0.213" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
   <link name="RL_hip">
+    <inertial>
+      <origin xyz="0.0049166 -0.00762615 -8.865e-05" rpy="1.55195202202462 -0.00571985187621959 1.52725265795055" />
+      <mass value="0.68" />
+      <inertia ixx="0.000734064" ixy="0" ixz="0" iyy="0.000468438" iyz="0" izz="0.000398719" />
+    </inertial>
     <visual>
+      <origin xyz="0 0 0" rpy="3.14159265358979 0 3.14159265358979" />
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/hip.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0.04 0" rpy="0 1.5707963267949 1.5707963267949" />
+    <collision>
+      <origin xyz="0 0.045 0" rpy="1.5707963267949 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.08" />
+        <cylinder radius="0.046" length="0.04" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0 0.065 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.031" length="0.04" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963267949 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.04" />
+      </geometry>
+    </collision>
   </link>
   <joint name="RL_hip_joint" type="revolute">
     <parent link="trunk" />
     <child link="RL_hip" />
     <origin xyz="-0.1881 0.04675 0" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.30" />
+    <limit lower="-0.863" upper="0.863" effort="23.7" velocity="0.3" />
+    <dynamics damping="1" friction="0.2" />
   </joint>
   <link name="RL_thigh">
+    <inertial>
+      <origin xyz="-0.00304722 -0.019315 -0.0305004" rpy="0.0821867017633225 -0.142657586481923 1.42154468180061" />
+      <mass value="1.009" />
+      <inertia ixx="0.00478717" ixy="0" ixz="0" iyy="0.00460903" iyz="0" izz="0.000709268" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/thigh.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="-0.02 0 -0.08" rpy="0 0 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.015" length="0.16" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.05" rpy="0 0.197395559849881 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.101980390271856" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.1" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.01 0 -0.18" rpy="0 -0.463647609000806 0" />
+      <geometry>
+        <cylinder radius="0.015" length="0.0447213595499958" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.02 0 -0.16" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.015" />
+      </geometry>
+    </collision>
   </link>
   <joint name="RL_thigh_joint" type="revolute">
     <parent link="RL_hip" />
     <child link="RL_thigh" />
     <origin xyz="0 0.08 0" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.30" />
+    <limit lower="-0.686" upper="4.501" effort="23.7" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
   <link name="RL_calf">
+    <inertial>
+      <origin xyz="0.00429862 0.000976676 -0.146197" rpy="0.012328893507236 0.00190011236127319 1.61514249071776" />
+      <mass value="0.195862" />
+      <inertia ixx="0.00149767" ixy="0" ixz="0" iyy="0.00148468" iyz="0" izz="3.58427e-05" />
+    </inertial>
     <visual>
       <geometry>
-        <sphere radius="0.027" />
+        <mesh filename="package://mrs_models/meshes/go1/calf.stl" />
       </geometry>
-      <material name="joint" />
+      <material name="dark" />
     </visual>
-    <visual>
-      <origin xyz="0 0 -0.1065" rpy="0 3.14159265358979 0" />
+    <collision>
+      <origin xyz="0.01 0 -0.065" rpy="0 -0.152649328395265 0" />
       <geometry>
-        <cylinder radius="0.016" length="0.213" />
+        <cylinder radius="0.01" length="0.131529464379659" />
       </geometry>
-      <material name="beam" />
-    </visual>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.01 0 -0.165" rpy="0 0.278299659005111 0" />
+      <geometry>
+        <cylinder radius="0.01" length="0.0728010988928052" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.2" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.02 0 -0.13" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.213" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.023" />
+      </geometry>
+    </collision>
   </link>
   <joint name="RL_calf_joint" type="revolute">
     <parent link="RL_thigh" />
     <child link="RL_calf" />
     <origin xyz="0 0 -0.213" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.30" />
+    <limit lower="-2.818" upper="-0.888" effort="35.55" velocity="0.3" />
+    <dynamics damping="2" friction="0.2" />
   </joint>
-  <link name="head">
-    <visual>
-      <geometry>
-        <sphere radius="0.023" />
-      </geometry>
-      <material name="marker" />
-    </visual>
-  </link>
+  <link name="head" />
   <joint name="head_fixed" type="fixed">
     <parent link="trunk" />
     <child link="head" />
@@ -309,53 +832,25 @@
     <child link="imu" />
     <origin xyz="0 0 0" rpy="0 0 0" />
   </joint>
-  <link name="FR">
-    <visual>
-      <geometry>
-        <sphere radius="0.023" />
-      </geometry>
-      <material name="marker" />
-    </visual>
-  </link>
+  <link name="FR" />
   <joint name="FR_fixed" type="fixed">
     <parent link="FR_calf" />
     <child link="FR" />
     <origin xyz="0 0 -0.213" rpy="0 0 0" />
   </joint>
-  <link name="FL">
-    <visual>
-      <geometry>
-        <sphere radius="0.023" />
-      </geometry>
-      <material name="marker" />
-    </visual>
-  </link>
+  <link name="FL" />
   <joint name="FL_fixed" type="fixed">
     <parent link="FL_calf" />
     <child link="FL" />
     <origin xyz="0 0 -0.213" rpy="0 0 0" />
   </joint>
-  <link name="RR">
-    <visual>
-      <geometry>
-        <sphere radius="0.023" />
-      </geometry>
-      <material name="marker" />
-    </visual>
-  </link>
+  <link name="RR" />
   <joint name="RR_fixed" type="fixed">
     <parent link="RR_calf" />
     <child link="RR" />
     <origin xyz="0 0 -0.213" rpy="0 0 0" />
   </joint>
-  <link name="RL">
-    <visual>
-      <geometry>
-        <sphere radius="0.023" />
-      </geometry>
-      <material name="marker" />
-    </visual>
-  </link>
+  <link name="RL" />
   <joint name="RL_fixed" type="fixed">
     <parent link="RL_calf" />
     <child link="RL" />

@@ -4,7 +4,7 @@
 
 ## Object-oriented programming in two languages
 
-Open the [paired source files](../../examples/programming/oop/) in VS Code. In the course pages, compare the Python and C++ implementations side by side. Read the same operation in each language, predict what changes, then make one edit in both. Remember to rebuild C++ after each edit.
+Open the [paired source files](../../examples/programming/oop/) in VS Code. In the course pages, compare the Python and C++ implementations side by side. Read the same operation in each language, predict what changes, then make one edit in both. After an edit, run the saved Python script directly or recompile the C++ program before running it.
 
 | Exercise | Python | C++ | Your change |
 |---|---|---|---|
@@ -19,18 +19,18 @@ Keep this page open next to VS Code. Use the Ubuntu environment you prepared in 
 
 | Lesson | What you will do |
 |---|---|
-| [2.1 · Your first wheel reading in Python](01-package-types.md) | Create a file, run it and change one number. |
-| [2.1a · Build the same reading in C++](01a-first-cpp.md) | See what happens when you save a change but forget to rebuild. |
-| [2.1b · Build the same encoder class in Python and C++](01b-objects.md) | Turn a calculation into a function, then create two objects. |
+| [2.1 · Your first wheel reading in Python](01-package-types.md) | Make a script executable, then change one number and run it again. |
+| [2.1.1 · Build the same reading in C++](01a-first-cpp.md) | Edit both files and see why only C++ needs recompiling. |
+| [2.1.2 · Write the same encoder class in Python and C++](01b-objects.md) | Turn a calculation into a function, then create two objects. |
 | [2.2 · Compile and link a C++ library](02-cpp-build.md) | Trace one call through three files. Build it with CMake. |
-| [2.2a · Find an installed library](02a-install.md) | Diagnose a missing library and run a program from its installed folder. |
-| [2.3 · Build, install and import a Python package](03-python-package.md) | Discover which copy of a file Python actually reads. |
+| [2.2.1 · Find an installed library](02a-install.md) | Diagnose a missing library and run a program from its installed folder. |
+| [2.3 · Install a Python library and run a script that uses it](03-python-package.md) | Discover which copy of a file Python actually reads. |
 | [2.4 · Pass an encoder by value, reference or pointer](04-objects-and-threads.md) | Predict which encoder a calibration change affects. |
-| [2.4a · Give two sensors the same interface](04a-sensors.md) | Override a method and change sensors without rewriting the caller. |
-| [2.4b · Read two wheels with threads](04b-threads.md) | Protect a shared measurement list and find a duplicate reading. |
+| [2.4.1 · Give two sensors the same interface](04a-sensors.md) | Override a method and change sensors without rewriting the caller. |
+| [2.4.2 · Read two wheels with threads](04b-threads.md) | Protect a shared measurement list and find a duplicate reading. |
 | [2.5 · Read a step-response plot](05-step-response.md) | Check a simulated angle against a prediction. |
 | [2.6 · References and independent practice](06-resources.md) | Use a manual to answer a question about your own program. |
 
-**Pace yourself.** In the first week, work through 2.1–2.1b. In the second, build and install the libraries in 2.2–2.3. In the third, compare the sensors and their readings in 2.4–2.6. Stop at any checkpoint and practise the same operation with a new value before moving on.
+**Pace yourself.** In the first week, work through 2.1–2.1.2. In the second, compile a C++ library and install a Python library in 2.2–2.3. In the third, compare the sensors and their readings in 2.4–2.6. Stop at any checkpoint and practise the same operation with a new value before moving on.
 
 [Course overview](../../README.md) · [Previous module](../01-environment/README.md) · [Next module](../03-ros2/README.md)

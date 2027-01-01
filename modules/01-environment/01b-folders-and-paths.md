@@ -1,4 +1,4 @@
-# 1.1b · Find your way around folders
+# 1.1.2 · Find your way around folders
 
 Create a folder for a robot experiment. Your goal is to find it again in a new terminal even if you start somewhere else. Use the same Bash window until the last exercise.
 
@@ -129,9 +129,11 @@ $ pwd
 
 ## Work in two views
 
-Keep the first terminal in `plots`. On Ubuntu open another tab with **Ctrl+Shift+T**. In VS Code, choose **Terminal → New Terminal**, then use the split terminal icon. In Git Bash or macOS Terminal you can also open a second window. Start Bash there if you did so in Lesson 1.1a.
+Keep the first terminal in `plots`. On Ubuntu open another tab with **Ctrl+Shift+T**. In VS Code, choose **Terminal → New Terminal**, then use the split terminal icon. In Git Bash or macOS Terminal you can also open a second window. Start Bash there if you did so in Lesson 1.1.1.
 
 In the **second** view, go straight to the other folder. The home-relative path works even when a new terminal starts somewhere unexpected.
+
+<!-- terminal-start: ~ -->
 
 ```console
 $ cd ~/mrs-practice/readings
@@ -144,6 +146,8 @@ $ pwd
 ```
 
 Return to the **first** view and check its location.
+
+<!-- terminal-start: ~/mrs-practice/plots -->
 
 ```console
 $ pwd

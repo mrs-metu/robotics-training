@@ -41,9 +41,10 @@ Compare [two encoder classes](modules/02-programming/01b-objects.md), [copies an
 ## Returning to your work
 
 - [Use the Bash shortcuts](modules/01-environment/02b-github-and-copilot.md) to inspect your projects from any folder.
-- [Check the links to the ROS workspace](modules/01-environment/02e-workspace-links.md) or [compare your work and try Copilot](modules/01-environment/02f-review.md).
+- [Compare your work and try Copilot](modules/01-environment/02f-review.md).
 - [Set up ROS 2 in Bash once](modules/01-environment/05-install-ros.md) so each new terminal knows where to find Jazzy.
 - [Check your terminals](modules/01-environment/06-check-the-environment.md) before you run ROS 2 examples.
+- In Module 3, [create your ROS workspace](modules/03-ros2/01-workspace.md) and [link your packages](modules/03-ros2/01a-workspace-links.md).
 - [Run the two-wheel car, FR3, UR5e or Go1](modules/04-robotics/02-reference-simulation.md). The [device interface](robots/README.md) describes the simulator and the separate controller. Keep hardware disconnected for these local simulations.
 
 The course uses Ubuntu 24.04, ROS 2 Jazzy, C++17, Python 3.12 and MuJoCo 3.3.7.

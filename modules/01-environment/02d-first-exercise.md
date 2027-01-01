@@ -1,4 +1,4 @@
-# 1.2d · Make one change on your exercise branch
+# 1.2.4 · Make one change on your exercise branch
 
 An **encoder** is a sensor that measures rotation. Our example wheel reports 4,096 counts for one complete turn. You will add a small test to the course. You only need to understand one pair of numbers today. Module 2 explains the Python program behind them.
 

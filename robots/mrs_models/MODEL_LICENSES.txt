@@ -2,10 +2,17 @@ Model sources and license notices
 
 The following are the original license files for the three robot descriptions.
 Source: https://github.com/google-deepmind/mujoco_menagerie/tree/75baad4273c9baa79bbafd158a96098831a96b3a
-The MRS Lab URDFs and joint configuration tables adapt the named kinematic data
-for classroom use. The original meshes and XML are downloaded separately.
-The URDFs use new primitive visuals, explicit fixed transforms at measurement
-sites and a teaching velocity bound. They omit the dynamic model and contacts.
+MRS Lab adapted the Franka FR3, UR5e and Go1 descriptions and joint tables
+from these pinned models. The included STL files use the corresponding
+model license below. The conversion expresses mesh coordinates in metres,
+combines arm parts by material and reduces the large visual meshes for RViz.
+The URDFs preserve the model frames, link masses, principal inertias and
+collision geometry. Each capsule becomes a cylinder with spherical ends.
+A fixed frame carries the floating trunk inertia. An orange sphere marks the
+arm attachment site. Joint ranges and effort limits follow the actuators.
+The velocity field is the reference speed for the lab exercise.
+MuJoCo still runs the unmodified, separately downloaded scenes and meshes.
+The lab's two-wheel car is described separately in diff_drive.xml and URDF.
 
 
 ==== franka_fr3/LICENSE ====

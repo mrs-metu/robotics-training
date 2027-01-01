@@ -37,6 +37,8 @@ Give a reason to run each command before showing it. Use [the lesson template](t
 
 On the training page the result is visible by default. Readers can hide it to test themselves. Check the page and the Markdown preview. A learner should be able to tell what to type, what to save and when to switch terminals.
 
+Module 1 also produces a terminal illustration for every console block. Edit the transcript and rebuild to refresh it. The renderer follows successful `cd` commands. When an exercise switches terminals, put a comment like `<!-- terminal-start: ~/mrs-practice -->` on a separate line immediately before the next block, with a blank line on each side. Check the prompt and output in both views.
+
 ## Display matching programs
 
 Save each runnable program in `examples/programming/oop/`. In the lesson, link both files for GitHub readers. Add the following marker on its own line to put the programs next to each other on the training page.
@@ -51,7 +53,7 @@ Use ordinary text selection for commands, source and output. The **Plain text** 
 
 ## Add a lesson
 
-1. Copy the [lesson template](templates/lesson.md) into the appropriate module. Use a descriptive name such as `05b-sensor-calibration.md` for an insertion after Lesson 3.5. You can keep all existing filenames.
+1. Copy the [lesson template](templates/lesson.md) into the appropriate module. Use a descriptive name such as `05b-sensor-calibration.md` for an insertion after Lesson 3.5. Use decimal numbers in the heading and the module table. For example, list 3.5.1 and 3.5.2 immediately under 3.5. The site nests these entries automatically. Keep existing filenames so old bookmarks still work.
 2. Describe one observable outcome. Give the starting files, terminal commands, expected value and units, one change to try independently and one diagnostic question.
 3. Link to the editable example using a path relative to the lesson. For a top-level lesson in a module, the examples directory is `../../examples/`. Put additional reading in the module's references lesson. Keep the ROS 2 module specific to the selected ROS 2 distribution.
 4. Add a row to that module's contents table where students should encounter it. The table sets the reading order.
@@ -65,6 +67,10 @@ To add a whole module, create a new directory in `modules/`, add a `README.md` w
 - Check that a learner can identify which operation changed and measure its effect.
 - Leave bags, plots, virtual environments and build products out of the repository. The supplied [.gitignore](.gitignore) covers the standard locations.
 - `python3 tools/check_course.py` uses the Python standard library. It checks internal paths, module indexes and basic source syntax. It does not fetch external links, install anything, compile C++ or launch ROS.
+
+## Refresh the robot meshes
+
+The course includes the RViz meshes. For a model update, first verify the pinned MuJoCo cache with `python3 robots/mrs_models/fetch_models.py --check`. Use a separate maintenance environment with the versions listed in [the URDF exporter](tools/export_urdf.py). Run `python3 tools/export_urdf.py`, review the URDF and STL changes together and rebuild the ROS package. Compare each measurement frame in RViz and MuJoCo with the [model lab](robots/mrs_models/README.md). Keep the license notices with the package.
 
 ## Preview the training site
 

@@ -1,4 +1,4 @@
-# 3.7b · Connect a webcam and track a red marker
+# 3.7.2 · Connect a webcam and track a red marker
 
 **Goal** · Publish an image, convert it back to an OpenCV array and plot a position in pixels. Start with the repeatable simulation. It works in Docker without access to a camera.
 
