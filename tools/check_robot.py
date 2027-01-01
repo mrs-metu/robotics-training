@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test one running MuJoCo example with controller:=true on a simulation-only ROS domain."""
+"""Test one running MuJoCo example with controller:=true with hardware disconnected."""
 
 import argparse
 import math
@@ -117,7 +117,7 @@ class RobotCheck(Node):
         print('PASS · original reference restored')
 
     def check(self):
-        self.wait_for(self.ready, 'Start the simulator with controller:=true and check the ROS domain.')
+        self.wait_for(self.ready, 'Start the simulator with controller:=true and check the topic names.')
         if self.car:
             self.check_car()
         else:

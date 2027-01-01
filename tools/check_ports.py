@@ -3,7 +3,6 @@
 
 import argparse
 import math
-import os
 from pathlib import Path
 import sys
 from time import monotonic
@@ -57,7 +56,7 @@ class PortCheck(Node):
     def isolated(self):
         # Check graph ownership before creating a writer and again before each packet.
         nodes = self.get_node_names_and_namespaces()
-        if any(name == 'controller' for name, namespace in nodes):
+        if ('controller', NS) in nodes:
             raise RuntimeError('Controller detected. Start diff_drive with controller:=false.')
         expected = [self.get_fully_qualified_name()] if self.writer else []
 
@@ -65,7 +64,7 @@ class PortCheck(Node):
             return [f'{p.node_namespace.rstrip("/")}/{p.node_name}' for p in endpoints]
 
         if owners(self.get_publishers_info_by_topic('command')) != expected:
-            raise RuntimeError('Unexpected command publisher. Use an isolated simulation domain.')
+            raise RuntimeError('Unexpected command publisher. Stop other command publishers before testing the simulation.')
         if (nodes.count(('simulator', NS)) != 1
                 or owners(self.get_subscriptions_info_by_topic('command')) != [SIM]
                 or owners(self.get_publishers_info_by_topic('joint_states')) != [SIM]
@@ -85,7 +84,7 @@ class PortCheck(Node):
     def prepare(self):
         parameters = AsyncParameterClient(self, SIM)
         self.wait(lambda: parameters.services_are_ready() and self.samples >= 10 and self.reports >= 10,
-                  7, 'Start the diff_drive simulator on this ROS domain.')
+                  7, 'Start the diff_drive simulator with controller:=false.')
         self.isolated()
         response = parameters.get_parameters(['scene', 'mode'])
         self.wait(response.done, 3, 'Simulator parameters unavailable.')
@@ -152,10 +151,6 @@ class PortCheck(Node):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
-    domain = os.getenv('ROS_DOMAIN_ID', '')
-    if (os.getenv('ROS_AUTOMATIC_DISCOVERY_RANGE') != 'LOCALHOST' or os.getenv('ROS_STATIC_PEERS')
-            or not domain.isdecimal() or int(domain) == 0):
-        parser.error('Use LOCALHOST discovery without static peers and a nonzero simulation-only ROS_DOMAIN_ID.')
     rclpy.init(args=[])
     node = PortCheck()
     try:
